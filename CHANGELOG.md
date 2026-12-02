@@ -1,4 +1,4 @@
-## Unreleased — new design
+## 2.3.3 — new design
 
 ### Changed
 * `Button` follows the 4Prep design: `ButtonSize.large` is 52px (was 56),
