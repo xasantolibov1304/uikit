@@ -31,11 +31,11 @@ abstract class ImagePickerService {
 }
 
 class ImagePickerServiceImpl extends ImagePickerService {
-  final PermissionService _permissionService;
-
   ImagePickerServiceImpl({
-    required PermissionService permissionService,
-  }) : _permissionService = permissionService;
+    required this._permissionService,
+  });
+
+  final PermissionService _permissionService;
 
   @override
   Future<File?> pickImageFile(

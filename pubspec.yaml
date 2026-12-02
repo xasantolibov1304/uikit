@@ -5,45 +5,45 @@ publish_to: none
 version: 2.3.2
 
 environment:
-  sdk: '>=3.6.0 <4.0.0'
-  flutter: ">=3.32.0"
+  sdk: ^3.12.0
+  flutter: ">=3.44.0"
 
 dependencies:
   flutter:
     sdk: flutter
 
   # Widgets
-  badges: ^3.1.2
-  lottie: ^3.3.1
-  shimmer: ^3.0.0
-  flutter_svg: ^2.0.17
+  badges: ^3.2.0
+  lottie: ^3.7.0
+  shimmer: ^4.0.0
+  flutter_svg: ^2.5.1
   pull_to_refresh: ^2.0.0
-  pin_code_fields: ^8.0.1
+  pin_code_fields: ^10.1.2
   percent_indicator: ^4.2.5
-  cached_network_image: ^3.3.1
+  cached_network_image: ^3.4.1
 
   # Utils
   intl: ^0.20.2
   path: ^1.9.1
-  local_auth: ^2.3.0
-  url_launcher: ^6.3.2
-  file_picker: ^10.2.1
-  image_picker: ^1.1.2
-  in_date_utils: ^1.2.1
-  device_info_plus: ^11.5.0
-  package_info_plus: ^8.3.0
-  permission_handler: ^12.0.1
-  flutter_multi_formatter: ^2.13.7
+  local_auth: ^3.0.2
+  url_launcher: ^6.3.3
+  file_picker: ^10.3.10
+  image_picker: ^1.2.4
+  in_date_utils: ^1.3.0
+  device_info_plus: ">=12.3.0 <12.4.0"
+  package_info_plus: ^9.0.0
+  permission_handler: ^12.0.3
+  flutter_multi_formatter: ^2.13.11
   mask_text_input_formatter: ^2.9.0
-  custom_refresh_indicator: ^4.0.2
+  custom_refresh_indicator: ^4.1.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
   import_sorter: ^4.6.0
-  build_runner: ^2.4.15
-  flutter_gen_runner: ^5.10.0
+  build_runner: ^2.15.1
+  flutter_gen_runner: ^5.15.0
 
 flutter_gen:
   output: lib/gen
