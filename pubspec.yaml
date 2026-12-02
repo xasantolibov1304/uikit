@@ -65,6 +65,7 @@ flutter:
 
   assets:
     - assets/fonts/
+    - assets/icons/
     - assets/icons16/
     - assets/icons20/
     - assets/icons24/

@@ -58,6 +58,9 @@ export 'file_upload/models/file_loader_item_model.dart';
 // Filters
 export 'filters/filter.dart';
 
+// Icon
+export 'icon/app_icon.dart';
+
 // Indicators
 export 'indicators/badge_indicator.dart';
 export 'indicators/common_linear_progress_indicator.dart';

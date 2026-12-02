@@ -63,6 +63,522 @@ class $AssetsFontsGen {
   ];
 }
 
+class $AssetsIconsGen {
+  const $AssetsIconsGen();
+
+  /// File path: assets/icons/arrow_right.svg
+  SvgGenImage get arrowRight =>
+      const SvgGenImage('assets/icons/arrow_right.svg');
+
+  /// File path: assets/icons/arrow_right_circle.svg
+  SvgGenImage get arrowRightCircle =>
+      const SvgGenImage('assets/icons/arrow_right_circle.svg');
+
+  /// File path: assets/icons/arrow_up.svg
+  SvgGenImage get arrowUp => const SvgGenImage('assets/icons/arrow_up.svg');
+
+  /// File path: assets/icons/arrow_up_down.svg
+  SvgGenImage get arrowUpDown =>
+      const SvgGenImage('assets/icons/arrow_up_down.svg');
+
+  /// File path: assets/icons/badge_dollar_sign.svg
+  SvgGenImage get badgeDollarSign =>
+      const SvgGenImage('assets/icons/badge_dollar_sign.svg');
+
+  /// File path: assets/icons/battery_full.svg
+  SvgGenImage get batteryFull =>
+      const SvgGenImage('assets/icons/battery_full.svg');
+
+  /// File path: assets/icons/bell.svg
+  SvgGenImage get bell => const SvgGenImage('assets/icons/bell.svg');
+
+  /// File path: assets/icons/bell_off.svg
+  SvgGenImage get bellOff => const SvgGenImage('assets/icons/bell_off.svg');
+
+  /// File path: assets/icons/bookmark.svg
+  SvgGenImage get bookmark => const SvgGenImage('assets/icons/bookmark.svg');
+
+  /// File path: assets/icons/bookmark_check.svg
+  SvgGenImage get bookmarkCheck =>
+      const SvgGenImage('assets/icons/bookmark_check.svg');
+
+  /// File path: assets/icons/building_2.svg
+  SvgGenImage get building2 => const SvgGenImage('assets/icons/building_2.svg');
+
+  /// File path: assets/icons/calendar.svg
+  SvgGenImage get calendar => const SvgGenImage('assets/icons/calendar.svg');
+
+  /// File path: assets/icons/calendar_check.svg
+  SvgGenImage get calendarCheck =>
+      const SvgGenImage('assets/icons/calendar_check.svg');
+
+  /// File path: assets/icons/calendar_clock.svg
+  SvgGenImage get calendarClock =>
+      const SvgGenImage('assets/icons/calendar_clock.svg');
+
+  /// File path: assets/icons/calendar_days.svg
+  SvgGenImage get calendarDays =>
+      const SvgGenImage('assets/icons/calendar_days.svg');
+
+  /// File path: assets/icons/calendar_plus.svg
+  SvgGenImage get calendarPlus =>
+      const SvgGenImage('assets/icons/calendar_plus.svg');
+
+  /// File path: assets/icons/camera.svg
+  SvgGenImage get camera => const SvgGenImage('assets/icons/camera.svg');
+
+  /// File path: assets/icons/camera_off.svg
+  SvgGenImage get cameraOff => const SvgGenImage('assets/icons/camera_off.svg');
+
+  /// File path: assets/icons/check.svg
+  SvgGenImage get check => const SvgGenImage('assets/icons/check.svg');
+
+  /// File path: assets/icons/chevron_left.svg
+  SvgGenImage get chevronLeft =>
+      const SvgGenImage('assets/icons/chevron_left.svg');
+
+  /// File path: assets/icons/chevron_right.svg
+  SvgGenImage get chevronRight =>
+      const SvgGenImage('assets/icons/chevron_right.svg');
+
+  /// File path: assets/icons/circle.svg
+  SvgGenImage get circle => const SvgGenImage('assets/icons/circle.svg');
+
+  /// File path: assets/icons/circle_alert.svg
+  SvgGenImage get circleAlert =>
+      const SvgGenImage('assets/icons/circle_alert.svg');
+
+  /// File path: assets/icons/circle_check.svg
+  SvgGenImage get circleCheck =>
+      const SvgGenImage('assets/icons/circle_check.svg');
+
+  /// File path: assets/icons/circle_dot.svg
+  SvgGenImage get circleDot => const SvgGenImage('assets/icons/circle_dot.svg');
+
+  /// File path: assets/icons/circle_help.svg
+  SvgGenImage get circleHelp =>
+      const SvgGenImage('assets/icons/circle_help.svg');
+
+  /// File path: assets/icons/circle_x.svg
+  SvgGenImage get circleX => const SvgGenImage('assets/icons/circle_x.svg');
+
+  /// File path: assets/icons/clock.svg
+  SvgGenImage get clock => const SvgGenImage('assets/icons/clock.svg');
+
+  /// File path: assets/icons/columns_2.svg
+  SvgGenImage get columns2 => const SvgGenImage('assets/icons/columns_2.svg');
+
+  /// File path: assets/icons/copy.svg
+  SvgGenImage get copy => const SvgGenImage('assets/icons/copy.svg');
+
+  /// File path: assets/icons/credit_card.svg
+  SvgGenImage get creditCard =>
+      const SvgGenImage('assets/icons/credit_card.svg');
+
+  /// File path: assets/icons/delete.svg
+  SvgGenImage get delete => const SvgGenImage('assets/icons/delete.svg');
+
+  /// File path: assets/icons/download.svg
+  SvgGenImage get download => const SvgGenImage('assets/icons/download.svg');
+
+  /// File path: assets/icons/ellipsis.svg
+  SvgGenImage get ellipsis => const SvgGenImage('assets/icons/ellipsis.svg');
+
+  /// File path: assets/icons/eye.svg
+  SvgGenImage get eye => const SvgGenImage('assets/icons/eye.svg');
+
+  /// File path: assets/icons/file_check.svg
+  SvgGenImage get fileCheck => const SvgGenImage('assets/icons/file_check.svg');
+
+  /// File path: assets/icons/file_clock.svg
+  SvgGenImage get fileClock => const SvgGenImage('assets/icons/file_clock.svg');
+
+  /// File path: assets/icons/file_pen.svg
+  SvgGenImage get filePen => const SvgGenImage('assets/icons/file_pen.svg');
+
+  /// File path: assets/icons/file_signature.svg
+  SvgGenImage get fileSignature =>
+      const SvgGenImage('assets/icons/file_signature.svg');
+
+  /// File path: assets/icons/file_text.svg
+  SvgGenImage get fileText => const SvgGenImage('assets/icons/file_text.svg');
+
+  /// File path: assets/icons/file_up.svg
+  SvgGenImage get fileUp => const SvgGenImage('assets/icons/file_up.svg');
+
+  /// File path: assets/icons/file_x.svg
+  SvgGenImage get fileX => const SvgGenImage('assets/icons/file_x.svg');
+
+  /// File path: assets/icons/folder.svg
+  SvgGenImage get folder => const SvgGenImage('assets/icons/folder.svg');
+
+  /// File path: assets/icons/folder_open.svg
+  SvgGenImage get folderOpen =>
+      const SvgGenImage('assets/icons/folder_open.svg');
+
+  /// File path: assets/icons/git_compare.svg
+  SvgGenImage get gitCompare =>
+      const SvgGenImage('assets/icons/git_compare.svg');
+
+  /// File path: assets/icons/globe.svg
+  SvgGenImage get globe => const SvgGenImage('assets/icons/globe.svg');
+
+  /// File path: assets/icons/graduation_cap.svg
+  SvgGenImage get graduationCap =>
+      const SvgGenImage('assets/icons/graduation_cap.svg');
+
+  /// File path: assets/icons/hand.svg
+  SvgGenImage get hand => const SvgGenImage('assets/icons/hand.svg');
+
+  /// File path: assets/icons/hand_coins.svg
+  SvgGenImage get handCoins => const SvgGenImage('assets/icons/hand_coins.svg');
+
+  /// File path: assets/icons/hourglass.svg
+  SvgGenImage get hourglass => const SvgGenImage('assets/icons/hourglass.svg');
+
+  /// File path: assets/icons/house.svg
+  SvgGenImage get house => const SvgGenImage('assets/icons/house.svg');
+
+  /// File path: assets/icons/id_card.svg
+  SvgGenImage get idCard => const SvgGenImage('assets/icons/id_card.svg');
+
+  /// File path: assets/icons/image.svg
+  SvgGenImage get image => const SvgGenImage('assets/icons/image.svg');
+
+  /// File path: assets/icons/info.svg
+  SvgGenImage get info => const SvgGenImage('assets/icons/info.svg');
+
+  /// File path: assets/icons/key_round.svg
+  SvgGenImage get keyRound => const SvgGenImage('assets/icons/key_round.svg');
+
+  /// File path: assets/icons/languages.svg
+  SvgGenImage get languages => const SvgGenImage('assets/icons/languages.svg');
+
+  /// File path: assets/icons/library.svg
+  SvgGenImage get library => const SvgGenImage('assets/icons/library.svg');
+
+  /// File path: assets/icons/life_buoy.svg
+  SvgGenImage get lifeBuoy => const SvgGenImage('assets/icons/life_buoy.svg');
+
+  /// File path: assets/icons/link.svg
+  SvgGenImage get link => const SvgGenImage('assets/icons/link.svg');
+
+  /// File path: assets/icons/list_checks.svg
+  SvgGenImage get listChecks =>
+      const SvgGenImage('assets/icons/list_checks.svg');
+
+  /// File path: assets/icons/loader.svg
+  SvgGenImage get loader => const SvgGenImage('assets/icons/loader.svg');
+
+  /// File path: assets/icons/loader_circle.svg
+  SvgGenImage get loaderCircle =>
+      const SvgGenImage('assets/icons/loader_circle.svg');
+
+  /// File path: assets/icons/lock.svg
+  SvgGenImage get lock => const SvgGenImage('assets/icons/lock.svg');
+
+  /// File path: assets/icons/log_in.svg
+  SvgGenImage get logIn => const SvgGenImage('assets/icons/log_in.svg');
+
+  /// File path: assets/icons/log_out.svg
+  SvgGenImage get logOut => const SvgGenImage('assets/icons/log_out.svg');
+
+  /// File path: assets/icons/mail.svg
+  SvgGenImage get mail => const SvgGenImage('assets/icons/mail.svg');
+
+  /// File path: assets/icons/map_pin.svg
+  SvgGenImage get mapPin => const SvgGenImage('assets/icons/map_pin.svg');
+
+  /// File path: assets/icons/message_square.svg
+  SvgGenImage get messageSquare =>
+      const SvgGenImage('assets/icons/message_square.svg');
+
+  /// File path: assets/icons/message_square_text.svg
+  SvgGenImage get messageSquareText =>
+      const SvgGenImage('assets/icons/message_square_text.svg');
+
+  /// File path: assets/icons/mic.svg
+  SvgGenImage get mic => const SvgGenImage('assets/icons/mic.svg');
+
+  /// File path: assets/icons/minimize_2.svg
+  SvgGenImage get minimize2 => const SvgGenImage('assets/icons/minimize_2.svg');
+
+  /// File path: assets/icons/monitor_up.svg
+  SvgGenImage get monitorUp => const SvgGenImage('assets/icons/monitor_up.svg');
+
+  /// File path: assets/icons/moon.svg
+  SvgGenImage get moon => const SvgGenImage('assets/icons/moon.svg');
+
+  /// File path: assets/icons/navigation.svg
+  SvgGenImage get navigation =>
+      const SvgGenImage('assets/icons/navigation.svg');
+
+  /// File path: assets/icons/newspaper.svg
+  SvgGenImage get newspaper => const SvgGenImage('assets/icons/newspaper.svg');
+
+  /// File path: assets/icons/paperclip.svg
+  SvgGenImage get paperclip => const SvgGenImage('assets/icons/paperclip.svg');
+
+  /// File path: assets/icons/pen_line.svg
+  SvgGenImage get penLine => const SvgGenImage('assets/icons/pen_line.svg');
+
+  /// File path: assets/icons/pencil.svg
+  SvgGenImage get pencil => const SvgGenImage('assets/icons/pencil.svg');
+
+  /// File path: assets/icons/phone.svg
+  SvgGenImage get phone => const SvgGenImage('assets/icons/phone.svg');
+
+  /// File path: assets/icons/phone_off.svg
+  SvgGenImage get phoneOff => const SvgGenImage('assets/icons/phone_off.svg');
+
+  /// File path: assets/icons/plus.svg
+  SvgGenImage get plus => const SvgGenImage('assets/icons/plus.svg');
+
+  /// File path: assets/icons/refresh_cw.svg
+  SvgGenImage get refreshCw => const SvgGenImage('assets/icons/refresh_cw.svg');
+
+  /// File path: assets/icons/rotate_ccw.svg
+  SvgGenImage get rotateCcw => const SvgGenImage('assets/icons/rotate_ccw.svg');
+
+  /// File path: assets/icons/rotate_cw.svg
+  SvgGenImage get rotateCw => const SvgGenImage('assets/icons/rotate_cw.svg');
+
+  /// File path: assets/icons/route.svg
+  SvgGenImage get route => const SvgGenImage('assets/icons/route.svg');
+
+  /// File path: assets/icons/scan_face.svg
+  SvgGenImage get scanFace => const SvgGenImage('assets/icons/scan_face.svg');
+
+  /// File path: assets/icons/scan_line.svg
+  SvgGenImage get scanLine => const SvgGenImage('assets/icons/scan_line.svg');
+
+  /// File path: assets/icons/search.svg
+  SvgGenImage get search => const SvgGenImage('assets/icons/search.svg');
+
+  /// File path: assets/icons/search_x.svg
+  SvgGenImage get searchX => const SvgGenImage('assets/icons/search_x.svg');
+
+  /// File path: assets/icons/send.svg
+  SvgGenImage get send => const SvgGenImage('assets/icons/send.svg');
+
+  /// File path: assets/icons/settings.svg
+  SvgGenImage get settings => const SvgGenImage('assets/icons/settings.svg');
+
+  /// File path: assets/icons/share_2.svg
+  SvgGenImage get share2 => const SvgGenImage('assets/icons/share_2.svg');
+
+  /// File path: assets/icons/shield_alert.svg
+  SvgGenImage get shieldAlert =>
+      const SvgGenImage('assets/icons/shield_alert.svg');
+
+  /// File path: assets/icons/shield_check.svg
+  SvgGenImage get shieldCheck =>
+      const SvgGenImage('assets/icons/shield_check.svg');
+
+  /// File path: assets/icons/signal.svg
+  SvgGenImage get signal => const SvgGenImage('assets/icons/signal.svg');
+
+  /// File path: assets/icons/sliders_horizontal.svg
+  SvgGenImage get slidersHorizontal =>
+      const SvgGenImage('assets/icons/sliders_horizontal.svg');
+
+  /// File path: assets/icons/smartphone.svg
+  SvgGenImage get smartphone =>
+      const SvgGenImage('assets/icons/smartphone.svg');
+
+  /// File path: assets/icons/square.svg
+  SvgGenImage get square => const SvgGenImage('assets/icons/square.svg');
+
+  /// File path: assets/icons/square_check.svg
+  SvgGenImage get squareCheck =>
+      const SvgGenImage('assets/icons/square_check.svg');
+
+  /// File path: assets/icons/sun.svg
+  SvgGenImage get sun => const SvgGenImage('assets/icons/sun.svg');
+
+  /// File path: assets/icons/sun_moon.svg
+  SvgGenImage get sunMoon => const SvgGenImage('assets/icons/sun_moon.svg');
+
+  /// File path: assets/icons/target.svg
+  SvgGenImage get target => const SvgGenImage('assets/icons/target.svg');
+
+  /// File path: assets/icons/thumbs_down.svg
+  SvgGenImage get thumbsDown =>
+      const SvgGenImage('assets/icons/thumbs_down.svg');
+
+  /// File path: assets/icons/thumbs_up.svg
+  SvgGenImage get thumbsUp => const SvgGenImage('assets/icons/thumbs_up.svg');
+
+  /// File path: assets/icons/unlink.svg
+  SvgGenImage get unlink => const SvgGenImage('assets/icons/unlink.svg');
+
+  /// File path: assets/icons/upload.svg
+  SvgGenImage get upload => const SvgGenImage('assets/icons/upload.svg');
+
+  /// File path: assets/icons/user.svg
+  SvgGenImage get user => const SvgGenImage('assets/icons/user.svg');
+
+  /// File path: assets/icons/user_plus.svg
+  SvgGenImage get userPlus => const SvgGenImage('assets/icons/user_plus.svg');
+
+  /// File path: assets/icons/user_round.svg
+  SvgGenImage get userRound => const SvgGenImage('assets/icons/user_round.svg');
+
+  /// File path: assets/icons/user_round_pen.svg
+  SvgGenImage get userRoundPen =>
+      const SvgGenImage('assets/icons/user_round_pen.svg');
+
+  /// File path: assets/icons/users.svg
+  SvgGenImage get users => const SvgGenImage('assets/icons/users.svg');
+
+  /// File path: assets/icons/video.svg
+  SvgGenImage get video => const SvgGenImage('assets/icons/video.svg');
+
+  /// File path: assets/icons/video_off.svg
+  SvgGenImage get videoOff => const SvgGenImage('assets/icons/video_off.svg');
+
+  /// File path: assets/icons/wallet.svg
+  SvgGenImage get wallet => const SvgGenImage('assets/icons/wallet.svg');
+
+  /// File path: assets/icons/wifi.svg
+  SvgGenImage get wifi => const SvgGenImage('assets/icons/wifi.svg');
+
+  /// File path: assets/icons/wifi_off.svg
+  SvgGenImage get wifiOff => const SvgGenImage('assets/icons/wifi_off.svg');
+
+  /// File path: assets/icons/x.svg
+  SvgGenImage get x => const SvgGenImage('assets/icons/x.svg');
+
+  /// File path: assets/icons/zap.svg
+  SvgGenImage get zap => const SvgGenImage('assets/icons/zap.svg');
+
+  /// File path: assets/icons/zap_off.svg
+  SvgGenImage get zapOff => const SvgGenImage('assets/icons/zap_off.svg');
+
+  /// List of all assets
+  List<SvgGenImage> get values => [
+    arrowRight,
+    arrowRightCircle,
+    arrowUp,
+    arrowUpDown,
+    badgeDollarSign,
+    batteryFull,
+    bell,
+    bellOff,
+    bookmark,
+    bookmarkCheck,
+    building2,
+    calendar,
+    calendarCheck,
+    calendarClock,
+    calendarDays,
+    calendarPlus,
+    camera,
+    cameraOff,
+    check,
+    chevronLeft,
+    chevronRight,
+    circle,
+    circleAlert,
+    circleCheck,
+    circleDot,
+    circleHelp,
+    circleX,
+    clock,
+    columns2,
+    copy,
+    creditCard,
+    delete,
+    download,
+    ellipsis,
+    eye,
+    fileCheck,
+    fileClock,
+    filePen,
+    fileSignature,
+    fileText,
+    fileUp,
+    fileX,
+    folder,
+    folderOpen,
+    gitCompare,
+    globe,
+    graduationCap,
+    hand,
+    handCoins,
+    hourglass,
+    house,
+    idCard,
+    image,
+    info,
+    keyRound,
+    languages,
+    library,
+    lifeBuoy,
+    link,
+    listChecks,
+    loader,
+    loaderCircle,
+    lock,
+    logIn,
+    logOut,
+    mail,
+    mapPin,
+    messageSquare,
+    messageSquareText,
+    mic,
+    minimize2,
+    monitorUp,
+    moon,
+    navigation,
+    newspaper,
+    paperclip,
+    penLine,
+    pencil,
+    phone,
+    phoneOff,
+    plus,
+    refreshCw,
+    rotateCcw,
+    rotateCw,
+    route,
+    scanFace,
+    scanLine,
+    search,
+    searchX,
+    send,
+    settings,
+    share2,
+    shieldAlert,
+    shieldCheck,
+    signal,
+    slidersHorizontal,
+    smartphone,
+    square,
+    squareCheck,
+    sun,
+    sunMoon,
+    target,
+    thumbsDown,
+    thumbsUp,
+    unlink,
+    upload,
+    user,
+    userPlus,
+    userRound,
+    userRoundPen,
+    users,
+    video,
+    videoOff,
+    wallet,
+    wifi,
+    wifiOff,
+    x,
+    zap,
+    zapOff,
+  ];
+}
+
 class $AssetsIcons16Gen {
   const $AssetsIcons16Gen();
 
@@ -375,6 +891,7 @@ abstract final class UikitAssets {
 
   static const $AssetsFlagsGen flags = $AssetsFlagsGen();
   static const $AssetsFontsGen fonts = $AssetsFontsGen();
+  static const $AssetsIconsGen icons = $AssetsIconsGen();
   static const $AssetsIcons16Gen icons16 = $AssetsIcons16Gen();
   static const $AssetsIcons20Gen icons20 = $AssetsIcons20Gen();
   static const $AssetsIcons24Gen icons24 = $AssetsIcons24Gen();
