@@ -37,6 +37,9 @@ export 'buttons/button_cell.dart';
 // Pincode
 export 'pincode/pincode.dart';
 
+// Chip
+export 'chip/chip.dart';
+
 // Checkbox
 export 'checkbox/checkbox.dart';
 export 'checkbox/checkbox_card.dart';

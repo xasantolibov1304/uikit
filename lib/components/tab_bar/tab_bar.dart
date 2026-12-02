@@ -2,13 +2,24 @@
 import 'package:flutter/material.dart';
 
 // Project imports:
-import 'package:uikit/theme/radii/uikit_radii.dart';
 import 'package:uikit/theme/app_typography_theme_data.dart';
 import 'package:uikit/theme/color_theme_data.dart';
-import 'package:uikit/theme/shadows/shadows.dart';
 
-const _defaultHeight = 40.0;
+const _segmentHeight = 36.0;
+const _segmentRadius = 8.0;
 
+// The container's padding and the gap between segments are both 4px. Each
+// indicator is inset 2px on the sides, so the outer edges add 2px to 2px.
+const _inset = 4.0;
+
+/// Container corner: the segment radius plus its inset, so the corners
+/// stay concentric.
+const _containerRadius = _segmentRadius + _inset;
+
+/// Segmented control from the 4Prep design system ("Segment").
+///
+/// Put 2–4 labels in it; every segment takes an equal share of the width.
+/// Colors come from [SegmentColors].
 class CommonTabBar extends StatelessWidget {
   const CommonTabBar({
     required this.tabLabels,
@@ -25,11 +36,18 @@ class CommonTabBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.segmentColors;
+    final labelStyle = context.baseTextStyle.base3;
+
     return Container(
       margin: margin,
+      padding: const EdgeInsets.symmetric(
+        vertical: _inset,
+        horizontal: _inset / 2,
+      ),
       decoration: BoxDecoration(
-        color: context.surfaceColors.primary,
-        borderRadius: BorderRadius.circular(context.radii.lg),
+        color: colors.track,
+        borderRadius: BorderRadius.circular(_containerRadius),
       ),
       child: TabBar(
         onTap: onTap,
@@ -38,24 +56,35 @@ class CommonTabBar extends StatelessWidget {
         labelPadding: EdgeInsets.zero,
         splashFactory: NoSplash.splashFactory,
         indicatorSize: TabBarIndicatorSize.tab,
-        labelColor: context.textColors.primary,
-        indicatorPadding: const EdgeInsets.all(2),
-        splashBorderRadius: BorderRadius.circular(context.radii.md),
-        labelStyle: context.baseTextStyle.base3,
-        indicatorColor: context.surfaceColors.primary,
-        unselectedLabelColor: context.textColors.primary,
-        dividerColor: context.systemColors.transparent,
-        unselectedLabelStyle: context.baseTextStyle.base3,
-        indicator: BoxDecoration(
-          color: context.surfaceColors.tertiary,
-          borderRadius: BorderRadius.circular(context.radii.md),
-          boxShadow: CommonShadows.compactShadow,
+        indicatorPadding: const EdgeInsets.symmetric(horizontal: _inset / 2),
+        dividerColor: Colors.transparent,
+        overlayColor: WidgetStateProperty.all(Colors.transparent),
+        labelColor: colors.selectedText,
+        unselectedLabelColor: colors.text,
+        labelStyle: labelStyle.copyWith(
+          fontWeight: FontWeight.w600,
+          height: 18 / 14,
         ),
-        tabs: tabLabels
-            .map((item) => Tab(text: item, height: _defaultHeight))
-            .toList(),
-        overlayColor:
-            WidgetStateProperty.all(context.systemColors.transparent),
+        unselectedLabelStyle: labelStyle.copyWith(
+          fontWeight: FontWeight.w500,
+          height: 20 / 14,
+        ),
+        indicator: BoxDecoration(
+          color: colors.selected,
+          borderRadius: BorderRadius.circular(_segmentRadius),
+          boxShadow: [
+            BoxShadow(
+              color: colors.selectedShadow,
+              blurRadius: 3,
+              offset: const Offset(0, 1),
+            ),
+          ],
+        ),
+        tabs: [
+          for (final label in tabLabels)
+            // TabBar adds indicatorWeight (2px) below the tab.
+            Tab(text: label, height: _segmentHeight - 2),
+        ],
       ),
     );
   }

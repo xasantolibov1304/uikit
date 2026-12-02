@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 
 // Project imports:
+import 'package:uikit/components/icon/app_icon.dart';
 import 'package:uikit/common/gesture_detector.dart';
 import 'package:uikit/components/inputs/input_field.dart';
 import 'package:uikit/gen/assets.gen.dart';
@@ -83,7 +84,7 @@ class IdInputField extends StatelessWidget {
       trailingIcon: onScanTap != null
           ? CommonGestureDetector(
               onTap: onScanTap,
-              child: UikitAssets.icons24.scan.svg(),
+              child: AppIcon(UikitAssets.icons.scanLine),
             )
           : null,
       captionIconPath: captionIconPath,

@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 
 // Project imports:
+import 'package:uikit/components/icon/app_icon.dart';
 import 'package:uikit/common/gesture_detector.dart';
 import 'package:uikit/components/inputs/input_field.dart';
 import 'package:uikit/gen/assets.gen.dart';
@@ -87,7 +88,7 @@ class DateInputField extends StatelessWidget {
       trailingIcon: onSelectDateTap != null
           ? CommonGestureDetector(
               onTap: onSelectDateTap,
-              child: UikitAssets.icons24.calendar.svg(),
+              child: AppIcon(UikitAssets.icons.calendar),
             )
           : null,
       hintText: hintText ?? ddMMyyyyDot.toLowerCase(),

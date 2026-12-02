@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_multi_formatter/flutter_multi_formatter.dart';
 
 // Project imports:
+import 'package:uikit/components/icon/app_icon.dart';
 import 'package:uikit/common/gesture_detector.dart';
 import 'package:uikit/components/inputs/input_field.dart';
 import 'package:uikit/gen/assets.gen.dart';
@@ -123,7 +124,7 @@ class _PhoneTextFieldState extends State<PhoneTextField> {
       trailingIcon: widget.onContactsTap != null
           ? CommonGestureDetector(
               onTap: widget.onContactsTap,
-              child: UikitAssets.icons24.contact.svg(),
+              child: AppIcon(UikitAssets.icons.userRound),
             )
           : null,
       inputFormatters: mask != null ? [mask] : null,

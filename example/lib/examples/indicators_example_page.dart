@@ -54,7 +54,7 @@ class _IndicatorsExamplePageState extends State<IndicatorsExamplePage> {
 
   // Linear Progress Indicator properties
   double _linearProgress = 0.65;
-  LinearProgressIndicatorType _linearType = LinearProgressIndicatorType.neutral;
+  LinearProgressIndicatorType _linearType = LinearProgressIndicatorType.brand;
   String _linearCaption = 'Upload Progress';
   String _linearSubtitle = 'File upload in progress...';
   String _linearAdditionalCaption = '65%';
@@ -569,7 +569,7 @@ class _IndicatorsExamplePageState extends State<IndicatorsExamplePage> {
           caption: 'Success Progress',
           subtitle: 'Upload completed',
           additionalCaption: '100%',
-          type: LinearProgressIndicatorType.neutral,
+          type: LinearProgressIndicatorType.success,
         ),
         const SizedBox(height: 24),
         _buildSliderControl(

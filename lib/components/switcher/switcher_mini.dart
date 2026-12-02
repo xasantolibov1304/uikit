@@ -1,11 +1,14 @@
 // Flutter imports:
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/widgets.dart';
 
 // Project imports:
-import 'package:uikit/theme/color_theme_data.dart';
+import 'package:uikit/components/switcher/switcher.dart';
 
-const _switchSize = Size(52, 32);
-
+/// Same as [Switcher].
+///
+/// The 4Prep design has a single 44×28 toggle, which is already smaller
+/// than the old mini (52×32), so this now draws a [Switcher].
+@Deprecated('Use Switcher')
 class SwitcherMini extends StatelessWidget {
   const SwitcherMini({
     required this.value,
@@ -22,29 +25,10 @@ class SwitcherMini extends StatelessWidget {
   final bool isEnabled;
 
   @override
-  Widget build(BuildContext context) {
-    return Opacity(
-      opacity: readonly ? 0.5 : 1,
-      child: SizedBox(
-        width: _switchSize.width,
-        height: _switchSize.height,
-        child: FittedBox(
-          fit: BoxFit.contain,
-          child: CupertinoSwitch(
-            value: value,
-            onChanged: (readonly || !isEnabled) ? null : onChanged,
-            thumbColor: isEnabled
-                ? context.systemColors.white
-                : context.borderColors.primary,
-            activeTrackColor: isEnabled
-                ? context.borderColors.success
-                : context.surfaceColors.muted,
-            inactiveTrackColor: isEnabled
-                ? context.surfaceColors.muted
-                : context.borderColors.secondary,
-          ),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => Switcher(
+        value: value,
+        onChanged: onChanged,
+        readonly: readonly,
+        isEnabled: isEnabled,
+      );
 }

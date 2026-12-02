@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 // Project imports:
+import 'package:uikit/components/icon/app_icon.dart';
 import 'package:uikit/common/gesture_detector.dart';
 import 'package:uikit/components/inputs/input_field.dart';
 import 'package:uikit/gen/assets.gen.dart';
@@ -109,9 +110,20 @@ class DoubleParameterInputField extends StatelessWidget {
       trailingIcon: onSelectTap != null
           ? CommonGestureDetector(
               onTap: onSelectTap,
-              child: UikitAssets.icons24.chevronDown.svg(),
+              child: const _ChevronDown(),
             )
           : null,
     );
   }
+}
+
+/// The icon set only has chevron-right; turned to point down.
+class _ChevronDown extends StatelessWidget {
+  const _ChevronDown();
+
+  @override
+  Widget build(BuildContext context) => RotatedBox(
+        quarterTurns: 1,
+        child: AppIcon(UikitAssets.icons.chevronRight),
+      );
 }

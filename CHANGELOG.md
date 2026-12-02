@@ -15,6 +15,62 @@
   `Palette.ink` (green-tinted neutrals). Primary is `brand 50` in both
   modes; tertiary is `brand 10` / `brand 90`; ghost text is `brand 80` /
   `brand 40`.
+* `InputField` (and every input built on it) follows the 4Prep design:
+  the label sits above the field instead of floating inside it, the field
+  is 52px with `radii.lg` corners, a 1px `InputColors.border` outline and
+  14px padding, the value is 15/22, and focus draws a 1.5px accent border
+  with a 3px soft ring. Error / warning / success outline the field in the
+  matching text color. Leading / trailing icons get 20px and
+  `InputColors.icon` through `IconTheme`; the clear button uses the new
+  `circle-x` icon.
+* Password, date, time, select, search, ID, phone, double-parameter and
+  currency inputs use the new `AppIcon` set instead of the old colored
+  24px SVGs. Chevron down / up are `chevron-right` turned with
+  `RotatedBox`; the phone contacts button is `user-round`.
+* **Breaking:** `InputFieldSize` is now `small` 40, `medium` 48, `large` 52
+  (was 48 / 56 / 64). `InputField.floatingLabelBehavior` is removed.
+* `Switcher` follows the 4Prep "Toggle": a 44×28 track (was 68×32) with a
+  22px round thumb 3px in, brand track when on, and colors from the new
+  `SwitcherColors`. Disabled and read-only switchers are drawn at 50%
+  opacity. `SwitcherMini` is deprecated and now draws a `Switcher`.
+* `CommonLinearProgressIndicator` (and `LinearProgressBarIndicator`)
+  follows the 4Prep "Progress bar": 6px high (was 4) with pill ends and a
+  `ProgressColors.track` background. New `LinearProgressIndicatorType.brand`
+  (brand 80 / brand 40 fill) is the default; it was `success`. Pass
+  `type: LinearProgressIndicatorType.success` to keep the old green bar.
+* `CommonTabBar` follows the 4Prep "Segment": 36px segments with 8px
+  corners in a 44px track (4px padding and gap, 12px corners). The selected
+  segment is filled with a soft shadow and a 14/18 semibold label;
+  unselected labels are 14/20 medium. Colors come from the new
+  `SegmentColors`.
+* **Breaking:** `BadgeWidget` follows the 4Prep design: a 24px label with
+  `label` (was `title`), `type` and an optional `icon` widget (was
+  `leadingIcon: SvgPicture`) that gets the text color and 14px size through
+  `IconTheme`. `count` and `isEnabled` are removed. `BadgeWidgetType` is now
+  `reach`, `goal`, `safety`, `warning`, `done`, `neutral`, `danger` and
+  `paid` (outline only); the default is `neutral`.
+
+### Added
+* `SegmentColors` theme extension (`context.segmentColors`,
+  `lightSegmentColors`, `darkSegmentColors`,
+  `UikitTheme.light/dark(segmentColors:)`).
+* `ProgressColors` theme extension (`context.progressColors`,
+  `lightProgressColors`, `darkProgressColors`,
+  `UikitTheme.light/dark(progressColors:)`).
+* `SwitcherColors` theme extension (`context.switcherColors`,
+  `lightSwitcherColors`, `darkSwitcherColors`,
+  `UikitTheme.light/dark(switcherColors:)`).
+* `InputColors` theme extension (`context.inputColors`, `lightInputColors`,
+  `darkInputColors`, `UikitTheme.light/dark(inputColors:)`).
+* `ChipWidget`: selectable filter / option chip (36px pill, 14px medium
+  label, check icon when `isSelected`). Colors come from the new
+  `ChipColors` theme extension (`context.chipColors`, `lightChipColors`,
+  `darkChipColors`, `UikitTheme.light/dark(chipColors:)`).
+* `BadgeColors` theme extension (`context.badgeColors`, `lightBadgeColors`,
+  `darkBadgeColors`), overridable through `UikitTheme.light/dark(badgeColors:)`.
+* 119 design system icons in `UikitAssets.icons` and the `AppIcon` widget,
+  which takes its size and color from `IconTheme`. `eye-off` (Lucide) is
+  added on top of the Figma set for the password field.
 
 ## 2.3.0
 

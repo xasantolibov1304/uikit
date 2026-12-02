@@ -8,17 +8,19 @@ import 'package:flutter_svg/svg.dart';
 // Project imports:
 import 'package:uikit/theme/radii/uikit_radii.dart';
 import 'package:uikit/common/gesture_detector.dart';
+import 'package:uikit/components/icon/app_icon.dart';
 import 'package:uikit/components/loaders/loading_indicator.dart';
 import 'package:uikit/gen/assets.gen.dart';
 import 'package:uikit/theme/app_typography_theme_data.dart';
 import 'package:uikit/theme/color_theme_data.dart';
 
-const _iconSize = 24.0;
+const _iconSize = 20.0;
 
+/// Field height. The 4Prep design uses [large] (52px).
 enum InputFieldSize {
-  small(48),
-  medium(56),
-  large(64);
+  small(40),
+  medium(48),
+  large(52);
 
   final double size;
 
@@ -54,10 +56,9 @@ class InputField extends StatefulWidget {
     this.keyboardType = TextInputType.text,
     this.textAlignVertical = TextAlignVertical.center,
     this.textCapitalization = TextCapitalization.sentences,
-    this.floatingLabelBehavior = FloatingLabelBehavior.auto,
     this.iconsCrossAxisAlignment = CrossAxisAlignment.center,
     //
-    this.contentPadding = const EdgeInsets.symmetric(horizontal: 12),
+    this.contentPadding = const EdgeInsets.symmetric(horizontal: 14),
     //
     this.isEnabled = true,
     this.readonly = false,
@@ -83,6 +84,7 @@ class InputField extends StatefulWidget {
     super.key,
   });
 
+  /// Shown above the field (never inside it).
   final String? label;
   final String? hintText;
   final String? initialValue;
@@ -106,7 +108,6 @@ class InputField extends StatefulWidget {
   final TextInputAction? textInputAction;
   final TextAlignVertical textAlignVertical;
   final TextCapitalization textCapitalization;
-  final FloatingLabelBehavior floatingLabelBehavior;
   final CrossAxisAlignment iconsCrossAxisAlignment;
 
   final EdgeInsets? contentPadding;
@@ -125,6 +126,8 @@ class InputField extends StatefulWidget {
   final bool showCounter;
   final List<TextInputFormatter>? inputFormatters;
 
+  /// Icons get the field's icon color and a 20px size through [IconTheme],
+  /// so an `AppIcon` needs no extra arguments.
   final Widget? leadingIcon;
   final Widget? trailingIcon;
 
@@ -189,20 +192,33 @@ class _InputFieldState extends State<InputField> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          if (widget.label != null) ...[
+            _buildLabel(),
+            const SizedBox(height: 6),
+          ],
           FormField(
             validator: widget.validator,
             initialValue: widget.initialValue,
             builder: (FormFieldState<Object?> formFieldState) {
+              final isFocused = _hasFocus && widget.isEnabled;
               return Container(
                 padding: widget.contentPadding,
                 height: _isMultiline ? null : widget.size.size,
                 decoration: BoxDecoration(
                   border: Border.all(
-                    width: 2,
+                    width: isFocused || _hasStatusBorder ? 1.5 : 1,
                     color: _borderColor,
                   ),
-                  color: context.surfaceColors.secondary,
-                  borderRadius: BorderRadius.circular(context.radii.xl),
+                  color: context.inputColors.fill,
+                  borderRadius: BorderRadius.circular(context.radii.lg),
+                  boxShadow: isFocused
+                      ? [
+                          BoxShadow(
+                            color: context.inputColors.focusRing,
+                            spreadRadius: 3,
+                          ),
+                        ]
+                      : null,
                 ),
                 child: _buildInputContent(),
               );
@@ -214,44 +230,41 @@ class _InputFieldState extends State<InputField> {
     );
   }
 
+  TextStyle get _textStyle => context.baseTextStyle.base2.copyWith(
+        height: 22 / 15,
+        color: context.inputColors.text,
+      );
+
   InputDecoration get _buildInputDecoration {
     return InputDecoration(
-      contentPadding: const EdgeInsets.all(4),
-      floatingLabelBehavior: widget.floatingLabelBehavior,
-      labelStyle: context.baseTextStyle.base4.copyWith(
-        color: context.textColors.tertiary,
-      ),
+      isDense: true,
+      contentPadding: EdgeInsets.zero,
       helperStyle: context.baseTextStyle.base4,
       counterStyle: context.baseTextStyle.base4,
-      hintStyle: context.baseTextStyle.base1.copyWith(
-        color: context.textColors.tertiary,
-      ),
-      floatingLabelStyle: context.baseTextStyle.base4.copyWith(
-        color: context.textColors.tertiary,
-      ),
-      label: widget.label != null ? _buildLabel() : null,
+      hintStyle: _textStyle.copyWith(color: context.inputColors.hint),
       hintText: widget.isEnabled ? widget.hintText : null,
     );
   }
 
   Widget _buildLabel() {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Text(
-          widget.label!,
-          style: context.baseTextStyle.base4.copyWith(
-            color: context.textColors.tertiary,
-          ),
-        ),
-        if (widget.isRequired)
-          Text(
-            '*',
-            style: context.baseTextStyle.base4.copyWith(
-              color: context.textColors.error,
+    final style = context.baseTextStyle.base3.copyWith(
+      fontWeight: FontWeight.w500,
+      height: 20 / 14,
+      color: context.inputColors.label,
+    );
+
+    return Text.rich(
+      TextSpan(
+        text: widget.label,
+        style: style,
+        children: [
+          if (widget.isRequired)
+            TextSpan(
+              text: ' *',
+              style: style.copyWith(color: context.textColors.error),
             ),
-          ),
-      ],
+        ],
+      ),
     );
   }
 
@@ -284,7 +297,7 @@ class _InputFieldState extends State<InputField> {
       height: _iconSize,
       child: CommonGestureDetector(
         onTap: _onClear,
-        child: UikitAssets.icons24.closeCircle.svg(),
+        child: AppIcon(UikitAssets.icons.circleX),
       ),
     );
   }
@@ -353,20 +366,24 @@ class _InputFieldState extends State<InputField> {
     return hasValidationError ? InputFieldStatus.error : widget.status;
   }
 
-  Color get _borderColor {
-    if (!widget.isEnabled) return Colors.transparent;
+  /// Error, warning and success draw a 1.5px colored outline.
+  bool get _hasStatusBorder =>
+      widget.isEnabled && _inputStatus != InputFieldStatus.info;
 
-    if (_hasFocus) return context.borderColors.secondary;
+  Color get _borderColor {
+    if (!widget.isEnabled) return context.inputColors.border;
+
+    if (_hasFocus) return context.inputColors.focusBorder;
 
     switch (_inputStatus) {
       case InputFieldStatus.error:
-        return context.surfaceColors.error;
+        return context.textColors.error;
       case InputFieldStatus.warning:
-        return context.surfaceColors.warning;
+        return context.textColors.warning;
       case InputFieldStatus.success:
-        return context.surfaceColors.success;
-      default:
-        return Colors.transparent;
+        return context.textColors.success;
+      case InputFieldStatus.info:
+        return context.inputColors.border;
     }
   }
 
@@ -436,16 +453,23 @@ class _InputFieldState extends State<InputField> {
   }
 
   Widget _buildInputRow() {
+    return IconTheme.merge(
+      data: IconThemeData(size: _iconSize, color: context.inputColors.icon),
+      child: _buildInputRowContent(),
+    );
+  }
+
+  Widget _buildInputRowContent() {
     return Row(
       crossAxisAlignment: widget.iconsCrossAxisAlignment,
       children: [
         if (widget.leadingIcon != null) ...[
           widget.leadingIcon!,
-          const SizedBox(width: 8),
+          const SizedBox(width: 10),
         ],
         Expanded(
           child: TextField(
-            cursorHeight: 16,
+            cursorHeight: 20,
             autocorrect: false,
             onTap: widget.onTap,
             focusNode: _focusNode,
@@ -455,7 +479,7 @@ class _InputFieldState extends State<InputField> {
             minLines: widget.minLines,
             maxLines: widget.maxLines,
             maxLength: widget.maxLength,
-            cursorColor: context.textColors.primary,
+            cursorColor: context.inputColors.focusBorder,
             readOnly: widget.readonly,
             autofocus: widget.autofocus,
             onChanged: widget.onChanged,
@@ -464,7 +488,7 @@ class _InputFieldState extends State<InputField> {
             obscureText: widget.obscureText,
             keyboardType: widget.keyboardType,
             decoration: _buildInputDecoration,
-            style: context.baseTextStyle.base1,
+            style: _textStyle,
             inputFormatters: widget.inputFormatters,
             textInputAction: widget.textInputAction,
             onEditingComplete: widget.onEditingComplete,
@@ -477,15 +501,15 @@ class _InputFieldState extends State<InputField> {
           const SizedBox(width: 12),
         ],
         if (widget.isLoading) ...[
-          const SizedBox(width: 8),
+          const SizedBox(width: 10),
           const LoadingIndicator(),
         ],
         if (_shouldShowClear()) ...[
-          const SizedBox(width: 8),
+          const SizedBox(width: 10),
           _buildClearButton(),
         ],
         if (widget.trailingIcon != null) ...[
-          const SizedBox(width: 8),
+          const SizedBox(width: 10),
           widget.trailingIcon!,
         ],
       ],

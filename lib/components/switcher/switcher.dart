@@ -5,15 +5,18 @@ import 'package:flutter/material.dart';
 import 'package:uikit/common/gesture_detector.dart';
 import 'package:uikit/theme/color_theme_data.dart';
 
-const _switchWidth = 68.0;
-const _switchHeight = 32.0;
-
-const _thumbWidth = 40.0;
-const _thumbHeight = 28.0;
-const _thumbPadding = 2.0;
+const _trackWidth = 44.0;
+const _trackHeight = 28.0;
+const _thumbSize = 22.0;
+const _thumbInset = 3.0;
 
 const _animationDuration = Duration(milliseconds: 200);
 
+/// On/off switch from the 4Prep design system ("Toggle").
+///
+/// 44×28 track with a 22px thumb; colors come from [SwitcherColors].
+/// When it sits in a settings row, make the whole row the touch target
+/// (≥44px), as `SwitcherCard` does.
 class Switcher extends StatelessWidget {
   const Switcher({
     required this.value,
@@ -31,61 +34,49 @@ class Switcher extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final trackColor = value
-        ? (isEnabled
-            ? context.borderColors.success
-            : context.surfaceColors.muted)
-        : (isEnabled
-            ? context.surfaceColors.muted
-            : context.borderColors.secondary);
-    final thumbColor =
-        isEnabled ? context.systemColors.white : context.borderColors.primary;
+    final colors = context.switcherColors;
+    final canToggle = !readonly && isEnabled;
 
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Opacity(
-          opacity: readonly ? 0.5 : 1.0,
-          child: CommonGestureDetector(
-            onTap: (readonly || !isEnabled) ? null : () => onChanged(!value),
-            child: AnimatedContainer(
-              width: _switchWidth,
-              height: _switchHeight,
+    return Semantics(
+      toggled: value,
+      enabled: canToggle,
+      child: Opacity(
+        opacity: canToggle ? 1 : 0.5,
+        child: CommonGestureDetector(
+          onTap: canToggle ? () => onChanged(!value) : null,
+          child: AnimatedContainer(
+            width: _trackWidth,
+            height: _trackHeight,
+            duration: _animationDuration,
+            padding: const EdgeInsets.all(_thumbInset),
+            decoration: BoxDecoration(
+              color: value ? colors.activeTrack : colors.track,
+              borderRadius: BorderRadius.circular(_trackHeight / 2),
+            ),
+            child: AnimatedAlign(
+              curve: Curves.easeInOut,
               duration: _animationDuration,
-              padding: const EdgeInsets.all(_thumbPadding),
-              decoration: BoxDecoration(
-                color: trackColor,
-                borderRadius: BorderRadius.circular(_switchHeight / 2),
-              ),
-              child: Stack(
-                children: [
-                  AnimatedAlign(
-                    curve: Curves.easeInOut,
-                    duration: _animationDuration,
-                    alignment:
-                        value ? Alignment.centerRight : Alignment.centerLeft,
-                    child: Container(
-                      width: _thumbWidth,
-                      height: _thumbHeight,
-                      decoration: BoxDecoration(
-                        color: thumbColor,
-                        borderRadius: BorderRadius.circular(_thumbHeight / 2),
-                        boxShadow: [
-                          BoxShadow(
-                            blurRadius: 4,
-                            offset: const Offset(0, 2),
-                            color: context.systemColors.black.withValues(alpha: 0.15),
-                          ),
-                        ],
-                      ),
+              alignment: value ? Alignment.centerRight : Alignment.centerLeft,
+              child: AnimatedContainer(
+                width: _thumbSize,
+                height: _thumbSize,
+                duration: _animationDuration,
+                decoration: BoxDecoration(
+                  color: value ? colors.activeThumb : colors.thumb,
+                  shape: BoxShape.circle,
+                  boxShadow: [
+                    BoxShadow(
+                      color: colors.thumbShadow,
+                      blurRadius: 3,
+                      offset: const Offset(0, 1),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
         ),
-      ],
+      ),
     );
   }
 }

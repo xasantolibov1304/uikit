@@ -187,6 +187,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/eye.svg
   SvgGenImage get eye => const SvgGenImage('assets/icons/eye.svg');
 
+  /// File path: assets/icons/eye_off.svg
+  SvgGenImage get eyeOff => const SvgGenImage('assets/icons/eye_off.svg');
+
   /// File path: assets/icons/file_check.svg
   SvgGenImage get fileCheck => const SvgGenImage('assets/icons/file_check.svg');
 
@@ -492,6 +495,7 @@ class $AssetsIconsGen {
     download,
     ellipsis,
     eye,
+    eyeOff,
     fileCheck,
     fileClock,
     filePen,

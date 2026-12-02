@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 
 // Project imports:
+import 'package:uikit/components/icon/app_icon.dart';
 import 'package:uikit/common/gesture_detector.dart';
 import 'package:uikit/components/inputs/input_field.dart';
 import 'package:uikit/gen/assets.gen.dart';
@@ -103,9 +104,12 @@ class _SelectInputFieldState extends State<SelectInputField> {
       trailingIcon: widget.onSelectTap != null
           ? CommonGestureDetector(
               onTap: _handleSelectTap,
-              child: _isExpanded
-                  ? UikitAssets.icons24.chevronUp.svg()
-                  : UikitAssets.icons24.chevronDown.svg(),
+              // The icon set only has chevron-right; turn it to point
+              // down, or up while the list is open.
+              child: RotatedBox(
+                quarterTurns: _isExpanded ? 3 : 1,
+                child: AppIcon(UikitAssets.icons.chevronRight),
+              ),
             )
           : null,
       captionIconPath: widget.captionIconPath,
