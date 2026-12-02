@@ -42,7 +42,8 @@ void main() {
       expect(darkTextColors.primary, isNot(lightTextColors.primary));
       expect(darkIconColors.primary, isNot(lightIconColors.primary));
       expect(darkBorderColors.primary, isNot(lightBorderColors.primary));
-      expect(darkButtonColors.primary, isNot(lightButtonColors.primary));
+      // Primary is the brand fill in both modes; secondary turns over.
+      expect(darkButtonColors.secondary, isNot(lightButtonColors.secondary));
       expect(
         darkSurfaceColors.primary.computeLuminance(),
         lessThan(darkTextColors.primary.computeLuminance()),

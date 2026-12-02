@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 // Project imports:
 import 'package:uikit/uikit.dart';
 
-const _iconSize = 24.0;
+const _iconSize = 20.0;
 
 enum ButtonType {
   primary,
@@ -19,7 +19,7 @@ enum ButtonType {
 enum ButtonSize {
   small(40),
   medium(48),
-  large(56);
+  large(52);
 
   final double height;
 
@@ -43,7 +43,7 @@ class Button extends StatelessWidget {
     this.type = ButtonType.primary,
     //
     this.margin = EdgeInsets.zero,
-    this.padding = const EdgeInsets.symmetric(horizontal: 16),
+    this.padding,
     //
     this.isLoading = false,
     this.showText = true,
@@ -57,6 +57,7 @@ class Button extends StatelessWidget {
   final String text;
   final Color? textColor;
 
+  /// Icons get the button's text color and a 20px size through [IconTheme].
   final Widget? iconStart;
   final Widget? iconEnd;
 
@@ -71,14 +72,17 @@ class Button extends StatelessWidget {
   ///
   /// [ButtonSize.medium] - 48px
   ///
-  /// [ButtonSize.large] - 56px
+  /// [ButtonSize.large] - 52px
   final ButtonSize size;
 
   final void Function()? onTap;
   final void Function()? onLongPress;
 
   final EdgeInsets margin;
-  final EdgeInsets padding;
+
+  /// Defaults to 20px horizontal ([ButtonSize.large], [ButtonSize.medium])
+  /// or 14px ([ButtonSize.small]).
+  final EdgeInsets? padding;
 
   final bool isLoading;
   final bool showText;
@@ -96,92 +100,100 @@ class Button extends StatelessWidget {
       child: CommonInkWell(
         width: width,
         margin: margin,
-        padding: padding,
+        padding: padding ?? _padding,
         height: size.height,
         onLongPress: onLongPress,
+        border: _border(context),
         borderRadius: _borderRadius(context),
         splashColor: _splashColor(context),
         onTap: isEnabled && !isLoading ? onTap : null,
         hoverColor: isEnabled || isLoading ? _hoverColor(context) : null,
         color: isEnabled ? _enabledColor(context) : _disabledColor(context),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            if (!isLoading)
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  if (iconStart != null) ...[
-                    SizedBox(
-                      width: _iconSize,
-                      height: _iconSize,
-                      child: iconStart!,
-                    ),
-                    const SizedBox(width: 8),
-                  ],
-                  Column(
-                    children: [
-                      if (showText)
-                        Text(
-                          text,
-                          style: _textStyle(context),
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      if (subtext != null) _subtextWidget(context),
+        child: IconTheme.merge(
+          data: IconThemeData(
+            size: _iconSize,
+            color: _textColor(context),
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              if (!isLoading)
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    if (iconStart != null) ...[
+                      SizedBox(
+                        width: _iconSize,
+                        height: _iconSize,
+                        child: iconStart!,
+                      ),
+                      const SizedBox(width: 8),
                     ],
-                  ),
-                  if (iconEnd != null) ...[
-                    const SizedBox(width: 8),
-                    SizedBox(
-                      width: _iconSize,
-                      height: _iconSize,
-                      child: iconEnd!,
-                    ),
-                  ],
-                  if (count != null) ...[
-                    const SizedBox(width: 8),
-                    SizedBox(
-                      width: _badgeSize,
-                      height: _badgeSize,
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(context.radii.full),
-                        child: ColorFiltered(
-                          colorFilter: ColorFilter.mode(
-                            _badgeColor(context),
-                            BlendMode.srcOut,
+                    Column(
+                      children: [
+                        if (showText)
+                          Text(
+                            text,
+                            style: _textStyle(context),
+                            overflow: TextOverflow.ellipsis,
                           ),
-                          child: Center(
-                            child: Text(
-                              '$count',
-                              maxLines: 1,
-                              style: context.titleTextStyle.title3,
+                        if (subtext != null) _subtextWidget(context),
+                      ],
+                    ),
+                    if (iconEnd != null) ...[
+                      const SizedBox(width: 8),
+                      SizedBox(
+                        width: _iconSize,
+                        height: _iconSize,
+                        child: iconEnd!,
+                      ),
+                    ],
+                    if (count != null) ...[
+                      const SizedBox(width: 8),
+                      SizedBox(
+                        width: _badgeSize,
+                        height: _badgeSize,
+                        child: ClipRRect(
+                          borderRadius:
+                              BorderRadius.circular(context.radii.full),
+                          child: ColorFiltered(
+                            colorFilter: ColorFilter.mode(
+                              _badgeColor(context),
+                              BlendMode.srcOut,
+                            ),
+                            child: Center(
+                              child: Text(
+                                '$count',
+                                maxLines: 1,
+                                style: context.titleTextStyle.title3,
+                              ),
                             ),
                           ),
                         ),
                       ),
+                    ],
+                  ],
+                )
+              else
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Column(
+                      children: [
+                        LoadingIndicator(
+                          size: _loadingSize,
+                          color: _textColor(context),
+                        ),
+                        if (showSubtext && subtext != null) ...[
+                          SizedBox(height: 4),
+                          _subtextWidget(context),
+                        ]
+                      ],
                     ),
                   ],
-                ],
-              )
-            else
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Column(
-                    children: [
-                      LoadingIndicator(
-                        size: _loadingSize,
-                        color: _textColor(context),
-                      ),
-                      if (showSubtext && subtext != null) ...[
-                        SizedBox(height: 4),
-                        _subtextWidget(context),
-                      ]
-                    ],
-                  ),
-                ],
-              ),
-          ],
+                ),
+            ],
+          ),
         ),
       ),
     );
@@ -206,13 +218,29 @@ class Button extends StatelessWidget {
   ///
 
   BorderRadius _borderRadius(BuildContext context) => switch (size) {
-        ButtonSize.small => BorderRadius.circular(context.radii.lg),
-        ButtonSize.large || ButtonSize.medium => BorderRadius.circular(context.radii.xl),
+        ButtonSize.small => BorderRadius.circular(context.radii.md),
+        ButtonSize.large || ButtonSize.medium => BorderRadius.circular(context.radii.lg),
       };
+
+  ///
+  /// Button Border
+  ///
+
+  BoxBorder? _border(BuildContext context) {
+    if (!isEnabled || type != ButtonType.secondary) {
+      return null;
+    }
+    return Border.all(color: Theme.of(context).buttonColors.secondaryBorder);
+  }
 
   ///
   /// Button Sizes
   ///
+
+  EdgeInsets get _padding => switch (size) {
+        ButtonSize.large || ButtonSize.medium => const EdgeInsets.symmetric(horizontal: 20),
+        ButtonSize.small => const EdgeInsets.symmetric(horizontal: 14),
+      };
 
   double get _loadingSize => switch (size) {
         ButtonSize.large || ButtonSize.medium => 24,
@@ -229,29 +257,32 @@ class Button extends StatelessWidget {
   ///
 
   TextStyle _textStyle(BuildContext context) {
-    return context.titleTextStyle.title3.copyWith(
+    final titleTextStyle = context.titleTextStyle;
+    final style = switch (size) {
+      ButtonSize.large || ButtonSize.medium => titleTextStyle.title3,
+      ButtonSize.small => titleTextStyle.title4,
+    };
+    return style.copyWith(
       color: _textColor(context),
     );
   }
 
   Color _textColor(BuildContext context) {
-    final textColors = context.textColors;
+    final buttonColors = Theme.of(context).buttonColors;
     if (!isEnabled) {
-      return textColors.tertiary;
+      return buttonColors.disabledText;
     }
     if (textColor != null) {
       return textColor!;
     }
     return switch (type) {
-      ButtonType.ghost ||
-      ButtonType.tertiary ||
-      ButtonType.secondary =>
-        textColors.primary,
-      ButtonType.inverted ||
-      ButtonType.positive ||
-      ButtonType.negative ||
-      ButtonType.primary =>
-        textColors.invert,
+      ButtonType.primary => buttonColors.primaryText,
+      ButtonType.secondary => buttonColors.secondaryText,
+      ButtonType.tertiary => buttonColors.tertiaryText,
+      ButtonType.inverted => buttonColors.invertedText,
+      ButtonType.ghost => buttonColors.ghostText,
+      ButtonType.positive => buttonColors.positiveText,
+      ButtonType.negative => buttonColors.negativeText,
     };
   }
 
@@ -263,17 +294,7 @@ class Button extends StatelessWidget {
     if (!isEnabled) {
       return context.surfaceColors.muted.withValues(alpha: 0.5);
     }
-    return switch (type) {
-      ButtonType.primary ||
-      ButtonType.inverted ||
-      ButtonType.positive ||
-      ButtonType.negative =>
-        context.textColors.invert,
-      ButtonType.secondary ||
-      ButtonType.tertiary ||
-      ButtonType.ghost =>
-        context.textColors.primary,
-    };
+    return _textColor(context);
   }
 
   ///
