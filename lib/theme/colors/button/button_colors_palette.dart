@@ -11,27 +11,47 @@ final darkButtonColors = _generatePaletteFromBrightness(Brightness.dark);
 ButtonColors _generatePaletteFromBrightness(Brightness brightness) {
   if (brightness == Brightness.light) {
     return ButtonColors(
-      primary: Palette.gray[80]!,
-      secondary: Palette.gray[20]!,
-      tertiary: Palette.gray[0]!,
+      primary: Palette.brand[50]!,
+      secondary: Palette.gray[0]!,
+      tertiary: Palette.brand[10]!,
       inverted: Palette.gray[100]!,
       ghost: const Color(0x00000000),
       positive: Palette.green[50]!,
       negative: Palette.red[60]!,
-      disabled: Palette.gray[40]!,
+      disabled: Palette.gray[20]!,
+      //
+      primaryText: const Color(0xFF000000),
+      secondaryText: Palette.ink[100]!,
+      tertiaryText: Palette.brand[80]!,
+      invertedText: Palette.gray[0]!,
+      ghostText: Palette.brand[80]!,
+      positiveText: Palette.gray[0]!,
+      negativeText: Palette.gray[0]!,
+      disabledText: Palette.gray[50]!,
+      //
+      secondaryBorder: Palette.ink[30]!,
     );
   } else {
     return ButtonColors(
-      // Primary, inverted, positive and negative buttons carry
-      // `textColors.invert` — dark here — so their fills are the light ends.
-      primary: Palette.gray[10]!,
-      secondary: Palette.gray[80]!,
-      tertiary: Palette.gray[90]!,
+      primary: Palette.brand[50]!,
+      secondary: Palette.ink[90]!,
+      tertiary: Palette.brand[90]!,
       inverted: Palette.gray[0]!,
       ghost: const Color(0x00000000),
       positive: Palette.green[40]!,
       negative: Palette.red[40]!,
-      disabled: Palette.gray[70]!,
+      disabled: Palette.gray[80]!,
+      //
+      primaryText: const Color(0xFF000000),
+      secondaryText: Palette.ink[10]!,
+      tertiaryText: Palette.brand[40]!,
+      invertedText: Palette.gray[100]!,
+      ghostText: Palette.brand[40]!,
+      positiveText: Palette.gray[100]!,
+      negativeText: Palette.gray[100]!,
+      disabledText: Palette.gray[50]!,
+      //
+      secondaryBorder: Palette.ink[70]!,
     );
   }
 }

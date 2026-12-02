@@ -60,16 +60,10 @@ class _ButtonsExamplePageState extends State<ButtonsExamplePage> {
                 isEnabled: _enable,
                 width: _width,
                 iconStart: _showIconStart
-                    ? Icon(Icons.refresh_rounded,
-                        color: Theme.of(context).brightness == Brightness.light
-                            ? Colors.white
-                            : Colors.black)
+                    ? const Icon(Icons.refresh_rounded)
                     : null,
                 iconEnd: _showIconEnd
-                    ? Icon(Icons.arrow_forward_ios,
-                        color: Theme.of(context).brightness == Brightness.light
-                            ? Colors.white
-                            : Colors.black)
+                    ? const Icon(Icons.arrow_forward_ios)
                     : null,
               ),
             ),
