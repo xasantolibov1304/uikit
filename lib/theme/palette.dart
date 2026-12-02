@@ -156,6 +156,30 @@ class Palette {
     },
   );
 
+  /// Brand (mint) — 4Prep accent.
+  static const MaterialColor brand = MaterialColor(
+    0xFF3CDCC0,
+    <int, Color>{
+      10: Color(0xFFE3F6F1), // Brand 10
+      40: Color(0xFF5FE3CB), // Brand 40
+      50: Color(0xFF3CDCC0), // Brand 50
+      80: Color(0xFF0B5E51), // Brand 80
+      90: Color(0xFF10302A), // Brand 90
+    },
+  );
+
+  /// Ink — green-tinted neutrals that sit with [brand].
+  static const MaterialColor ink = MaterialColor(
+    0xFF121A18,
+    <int, Color>{
+      10: Color(0xFFE9F0EE), // Ink 10
+      30: Color(0xFFC5D0CC), // Ink 30
+      70: Color(0xFF34443F), // Ink 70
+      90: Color(0xFF121A18), // Ink 90
+      100: Color(0xFF0F1A17), // Ink 100
+    },
+  );
+
   /// Purple
   static const MaterialColor purple = MaterialColor(
     0xFF8A3FFC,

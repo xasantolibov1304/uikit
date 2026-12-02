@@ -1,3 +1,21 @@
+## Unreleased — new design
+
+### Changed
+* `Button` follows the 4Prep design: `ButtonSize.large` is 52px (was 56),
+  icons are 20px and take the button's text color through `IconTheme`,
+  horizontal padding defaults to 20px (14px for `small`), corners are
+  `radii.lg` (`radii.md` for `small`), `small` text is `title4`, and the
+  secondary button has a 1px `secondaryBorder` outline. `padding` is now
+  nullable; passing one still overrides the default.
+* `ButtonColors` carries the text color of every type (`primaryText`,
+  `secondaryText`, `tertiaryText`, `invertedText`, `ghostText`,
+  `positiveText`, `negativeText`, `disabledText`) and `secondaryBorder`.
+  Apps that build their own `ButtonColors(...)` must pass these.
+* Default button colors use the new `Palette.brand` (mint) and
+  `Palette.ink` (green-tinted neutrals). Primary is `brand 50` in both
+  modes; tertiary is `brand 10` / `brand 90`; ghost text is `brand 80` /
+  `brand 40`.
+
 ## 2.3.0
 
 ### Changed
