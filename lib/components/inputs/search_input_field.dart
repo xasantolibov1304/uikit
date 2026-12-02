@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 // Project imports:
+import 'package:uikit/components/icon/app_icon.dart';
 import 'package:uikit/components/inputs/input_field.dart';
 import 'package:uikit/gen/assets.gen.dart';
 
@@ -98,7 +99,7 @@ class SearchInputField extends StatelessWidget {
       textInputAction: textInputAction,
       captionHelperText: captionHelperText,
       textCapitalization: textCapitalization,
-      leadingIcon: UikitAssets.icons24.search.svg(),
+      leadingIcon: AppIcon(UikitAssets.icons.search),
     );
   }
 }

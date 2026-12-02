@@ -35,7 +35,7 @@ class InputSlider extends StatelessWidget {
         : Stack(
             clipBehavior: Clip.none,
             children: [
-              if (child != null) child!,
+              ?child,
               Positioned(
                 left: 0,
                 right: 0,

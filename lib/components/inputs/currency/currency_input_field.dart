@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 
 // Project imports:
+import 'package:uikit/components/icon/app_icon.dart';
 import 'package:uikit/components/dropdown/dropdown.dart';
 import 'package:uikit/components/inputs/amount_input_field.dart';
 import 'package:uikit/components/inputs/currency/currency_type.dart';
@@ -164,7 +165,10 @@ class _CurrencyInputFieldState extends State<CurrencyInputField> {
                         style: context.titleTextStyle.title3,
                       ),
                       const SizedBox(width: 6),
-                      UikitAssets.icons24.arrowDown.svg(),
+                      RotatedBox(
+                        quarterTurns: 1,
+                        child: AppIcon(UikitAssets.icons.chevronRight),
+                      ),
                     ],
                   ),
                 ),

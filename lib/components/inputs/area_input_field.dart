@@ -120,17 +120,13 @@ class _AreaInputFieldState extends State<AreaInputField> {
       initialValue: widget.initialValue,
       keyboardType: widget.keyboardType,
       trailingIcon: widget.trailingIcon,
-      contentPadding: EdgeInsets.symmetric(
-        vertical: 8,
-        horizontal: 12,
-      ),
+      contentPadding: const EdgeInsets.all(14),
       captionIconPath: widget.captionIconPath,
       inputFormatters: widget.inputFormatters,
       textInputAction: widget.textInputAction,
       captionHelperText: widget.captionHelperText,
       textCapitalization: widget.textCapitalization,
       iconsCrossAxisAlignment: CrossAxisAlignment.start,
-      floatingLabelBehavior: FloatingLabelBehavior.always,
     );
   }
 }

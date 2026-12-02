@@ -18,7 +18,7 @@ class _InputsExamplePageState extends State<InputsExamplePage> {
   String _captionText = 'Caption text';
   String _captionHelperText = 'Helper text';
   String _suffixValue = 'Suffix';
-  InputFieldSize _size = InputFieldSize.medium;
+  InputFieldSize _size = InputFieldSize.large;
   InputFieldStatus _status = InputFieldStatus.info;
   bool _isEnabled = true;
   bool _isRequired = false;

@@ -19,10 +19,16 @@ ThemeData createThemeData({
 
   /// ---- Colors ----
   required AdditionalColors additionalColors,
+  required BadgeColors badgeColors,
   required BorderColors borderColors,
   required ButtonColors buttonColors,
+  required ChipColors chipColors,
   required IconColors iconColors,
+  required InputColors inputColors,
+  required ProgressColors progressColors,
+  required SegmentColors segmentColors,
   required SurfaceColors surfaceColors,
+  required SwitcherColors switcherColors,
   required SystemColors systemColors,
   required TextColors textColors,
 
@@ -53,10 +59,16 @@ ThemeData createThemeData({
       extensions: {
         /// ---- Colors ----
         additionalColors,
+        badgeColors,
         borderColors,
         buttonColors,
+        chipColors,
         iconColors,
+        inputColors,
+        progressColors,
+        segmentColors,
         surfaceColors,
+        switcherColors,
         systemColors,
         textColors,
 

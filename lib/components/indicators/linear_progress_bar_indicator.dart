@@ -13,7 +13,7 @@ class LinearProgressBarIndicator extends StatelessWidget {
     this.subtitle,
     this.additionalCaption,
     this.additionalSubtitle,
-    this.type = LinearProgressIndicatorType.success,
+    this.type = LinearProgressIndicatorType.brand,
     super.key,
   });
 
@@ -91,6 +91,7 @@ class LinearProgressBarIndicator extends StatelessWidget {
 
   Color _textColors(BuildContext context) {
     switch (type) {
+      case LinearProgressIndicatorType.brand:
       case LinearProgressIndicatorType.neutral:
         return context.textColors.primary;
       case LinearProgressIndicatorType.warning:

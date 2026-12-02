@@ -47,7 +47,7 @@ class _SwitcherExamplePageState extends State<SwitcherExamplePage> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  SwitcherMini(
+                  Switcher(
                     value: _value,
                     onChanged: (value) => setState(() => _value = value),
                     isEnabled: _isEnabled,
@@ -62,6 +62,37 @@ class _SwitcherExamplePageState extends State<SwitcherExamplePage> {
               ),
             ),
             const SizedBox(height: 24),
+
+            _buildSectionTitle('Light / Dark'),
+            for (final theme in [UikitTheme.light(), UikitTheme.dark()])
+              Theme(
+                data: theme,
+                child: Builder(
+                  builder: (context) => Container(
+                    width: double.infinity,
+                    margin: const EdgeInsets.only(bottom: 12),
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      color: context.surfaceColors.primary,
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Row(
+                      children: [
+                        Switcher(
+                          value: _value,
+                          onChanged: (value) => setState(() => _value = value),
+                        ),
+                        const SizedBox(width: 24),
+                        Switcher(
+                          value: !_value,
+                          onChanged: (value) => setState(() => _value = !value),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            const SizedBox(height: 12),
 
             // Different Switcher States Preview
             _buildSectionTitle('Different Switcher States'),
@@ -78,7 +109,7 @@ class _SwitcherExamplePageState extends State<SwitcherExamplePage> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       const Text('Enabled ON'),
-                      SwitcherMini(
+                      Switcher(
                         value: true,
                         onChanged: (value) {},
                       ),
@@ -89,7 +120,7 @@ class _SwitcherExamplePageState extends State<SwitcherExamplePage> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       const Text('Enabled OFF'),
-                      SwitcherMini(
+                      Switcher(
                         value: false,
                         onChanged: (value) {},
                       ),
@@ -100,7 +131,7 @@ class _SwitcherExamplePageState extends State<SwitcherExamplePage> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       const Text('Disabled ON'),
-                      SwitcherMini(
+                      Switcher(
                         value: true,
                         onChanged: (value) {},
                         isEnabled: false,
@@ -112,7 +143,7 @@ class _SwitcherExamplePageState extends State<SwitcherExamplePage> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       const Text('Disabled OFF'),
-                      SwitcherMini(
+                      Switcher(
                         value: false,
                         onChanged: (value) {},
                         isEnabled: false,
@@ -124,7 +155,7 @@ class _SwitcherExamplePageState extends State<SwitcherExamplePage> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       const Text('Readonly ON'),
-                      SwitcherMini(
+                      Switcher(
                         value: true,
                         onChanged: (value) {},
                         readonly: true,
@@ -136,7 +167,7 @@ class _SwitcherExamplePageState extends State<SwitcherExamplePage> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       const Text('Readonly OFF'),
-                      SwitcherMini(
+                      Switcher(
                         value: false,
                         onChanged: (value) {},
                         readonly: true,

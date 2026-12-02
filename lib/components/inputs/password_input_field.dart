@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 
 // Project imports:
+import 'package:uikit/components/icon/app_icon.dart';
 import 'package:uikit/common/gesture_detector.dart';
 import 'package:uikit/components/inputs/input_field.dart';
 import 'package:uikit/gen/assets.gen.dart';
@@ -95,8 +96,8 @@ class _PasswordInputFieldState extends State<PasswordInputField> {
       trailingIcon: CommonGestureDetector(
         onTap: _toggleVisibility,
         child: _isVisible
-            ? UikitAssets.icons24.eye.svg()
-            : UikitAssets.icons24.eyeSlash.svg(),
+            ? AppIcon(UikitAssets.icons.eye)
+            : AppIcon(UikitAssets.icons.eyeOff),
       ),
       captionIconPath: widget.captionIconPath,
       textInputAction: widget.textInputAction,

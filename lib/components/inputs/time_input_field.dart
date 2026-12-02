@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 
 // Project imports:
+import 'package:uikit/components/icon/app_icon.dart';
 import 'package:uikit/common/bottom_sheets/bottom_sheet.dart';
 import 'package:uikit/common/bottom_sheets/date_picker/time_picker.dart';
 import 'package:uikit/common/gesture_detector.dart';
@@ -99,7 +100,7 @@ class TimeInputField extends StatelessWidget {
                       onChanged?.call(DateFormatterHelper.fHHmm(time)),
                 ),
               ),
-              child: UikitAssets.icons24.clock.svg(),
+              child: AppIcon(UikitAssets.icons.clock),
             )
           : null,
       inputFormatters: [DateTextFormatter(formatPattern: hhmm)],

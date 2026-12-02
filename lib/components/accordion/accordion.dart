@@ -87,7 +87,7 @@ class _AccordionState extends State<Accordion>
               ),
             ),
             SizeTransition(
-              axisAlignment: 1,
+              alignment: AlignmentDirectional.bottomStart,
               sizeFactor: _animation,
               child: Column(
                 mainAxisSize: MainAxisSize.min,

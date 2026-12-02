@@ -25,3 +25,5 @@ export 'file_upload_example_page.dart';
 export 'pincode_example_page.dart';
 export 'paged_segment_progress_indicator_example_page.dart';
 export 'refresher_example_page.dart';
+export 'icons_example_page.dart';
+export 'chip_example_page.dart';

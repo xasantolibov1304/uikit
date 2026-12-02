@@ -41,7 +41,7 @@ class DoubleSlider extends StatelessWidget {
           pressedElevation: 0,
           enabledThumbRadius: 14,
         ),
-        showValueIndicator: ShowValueIndicator.always,
+        showValueIndicator: ShowValueIndicator.onDrag,
         trackShape: const RoundedRectSliderTrackShape(),
         minThumbSeparation: (max - min) / 2,
         valueIndicatorColor: context.surfaceColors.tertiary,

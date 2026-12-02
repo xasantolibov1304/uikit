@@ -33,10 +33,16 @@ import 'package:uikit/theme/typographies/typographies.dart';
 abstract final class UikitTheme {
   static ThemeData light({
     AdditionalColors? additionalColors,
+    BadgeColors? badgeColors,
     BorderColors? borderColors,
     ButtonColors? buttonColors,
+    ChipColors? chipColors,
     IconColors? iconColors,
+    InputColors? inputColors,
+    ProgressColors? progressColors,
+    SegmentColors? segmentColors,
     SurfaceColors? surfaceColors,
+    SwitcherColors? switcherColors,
     SystemColors? systemColors,
     TextColors? textColors,
     AppGradients? appGradients,
@@ -52,10 +58,16 @@ abstract final class UikitTheme {
       create(
         brightness: Brightness.light,
         additionalColors: additionalColors,
+        badgeColors: badgeColors,
         borderColors: borderColors,
         buttonColors: buttonColors,
+        chipColors: chipColors,
         iconColors: iconColors,
+        inputColors: inputColors,
+        progressColors: progressColors,
+        segmentColors: segmentColors,
         surfaceColors: surfaceColors,
+        switcherColors: switcherColors,
         systemColors: systemColors,
         textColors: textColors,
         appGradients: appGradients,
@@ -71,10 +83,16 @@ abstract final class UikitTheme {
 
   static ThemeData dark({
     AdditionalColors? additionalColors,
+    BadgeColors? badgeColors,
     BorderColors? borderColors,
     ButtonColors? buttonColors,
+    ChipColors? chipColors,
     IconColors? iconColors,
+    InputColors? inputColors,
+    ProgressColors? progressColors,
+    SegmentColors? segmentColors,
     SurfaceColors? surfaceColors,
+    SwitcherColors? switcherColors,
     SystemColors? systemColors,
     TextColors? textColors,
     AppGradients? appGradients,
@@ -90,10 +108,16 @@ abstract final class UikitTheme {
       create(
         brightness: Brightness.dark,
         additionalColors: additionalColors,
+        badgeColors: badgeColors,
         borderColors: borderColors,
         buttonColors: buttonColors,
+        chipColors: chipColors,
         iconColors: iconColors,
+        inputColors: inputColors,
+        progressColors: progressColors,
+        segmentColors: segmentColors,
         surfaceColors: surfaceColors,
+        switcherColors: switcherColors,
         systemColors: systemColors,
         textColors: textColors,
         appGradients: appGradients,
@@ -110,10 +134,16 @@ abstract final class UikitTheme {
   static ThemeData create({
     required Brightness brightness,
     AdditionalColors? additionalColors,
+    BadgeColors? badgeColors,
     BorderColors? borderColors,
     ButtonColors? buttonColors,
+    ChipColors? chipColors,
     IconColors? iconColors,
+    InputColors? inputColors,
+    ProgressColors? progressColors,
+    SegmentColors? segmentColors,
     SurfaceColors? surfaceColors,
+    SwitcherColors? switcherColors,
     SystemColors? systemColors,
     TextColors? textColors,
     AppGradients? appGradients,
@@ -136,13 +166,24 @@ abstract final class UikitTheme {
       /// ---- Colors ----
       additionalColors: additionalColors ??
           (isLight ? lightAdditionalColors : darkAdditionalColors),
+      badgeColors:
+          badgeColors ?? (isLight ? lightBadgeColors : darkBadgeColors),
       borderColors:
           borderColors ?? (isLight ? lightBorderColors : darkBorderColors),
       buttonColors:
           buttonColors ?? (isLight ? lightButtonColors : darkButtonColors),
+      chipColors: chipColors ?? (isLight ? lightChipColors : darkChipColors),
       iconColors: iconColors ?? (isLight ? lightIconColors : darkIconColors),
+      inputColors:
+          inputColors ?? (isLight ? lightInputColors : darkInputColors),
+      progressColors: progressColors ??
+          (isLight ? lightProgressColors : darkProgressColors),
+      segmentColors: segmentColors ??
+          (isLight ? lightSegmentColors : darkSegmentColors),
       surfaceColors:
           surfaceColors ?? (isLight ? lightSurfaceColors : darkSurfaceColors),
+      switcherColors: switcherColors ??
+          (isLight ? lightSwitcherColors : darkSwitcherColors),
       systemColors:
           systemColors ?? (isLight ? lightSystemColors : darkSystemColors),
       textColors: resolvedTextColors,
