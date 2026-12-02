@@ -27,7 +27,7 @@ class _HomeScreenState extends State<HomeScreen> {
         automaticallyImplyLeading: false,
         backgroundColor: context.surfaceColors.primary,
       ),
-      transitionBuilder: (_, Widget child, __) {
+      transitionBuilder: (_, Widget child, _) {
         return AnimatedSwitcher(
           duration: const Duration(milliseconds: 300),
           child: child,
