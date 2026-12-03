@@ -33,6 +33,7 @@ import 'package:uikit/theme/typographies/typographies.dart';
 abstract final class UikitTheme {
   static ThemeData light({
     AdditionalColors? additionalColors,
+    AlertColors? alertColors,
     BadgeColors? badgeColors,
     BorderColors? borderColors,
     ButtonColors? buttonColors,
@@ -58,6 +59,7 @@ abstract final class UikitTheme {
       create(
         brightness: Brightness.light,
         additionalColors: additionalColors,
+        alertColors: alertColors,
         badgeColors: badgeColors,
         borderColors: borderColors,
         buttonColors: buttonColors,
@@ -83,6 +85,7 @@ abstract final class UikitTheme {
 
   static ThemeData dark({
     AdditionalColors? additionalColors,
+    AlertColors? alertColors,
     BadgeColors? badgeColors,
     BorderColors? borderColors,
     ButtonColors? buttonColors,
@@ -108,6 +111,7 @@ abstract final class UikitTheme {
       create(
         brightness: Brightness.dark,
         additionalColors: additionalColors,
+        alertColors: alertColors,
         badgeColors: badgeColors,
         borderColors: borderColors,
         buttonColors: buttonColors,
@@ -134,6 +138,7 @@ abstract final class UikitTheme {
   static ThemeData create({
     required Brightness brightness,
     AdditionalColors? additionalColors,
+    AlertColors? alertColors,
     BadgeColors? badgeColors,
     BorderColors? borderColors,
     ButtonColors? buttonColors,
@@ -166,6 +171,8 @@ abstract final class UikitTheme {
       /// ---- Colors ----
       additionalColors: additionalColors ??
           (isLight ? lightAdditionalColors : darkAdditionalColors),
+      alertColors:
+          alertColors ?? (isLight ? lightAlertColors : darkAlertColors),
       badgeColors:
           badgeColors ?? (isLight ? lightBadgeColors : darkBadgeColors),
       borderColors:

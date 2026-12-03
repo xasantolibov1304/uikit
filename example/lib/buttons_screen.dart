@@ -53,6 +53,14 @@ class _ButtonsScreenState extends State<ButtonsScreen> {
                     ),
                   ),
                   _buildExampleButton(
+                    'Alert',
+                    () => Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (context) => const AlertExamplePage(),
+                      ),
+                    ),
+                  ),
+                  _buildExampleButton(
                     'Refresher (logo) Example',
                     () => Navigator.of(context).push(
                       MaterialPageRoute(

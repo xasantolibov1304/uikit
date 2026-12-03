@@ -12,17 +12,18 @@ class CustomDialog {
     required String title,
     required String actionButtonText,
     required VoidCallback onAction,
-    ButtonType actionButtonType = ButtonType.ghost,
+    ButtonType actionButtonType = ButtonType.primary,
     String? description,
     String? cancelButtonText,
     VoidCallback? onCancel,
-    Axis axis = Axis.horizontal,
+    Axis axis = Axis.vertical,
+    bool barrierDismissible = true,
   }) {
     return showDialog(
       context: context,
       useSafeArea: true,
-      barrierDismissible: true,
-      barrierColor: context.systemColors.black.withValues(alpha: 0.8),
+      barrierDismissible: barrierDismissible,
+      barrierColor: context.alertColors.scrim,
       builder: (context) {
         return CustomAlertDialog(
           axis: axis,

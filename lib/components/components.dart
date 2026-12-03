@@ -2,6 +2,7 @@
 export 'accordion/accordion.dart';
 
 // Alerts
+export 'alerts/alert_card.dart';
 export 'alerts/info_alert.dart';
 export 'alerts/notice.dart';
 
