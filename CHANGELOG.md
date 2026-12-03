@@ -1,4 +1,4 @@
-## Unreleased
+## 2.4.0
 
 ### Changed
 * `CustomDialog.showAlertDialog` follows the 4Prep design: a 24px-corner card
