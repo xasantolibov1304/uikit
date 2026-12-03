@@ -19,6 +19,7 @@ ThemeData createThemeData({
 
   /// ---- Colors ----
   required AdditionalColors additionalColors,
+  required AlertColors alertColors,
   required BadgeColors badgeColors,
   required BorderColors borderColors,
   required ButtonColors buttonColors,
@@ -59,6 +60,7 @@ ThemeData createThemeData({
       extensions: {
         /// ---- Colors ----
         additionalColors,
+        alertColors,
         badgeColors,
         borderColors,
         buttonColors,

@@ -1,3 +1,23 @@
+## 2.4.0
+
+### Changed
+* `CustomDialog.showAlertDialog` follows the 4Prep design: a 24px-corner card
+  with a 20/26 title, 15/22 description and full-width 52px buttons over a
+  40% scrim (was 80% black).
+* `axis` now defaults to `Axis.vertical` (action on top, cancel under it);
+  `Axis.horizontal` puts cancel and action side by side in equal widths.
+* `actionButtonType` now defaults to `ButtonType.primary` and is applied; it
+  used to be ignored and the button was always `ghost`.
+
+### Added
+* `AlertCard`: floating card with an icon tile, title, description and a
+  full-width button (the splash "No internet" card), in `neutral`, `warning`,
+  `danger` and `success` types.
+* `barrierDismissible` in `CustomDialog.showAlertDialog`.
+* `AlertColors` theme extension (`context.alertColors`, `lightAlertColors`,
+  `darkAlertColors`, `UikitTheme.light/dark(alertColors:)`).
+* `CommonShadows.overlayShadow`.
+
 ## 2.3.3 — new design
 
 ### Changed

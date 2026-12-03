@@ -7,6 +7,8 @@ import 'package:uikit/theme/colors/colors.dart';
 extension ColorThemeDataExtension on ThemeData {
   AdditionalColors get additionalColors => extension<AdditionalColors>() ?? lightAdditionalColors;
 
+  AlertColors get alertColors => extension<AlertColors>() ?? lightAlertColors;
+
   BadgeColors get badgeColors => extension<BadgeColors>() ?? lightBadgeColors;
 
   BorderColors get borderColors => extension<BorderColors>() ?? lightBorderColors;
@@ -34,6 +36,8 @@ extension ColorThemeDataExtension on ThemeData {
 
 extension ColorThemeDataContextExtension on BuildContext {
   AdditionalColors get additionalColors => Theme.of(this).additionalColors;
+
+  AlertColors get alertColors => Theme.of(this).alertColors;
 
   BadgeColors get badgeColors => Theme.of(this).badgeColors;
 

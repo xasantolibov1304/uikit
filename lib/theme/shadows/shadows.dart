@@ -2,6 +2,21 @@
 import 'package:flutter/material.dart';
 
 class CommonShadows {
+  /// Figma `Shadow/Overlay`: dialogs and floating cards.
+  static const List<BoxShadow> overlayShadow = [
+    BoxShadow(
+      blurRadius: 6,
+      offset: Offset(0, 2),
+      color: Color(0x0F142019),
+    ),
+    BoxShadow(
+      blurRadius: 40,
+      spreadRadius: -14,
+      offset: Offset(0, 18),
+      color: Color(0x38142019),
+    ),
+  ];
+
   static const List<BoxShadow> smallShadow = [
     BoxShadow(
       blurRadius: 4,

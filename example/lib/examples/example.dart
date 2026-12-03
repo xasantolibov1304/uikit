@@ -27,3 +27,4 @@ export 'paged_segment_progress_indicator_example_page.dart';
 export 'refresher_example_page.dart';
 export 'icons_example_page.dart';
 export 'chip_example_page.dart';
+export 'alert_example_page.dart';

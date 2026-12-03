@@ -453,6 +453,7 @@ TextInputField(
 | Widget | Description |
 |---|---|
 | `showTopSnack(context, Snack.success(...))` | Snackbar: `neutral` `success` `warning` `error` `info` |
+| `AlertCard` | Floating card with icon, text and a full-width button (`AlertCardType`), e.g. "No internet" |
 | `InfoAlert` | Inline alert (`InfoAlertType`), dismissible |
 | `Notice` | Notice block (`NoticeType`) |
 | `CommonTooltip` | Tooltip |
