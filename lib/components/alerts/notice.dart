@@ -77,7 +77,7 @@ class Notice extends StatelessWidget {
                   Text(
                     description!,
                     style: context.baseTextStyle.base4.copyWith(
-                      color: context.textColors.secondary,
+                      color: _descriptionColor(context),
                     )
                   ),
                 ],
@@ -155,6 +155,23 @@ class Notice extends StatelessWidget {
         return context.iconColors.warning;
       case NoticeType.success:
         return context.iconColors.success;
+    }
+  }
+
+  /// The 4Prep Figma notices write in the dark shade of their type — the same
+  /// shades the badges use (an info notice is #1D3A8A, like a "safety" badge).
+  Color _descriptionColor(BuildContext context) {
+    switch (backgroundType) {
+      case NoticeType.neutral:
+        return context.textColors.secondary;
+      case NoticeType.info:
+        return context.badgeColors.safetyText;
+      case NoticeType.error:
+        return context.badgeColors.dangerText;
+      case NoticeType.warning:
+        return context.badgeColors.warningText;
+      case NoticeType.success:
+        return context.badgeColors.doneText;
     }
   }
 

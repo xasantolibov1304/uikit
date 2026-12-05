@@ -1,3 +1,11 @@
+## 2.5.1
+
+### Changed
+* `Notice` writes its description in the dark shade of its type, as in the
+  4Prep Figma: `info` #1D3A8A (`badgeColors.safetyText`), `error`
+  `dangerText`, `warning` `warningText`, `success` `doneText`. `neutral` keeps
+  `textColors.secondary`.
+
 ## 2.5.0
 
 ### Added

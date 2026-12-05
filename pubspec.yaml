@@ -2,7 +2,7 @@ name: uikit
 description: Design system UI kit (theme, typography, components, utils).
 publish_to: none
 
-version: 2.5.0
+version: 2.5.1
 
 environment:
   sdk: ^3.12.0
