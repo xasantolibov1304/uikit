@@ -1,3 +1,10 @@
+## 2.5.2
+
+### Fixed
+* `Notice` with only a description centres its icon on the text; it used to
+  sit at the top of a one-line description. With a title or a button the icon
+  still lines up with the first line.
+
 ## 2.5.1
 
 ### Changed

@@ -56,7 +56,11 @@ class Notice extends StatelessWidget {
         borderRadius: BorderRadius.circular(context.radii.xl),
       ),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        // A notice that is only a description centres its icon on the text;
+        // with a title or a button the icon stays by the first line.
+        crossAxisAlignment: title == null && buttonText == null
+            ? CrossAxisAlignment.center
+            : CrossAxisAlignment.start,
         children: [
           _icon(context),
           const SizedBox(width: 8),
