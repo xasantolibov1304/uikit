@@ -22,6 +22,8 @@ class ButtonColors extends ThemeExtension<ButtonColors> {
     required this.disabledText,
     //
     required this.secondaryBorder,
+    this.primaryDisabled,
+    this.primaryDisabledText,
   });
 
   /// Fills.
@@ -47,6 +49,11 @@ class ButtonColors extends ThemeExtension<ButtonColors> {
   /// 1px outline of the secondary button.
   final Color secondaryBorder;
 
+  /// A disabled [ButtonType.primary] button: a faded brand fill instead of
+  /// [disabled]. `null` falls back to [disabled] / [disabledText].
+  final Color? primaryDisabled;
+  final Color? primaryDisabledText;
+
   @override
   ButtonColors copyWith({
     Color? primary,
@@ -65,6 +72,8 @@ class ButtonColors extends ThemeExtension<ButtonColors> {
     Color? positiveText,
     Color? negativeText,
     Color? disabledText,
+    Color? primaryDisabled,
+    Color? primaryDisabledText,
     Color? secondaryBorder,
   }) =>
       ButtonColors(
@@ -84,6 +93,8 @@ class ButtonColors extends ThemeExtension<ButtonColors> {
         positiveText: positiveText ?? this.positiveText,
         negativeText: negativeText ?? this.negativeText,
         disabledText: disabledText ?? this.disabledText,
+        primaryDisabled: primaryDisabled ?? this.primaryDisabled,
+        primaryDisabledText: primaryDisabledText ?? this.primaryDisabledText,
         secondaryBorder: secondaryBorder ?? this.secondaryBorder,
       );
 
@@ -112,6 +123,8 @@ class ButtonColors extends ThemeExtension<ButtonColors> {
       positiveText: Color.lerp(positiveText, other.positiveText, t)!,
       negativeText: Color.lerp(negativeText, other.negativeText, t)!,
       disabledText: Color.lerp(disabledText, other.disabledText, t)!,
+      primaryDisabled: Color.lerp(primaryDisabled, other.primaryDisabled, t),
+      primaryDisabledText: Color.lerp(primaryDisabledText, other.primaryDisabledText, t),
       secondaryBorder: Color.lerp(secondaryBorder, other.secondaryBorder, t)!,
     );
   }

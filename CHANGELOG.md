@@ -1,3 +1,11 @@
+## 2.6.0
+
+### Added
+* `ButtonColors.primaryDisabled` / `primaryDisabledText`: a disabled
+  `ButtonType.primary` button is a faded brand fill (#A6EFE2, text #8E9C99 in
+  light, as in the 4Prep Figma) instead of the grey `disabled`. Other types keep
+  `disabled` / `disabledText`. Both are optional: `null` falls back to the grey.
+
 ## 2.5.2
 
 ### Fixed

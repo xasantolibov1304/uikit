@@ -270,7 +270,9 @@ class Button extends StatelessWidget {
   Color _textColor(BuildContext context) {
     final buttonColors = Theme.of(context).buttonColors;
     if (!isEnabled) {
-      return buttonColors.disabledText;
+      return type == ButtonType.primary
+          ? buttonColors.primaryDisabledText ?? buttonColors.disabledText
+          : buttonColors.disabledText;
     }
     if (textColor != null) {
       return textColor!;
@@ -341,6 +343,9 @@ class Button extends StatelessWidget {
   }
 
   Color _disabledColor(BuildContext context) {
-    return Theme.of(context).buttonColors.disabled;
+    final buttonColors = Theme.of(context).buttonColors;
+    return type == ButtonType.primary
+        ? buttonColors.primaryDisabled ?? buttonColors.disabled
+        : buttonColors.disabled;
   }
 }

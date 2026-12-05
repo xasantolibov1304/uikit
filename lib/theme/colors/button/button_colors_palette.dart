@@ -30,6 +30,9 @@ ButtonColors _generatePaletteFromBrightness(Brightness brightness) {
       disabledText: Palette.gray[50]!,
       //
       secondaryBorder: Palette.ink[30]!,
+      // 4Prep Figma, disabled "Kirish" on the sign-in page.
+      primaryDisabled: const Color(0xFFA6EFE2),
+      primaryDisabledText: const Color(0xFF8E9C99),
     );
   } else {
     return ButtonColors(
@@ -52,6 +55,9 @@ ButtonColors _generatePaletteFromBrightness(Brightness brightness) {
       disabledText: Palette.gray[50]!,
       //
       secondaryBorder: Palette.ink[70]!,
+      // Not designed yet: a dim brand fill, so it still reads as "primary".
+      primaryDisabled: Palette.brand[90]!,
+      primaryDisabledText: Palette.gray[50]!,
     );
   }
 }
