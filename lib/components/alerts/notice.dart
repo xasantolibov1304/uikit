@@ -27,8 +27,13 @@ class Notice extends StatelessWidget {
     this.iconType = NoticeType.neutral,
     this.buttonType = ButtonType.primary,
     this.onButtonTap,
+    this.icon,
     super.key,
   });
+
+  /// Replaces the [iconType] icon, e.g. `UikitAssets.icons.wifiOff`. It is
+  /// tinted with the [iconType] color and drawn at 24px, like the default one.
+  final SvgGenImage? icon;
 
   final String? title;
   final String? description;
@@ -105,6 +110,15 @@ class Notice extends StatelessWidget {
   }
 
   Widget _icon(BuildContext context) {
+    final icon = this.icon;
+    if (icon != null) {
+      return icon.svg(
+        width: 24,
+        height: 24,
+        colorFilter: ColorFilter.mode(_iconColor(context), BlendMode.srcIn),
+      );
+    }
+
     switch (iconType) {
       case NoticeType.neutral:
         return UikitAssets.icons24.infoFilled.svg(

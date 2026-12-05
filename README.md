@@ -455,7 +455,7 @@ TextInputField(
 | `showTopSnack(context, Snack.success(...))` | Snackbar: `neutral` `success` `warning` `error` `info` |
 | `AlertCard` | Floating card with icon, text and a full-width button (`AlertCardType`), e.g. "No internet" |
 | `InfoAlert` | Inline alert (`InfoAlertType`), dismissible |
-| `Notice` | Notice block (`NoticeType`) |
+| `Notice` | Notice block (`NoticeType`); `icon` replaces the type icon |
 | `CommonTooltip` | Tooltip |
 | `LoadingIndicator` / `OverlayLoader` | Spinner, full-screen loader overlay |
 | `LogoLoader` | Animated app logo loader (determinate `progress` or looping) |

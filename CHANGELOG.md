@@ -1,3 +1,9 @@
+## 2.5.0
+
+### Added
+* `icon` in `Notice`: an `SvgGenImage` (e.g. `UikitAssets.icons.wifiOff`) that
+  replaces the `iconType` icon, tinted with the `iconType` color at 24px.
+
 ## 2.4.0
 
 ### Changed
