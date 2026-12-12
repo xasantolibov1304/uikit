@@ -1,3 +1,21 @@
+## 2.7.0
+
+### Changed
+* `AppBarInternal` follows the 4Prep design: the back button is a 44px circle
+  with a 1px outline and a 20px chevron, side padding is 20px (was 16), the
+  title starts 12px after the button and the bar is 64px high (was 56).
+  The back icon color now comes from `AppBarColors`, not `IconColors`.
+* The `AppBarInternal` back button is native Liquid Glass on iOS 26+. Older
+  iOS versions and other platforms keep the flat circle.
+* **Apps must target iOS 15.0+ and build with Xcode 26+**, required by the new
+  `liquid_glass_ios_widgets` dependency.
+* Without a back button or custom `leading`, the title starts at the side
+  padding instead of leaving an empty leading slot.
+
+### Added
+* `AppBarColors` theme extension (`context.appBarColors`, `lightAppBarColors`,
+  `darkAppBarColors`, `UikitTheme.light/dark(appBarColors:)`).
+
 ## 2.6.0
 
 ### Added

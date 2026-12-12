@@ -28,3 +28,4 @@ export 'refresher_example_page.dart';
 export 'icons_example_page.dart';
 export 'chip_example_page.dart';
 export 'alert_example_page.dart';
+export 'auth_example_page.dart';

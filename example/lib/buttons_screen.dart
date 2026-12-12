@@ -37,6 +37,14 @@ class _ButtonsScreenState extends State<ButtonsScreen> {
                 padding: const EdgeInsets.all(16),
                 children: <Widget>[
                   _buildExampleButton(
+                    'Auth (App Bar)',
+                    () => Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (context) => const AuthExamplePage(),
+                      ),
+                    ),
+                  ),
+                  _buildExampleButton(
                     'Icons',
                     () => Navigator.of(context).push(
                       MaterialPageRoute(

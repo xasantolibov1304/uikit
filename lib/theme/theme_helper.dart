@@ -20,6 +20,7 @@ ThemeData createThemeData({
   /// ---- Colors ----
   required AdditionalColors additionalColors,
   required AlertColors alertColors,
+  required AppBarColors appBarColors,
   required BadgeColors badgeColors,
   required BorderColors borderColors,
   required ButtonColors buttonColors,
@@ -61,6 +62,7 @@ ThemeData createThemeData({
         /// ---- Colors ----
         additionalColors,
         alertColors,
+        appBarColors,
         badgeColors,
         borderColors,
         buttonColors,
