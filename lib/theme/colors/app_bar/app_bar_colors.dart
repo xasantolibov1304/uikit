@@ -9,8 +9,11 @@ class AppBarColors extends ThemeExtension<AppBarColors> {
     required this.buttonIcon,
   });
 
-  /// Fill and outline. Not used where the button is Liquid Glass (iOS 26+).
+  /// Fill of the button. Tints the glass where the button is Liquid Glass
+  /// (iOS 26+).
   final Color button;
+
+  /// Outline. Not used where the button is Liquid Glass.
   final Color buttonBorder;
 
   final Color buttonIcon;

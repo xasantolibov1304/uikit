@@ -18,6 +18,10 @@ const _titleGap = 12.0;
 const _buttonSize = 44.0;
 const _buttonIconSize = 20.0;
 
+/// Untinted glass turns light or dark with whatever is behind it, which hides
+/// the icon when the page background does not match the theme.
+const _glassTintOpacity = 0.7;
+
 /// App bar from the 4Prep design system, with a round back button.
 ///
 /// The button is native Liquid Glass on iOS 26+ and a flat circle elsewhere.
@@ -138,6 +142,7 @@ class AppBarInternal extends StatelessWidget implements PreferredSizeWidget {
         child: LiquidGlassAdaptive(
           glass: LiquidGlassContainer(
             shape: const LiquidGlassShape.circle(),
+            tint: colors.button.withValues(alpha: _glassTintOpacity),
             onTap: onTap,
             // The native glass view under the icon handles the touches.
             child: IgnorePointer(child: icon),

@@ -62,6 +62,17 @@ void main() {
         expect(decoration.border, Border.all(color: colors.buttonBorder));
         expect(tester.widget<AppIcon>(_backIcon).color, colors.buttonIcon);
       });
+
+      testWidgets('glass is tinted with the ${theme.brightness.name} fill',
+          (tester) async {
+        addTearDown(() => LiquidGlass.debugIsSupportLiquidGlassOverride = null);
+        LiquidGlass.debugIsSupportLiquidGlassOverride = true;
+        await _pushPage(tester, const AppBarInternal(), theme: theme);
+
+        final glass = tester
+            .widget<LiquidGlassContainer>(find.byType(LiquidGlassContainer));
+        expect(glass.tint, colors.button.withValues(alpha: 0.7));
+      });
     }
 
     testWidgets('back button pops the page', (tester) async {

@@ -1,3 +1,10 @@
+## 2.7.1
+
+### Fixed
+* The Liquid Glass back button of `AppBarInternal` is tinted with
+  `AppBarColors.button`, so its icon stays visible when the page background
+  does not match the theme (a light page in the dark theme, or the reverse).
+
 ## 2.7.0
 
 ### Changed
