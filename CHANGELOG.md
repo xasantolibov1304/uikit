@@ -1,3 +1,10 @@
+## 2.7.3
+
+### Changed
+* `ChipWidget` animates between its unselected and selected states (200ms):
+  the colors fade and the check icon grows in or out together with the chip
+  width. With reduced motion turned on in the system the state changes at once.
+
 ## 2.7.2
 
 ### Changed

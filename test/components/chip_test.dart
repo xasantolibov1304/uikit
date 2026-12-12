@@ -61,6 +61,64 @@ void main() {
     );
   });
 
+  testWidgets('selecting and unselecting is animated', (tester) async {
+    Future<void> pump({required bool isSelected}) => tester.pumpWidget(
+          _app(
+            UikitTheme.dark(),
+            ChipWidget(label: 'Physics', isSelected: isSelected),
+          ),
+        );
+    double width() => tester.getSize(find.byType(ChipWidget)).width;
+
+    await pump(isSelected: false);
+    final unselectedWidth = width();
+
+    await pump(isSelected: true);
+    await tester.pump(const Duration(milliseconds: 100));
+    final midWidth = width();
+    final midColor = _decoration(tester).color;
+    expect(midColor, isNot(darkChipColors.fill));
+    expect(midColor, isNot(darkChipColors.selectedFill));
+
+    await tester.pumpAndSettle();
+    // 16px icon + 6px gap.
+    expect(width(), moreOrLessEquals(unselectedWidth + 22));
+    expect(midWidth, greaterThan(unselectedWidth));
+    expect(midWidth, lessThan(width()));
+    expect(_decoration(tester).color, darkChipColors.selectedFill);
+
+    await pump(isSelected: false);
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.byType(AppIcon), findsOneWidget);
+
+    await tester.pumpAndSettle();
+    expect(find.byType(AppIcon), findsNothing);
+    expect(width(), unselectedWidth);
+    expect(_decoration(tester).color, darkChipColors.fill);
+  });
+
+  testWidgets('reduced motion switches the state at once', (tester) async {
+    // One instance: a new one would start MaterialApp's own theme animation.
+    final theme = UikitTheme.light();
+    Future<void> pump({required bool isSelected}) => tester.pumpWidget(
+          _app(
+            theme,
+            MediaQuery(
+              data: const MediaQueryData(disableAnimations: true),
+              child: ChipWidget(label: 'Physics', isSelected: isSelected),
+            ),
+          ),
+        );
+
+    await pump(isSelected: false);
+    await pump(isSelected: true);
+    await tester.pump();
+
+    expect(find.byType(AppIcon), findsOneWidget);
+    expect(_decoration(tester).color, lightChipColors.selectedFill);
+    expect(tester.hasRunningAnimations, isFalse);
+  });
+
   testWidgets('tap calls onTap', (tester) async {
     var taps = 0;
     await tester.pumpWidget(
