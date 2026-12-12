@@ -1,3 +1,11 @@
+## 2.7.2
+
+### Changed
+* The Liquid Glass back button of `AppBarInternal` (iOS 26+) shows the
+  `chevron.backward` SF Symbol instead of the SVG icon. The system colors the
+  glass and the icon to suit the background, so `AppBarColors` now only applies
+  to the flat button.
+
 ## 2.7.1
 
 ### Fixed

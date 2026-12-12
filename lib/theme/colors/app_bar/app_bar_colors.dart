@@ -2,6 +2,8 @@
 import 'package:flutter/material.dart';
 
 /// Colors of the round back button in `AppBarInternal`.
+///
+/// Not used where the button is Liquid Glass (iOS 26+): the system colors it.
 class AppBarColors extends ThemeExtension<AppBarColors> {
   const AppBarColors({
     required this.button,
@@ -9,13 +11,8 @@ class AppBarColors extends ThemeExtension<AppBarColors> {
     required this.buttonIcon,
   });
 
-  /// Fill of the button. Tints the glass where the button is Liquid Glass
-  /// (iOS 26+).
   final Color button;
-
-  /// Outline. Not used where the button is Liquid Glass.
   final Color buttonBorder;
-
   final Color buttonIcon;
 
   @override

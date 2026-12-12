@@ -62,17 +62,6 @@ void main() {
         expect(decoration.border, Border.all(color: colors.buttonBorder));
         expect(tester.widget<AppIcon>(_backIcon).color, colors.buttonIcon);
       });
-
-      testWidgets('glass is tinted with the ${theme.brightness.name} fill',
-          (tester) async {
-        addTearDown(() => LiquidGlass.debugIsSupportLiquidGlassOverride = null);
-        LiquidGlass.debugIsSupportLiquidGlassOverride = true;
-        await _pushPage(tester, const AppBarInternal(), theme: theme);
-
-        final glass = tester
-            .widget<LiquidGlassContainer>(find.byType(LiquidGlassContainer));
-        expect(glass.tint, colors.button.withValues(alpha: 0.7));
-      });
     }
 
     testWidgets('back button pops the page', (tester) async {
@@ -90,17 +79,21 @@ void main() {
 
       LiquidGlass.debugIsSupportLiquidGlassOverride = false;
       await _pushPage(tester, const AppBarInternal());
-      expect(find.byType(LiquidGlassContainer), findsNothing);
+      expect(find.byType(LiquidGlassButton), findsNothing);
 
       LiquidGlass.debugIsSupportLiquidGlassOverride = true;
       await _pushPage(tester, const AppBarInternal());
-      expect(
-        tester.getRect(find.byType(LiquidGlassContainer)),
-        const Rect.fromLTWH(20, 10, 44, 44),
-      );
+      final glass = find.byType(LiquidGlassButton);
+      expect(tester.getRect(glass), const Rect.fromLTWH(20, 10, 44, 44));
+      expect(_backIcon, findsNothing);
 
-      // On the icon itself: it must let the touch through to the glass.
-      await tester.tap(_backIcon, warnIfMissed: false);
+      // Colors would stop the system from keeping the icon readable.
+      final button = tester.widget<LiquidGlassButton>(glass);
+      expect(button.systemImage, 'chevron.backward');
+      expect(button.tint, isNull);
+      expect(button.foregroundColor, isNull);
+
+      await tester.tap(glass);
       await tester.pumpAndSettle();
       expect(find.text('home'), findsOneWidget);
     });

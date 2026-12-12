@@ -18,14 +18,10 @@ const _titleGap = 12.0;
 const _buttonSize = 44.0;
 const _buttonIconSize = 20.0;
 
-/// Untinted glass turns light or dark with whatever is behind it, which hides
-/// the icon when the page background does not match the theme.
-const _glassTintOpacity = 0.7;
-
 /// App bar from the 4Prep design system, with a round back button.
 ///
-/// The button is native Liquid Glass on iOS 26+ and a flat circle elsewhere.
-/// Its colors follow the app theme ([AppBarColors]).
+/// The button is native Liquid Glass with an SF Symbol on iOS 26+, colored by
+/// the system, and a flat circle in the theme's [AppBarColors] elsewhere.
 class AppBarInternal extends StatelessWidget implements PreferredSizeWidget {
   const AppBarInternal({
     this.title,
@@ -124,13 +120,6 @@ class AppBarInternal extends StatelessWidget implements PreferredSizeWidget {
   Widget _backButton(BuildContext context) {
     final colors = context.appBarColors;
     final onTap = onPop ?? () => Navigator.of(context).pop();
-    final icon = Center(
-      child: AppIcon(
-        UikitAssets.icons.chevronLeft,
-        size: _buttonIconSize,
-        color: colors.buttonIcon,
-      ),
-    );
 
     return Semantics(
       button: true,
@@ -140,12 +129,12 @@ class AppBarInternal extends StatelessWidget implements PreferredSizeWidget {
       child: SizedBox.square(
         dimension: _buttonSize,
         child: LiquidGlassAdaptive(
-          glass: LiquidGlassContainer(
-            shape: const LiquidGlassShape.circle(),
-            tint: colors.button.withValues(alpha: _glassTintOpacity),
-            onTap: onTap,
-            // The native glass view under the icon handles the touches.
-            child: IgnorePointer(child: icon),
+          // No colors here: the system turns the glass and the icon light or
+          // dark together, to suit whatever is behind them.
+          glass: LiquidGlassButton.icon(
+            systemImage: 'chevron.backward',
+            dimension: _buttonSize,
+            onPressed: onTap,
           ),
           fallback: GestureDetector(
             onTap: onTap,
@@ -155,7 +144,13 @@ class AppBarInternal extends StatelessWidget implements PreferredSizeWidget {
                 border: Border.all(color: colors.buttonBorder),
                 shape: BoxShape.circle,
               ),
-              child: icon,
+              child: Center(
+                child: AppIcon(
+                  UikitAssets.icons.chevronLeft,
+                  size: _buttonIconSize,
+                  color: colors.buttonIcon,
+                ),
+              ),
             ),
           ),
         ),
