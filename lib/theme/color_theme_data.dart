@@ -9,6 +9,8 @@ extension ColorThemeDataExtension on ThemeData {
 
   AlertColors get alertColors => extension<AlertColors>() ?? lightAlertColors;
 
+  AppBarColors get appBarColors => extension<AppBarColors>() ?? lightAppBarColors;
+
   BadgeColors get badgeColors => extension<BadgeColors>() ?? lightBadgeColors;
 
   BorderColors get borderColors => extension<BorderColors>() ?? lightBorderColors;
@@ -38,6 +40,8 @@ extension ColorThemeDataContextExtension on BuildContext {
   AdditionalColors get additionalColors => Theme.of(this).additionalColors;
 
   AlertColors get alertColors => Theme.of(this).alertColors;
+
+  AppBarColors get appBarColors => Theme.of(this).appBarColors;
 
   BadgeColors get badgeColors => Theme.of(this).badgeColors;
 

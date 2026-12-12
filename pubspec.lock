@@ -661,6 +661,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "6.1.0"
+  liquid_glass_ios_widgets:
+    dependency: "direct main"
+    description:
+      name: liquid_glass_ios_widgets
+      sha256: "2a527a90714980f80ed16866fb51c8e9963d7422169befe76069be1c63374238"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.6.1"
   local_auth:
     dependency: "direct main"
     description:

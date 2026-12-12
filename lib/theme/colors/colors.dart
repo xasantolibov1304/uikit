@@ -2,6 +2,10 @@
 export 'alert/alert_colors.dart';
 export 'alert/alert_colors_palette.dart';
 
+// App bar
+export 'app_bar/app_bar_colors.dart';
+export 'app_bar/app_bar_colors_palette.dart';
+
 // Badge
 export 'badge/badge_colors.dart';
 export 'badge/badge_colors_palette.dart';

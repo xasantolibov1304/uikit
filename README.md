@@ -583,6 +583,7 @@ uikit depends on a few plugins that need configuration **in the app**:
 | Camera / gallery | `image_picker` | iOS `Info.plist`: `NSCameraUsageDescription`, `NSPhotoLibraryUsageDescription` |
 | Biometrics | `local_auth` | iOS `NSFaceIDUsageDescription`; Android: `MainActivity` extends `FlutterFragmentActivity`, `USE_BIOMETRIC` permission |
 | Permissions | `permission_handler` | iOS `Podfile` `GCC_PREPROCESSOR_DEFINITIONS` for used permissions; Android manifest permissions |
+| Liquid Glass (`AppBarInternal` back button) | `liquid_glass_ios_widgets` | iOS deployment target 15.0+ (Runner target, and `platform :ios, '15.0'` if there is a `Podfile`); Xcode 26+ |
 | Links | `url_launcher` | Android `<queries>` / iOS `LSApplicationQueriesSchemes` for custom schemes |
 
 ---

@@ -34,6 +34,7 @@ abstract final class UikitTheme {
   static ThemeData light({
     AdditionalColors? additionalColors,
     AlertColors? alertColors,
+    AppBarColors? appBarColors,
     BadgeColors? badgeColors,
     BorderColors? borderColors,
     ButtonColors? buttonColors,
@@ -60,6 +61,7 @@ abstract final class UikitTheme {
         brightness: Brightness.light,
         additionalColors: additionalColors,
         alertColors: alertColors,
+        appBarColors: appBarColors,
         badgeColors: badgeColors,
         borderColors: borderColors,
         buttonColors: buttonColors,
@@ -86,6 +88,7 @@ abstract final class UikitTheme {
   static ThemeData dark({
     AdditionalColors? additionalColors,
     AlertColors? alertColors,
+    AppBarColors? appBarColors,
     BadgeColors? badgeColors,
     BorderColors? borderColors,
     ButtonColors? buttonColors,
@@ -112,6 +115,7 @@ abstract final class UikitTheme {
         brightness: Brightness.dark,
         additionalColors: additionalColors,
         alertColors: alertColors,
+        appBarColors: appBarColors,
         badgeColors: badgeColors,
         borderColors: borderColors,
         buttonColors: buttonColors,
@@ -139,6 +143,7 @@ abstract final class UikitTheme {
     required Brightness brightness,
     AdditionalColors? additionalColors,
     AlertColors? alertColors,
+    AppBarColors? appBarColors,
     BadgeColors? badgeColors,
     BorderColors? borderColors,
     ButtonColors? buttonColors,
@@ -173,6 +178,8 @@ abstract final class UikitTheme {
           (isLight ? lightAdditionalColors : darkAdditionalColors),
       alertColors:
           alertColors ?? (isLight ? lightAlertColors : darkAlertColors),
+      appBarColors:
+          appBarColors ?? (isLight ? lightAppBarColors : darkAppBarColors),
       badgeColors:
           badgeColors ?? (isLight ? lightBadgeColors : darkBadgeColors),
       borderColors:
