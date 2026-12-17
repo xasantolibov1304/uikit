@@ -53,10 +53,20 @@ class _PincodeState extends State<Pincode> {
   late List<String> _pincode;
   int _currentIndex = 0;
 
+  /// Set once a digit is typed after [Pincode.errorMessage] appeared: the
+  /// error steps aside so the dots show the new attempt.
+  bool _typedSinceError = false;
+
   @override
   void initState() {
     super.initState();
     _pincode = List.filled(widget.length, '');
+  }
+
+  @override
+  void didUpdateWidget(covariant Pincode oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.errorMessage != oldWidget.errorMessage) _typedSinceError = false;
   }
 
   @override
@@ -70,7 +80,7 @@ class _PincodeState extends State<Pincode> {
         PinDisplayItem(
           pinLength: widget.length,
           activeIndex: _currentIndex,
-          errorMessage: widget.errorMessage,
+          errorMessage: _typedSinceError ? null : widget.errorMessage,
           colors: colors,
         ),
         Spacer(),
@@ -187,6 +197,7 @@ class _PincodeState extends State<Pincode> {
       setState(() {
         _pincode[_currentIndex] = number;
         _currentIndex++;
+        if (widget.errorMessage != null) _typedSinceError = true;
       });
 
       final pincodeString = _pincode.join('');

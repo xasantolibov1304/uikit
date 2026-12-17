@@ -1,3 +1,11 @@
+## 2.10.1
+
+### Fixed
+* `Pincode` lets go of `errorMessage` once the next digit is typed: the error
+  line hides and the dots show the new attempt again (every dot used to stay
+  in the error color, so typing looked frozen). A new `errorMessage` shows
+  again.
+
 ## 2.10.0
 
 ### Added
