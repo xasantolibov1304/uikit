@@ -1,5 +1,6 @@
 // Dart imports:
 import 'dart:async';
+import 'dart:math' as math;
 
 // Flutter imports:
 import 'package:flutter/material.dart';
@@ -10,7 +11,15 @@ import 'package:uikit/components/indicators/segment_progress_indicator.dart';
 import 'package:uikit/theme/color_theme_data.dart';
 
 const _indicatorHeight = 4.0;
-const _pageDuration = Duration(milliseconds: 300);
+
+/// How the pages of a [PagedSegmentProgressIndicator] change.
+enum PagedSegmentTransition {
+  /// The next page slides in from the side (the default).
+  slide,
+
+  /// The pages turn like the faces of a cube, as stories do.
+  cube,
+}
 
 enum ProgressIndicatorPosition { top, bottom }
 
@@ -28,6 +37,10 @@ class PagedSegmentProgressIndicator extends StatefulWidget {
     this.tapToNavigate = true,
     this.swipeable = true,
     this.indicatorPadding = const EdgeInsets.symmetric(vertical: 8),
+    this.transition = PagedSegmentTransition.slide,
+    this.pageDuration = const Duration(milliseconds: 300),
+    this.pageCurve = Curves.easeInOut,
+    this.fillDuration = const Duration(milliseconds: 700),
     super.key,
   });
 
@@ -71,6 +84,19 @@ class PagedSegmentProgressIndicator extends StatefulWidget {
   /// The space around the segments.
   final EdgeInsetsGeometry indicatorPadding;
 
+  /// How one page gives way to the next.
+  final PagedSegmentTransition transition;
+
+  /// How long a page change takes.
+  final Duration pageDuration;
+
+  /// The easing of a page change.
+  final Curve pageCurve;
+
+  /// Without [autoplay]: how long the segment of a page that opens takes to
+  /// fill (it eases in and out).
+  final Duration fillDuration;
+
   @override
   State<PagedSegmentProgressIndicator> createState() =>
       _PagedSegmentProgressIndicatorState();
@@ -113,8 +139,11 @@ class _PagedSegmentProgressIndicatorState
   }
 
   /// Without autoplay the current page's segment fills once, as it opens.
-  void _fillCurrentSegment() =>
-      _timerController.animateTo(1, duration: _pageDuration);
+  void _fillCurrentSegment() => _timerController.animateTo(
+    1,
+    duration: widget.fillDuration,
+    curve: Curves.easeInOutCubic,
+  );
 
   @override
   void didUpdateWidget(PagedSegmentProgressIndicator oldWidget) {
@@ -124,8 +153,8 @@ class _PagedSegmentProgressIndicatorState
       _currentPageIndex = widget.currentPageIndex ?? 0;
       _pageController.animateToPage(
         _currentPageIndex,
-        duration: _pageDuration,
-        curve: Curves.easeInOut,
+        duration: widget.pageDuration,
+        curve: widget.pageCurve,
       );
       _resetTimer();
     }
@@ -197,8 +226,8 @@ class _PagedSegmentProgressIndicatorState
       _currentPageIndex = pageIndex;
       _pageController.animateToPage(
         pageIndex,
-        duration: _pageDuration,
-        curve: Curves.easeInOut,
+        duration: widget.pageDuration,
+        curve: widget.pageCurve,
       );
 
       widget.onPageChanged(pageIndex);
@@ -295,13 +324,16 @@ class _PagedSegmentProgressIndicatorState
               : const NeverScrollableScrollPhysics(),
           itemCount: widget.pages.length,
           itemBuilder: (context, index) {
-            return AnimatedSwitcher(
-              duration: const Duration(milliseconds: 300),
-              child: Container(
-                key: ValueKey(index),
-                child: widget.pages[index],
+            final page = widget.pages[index];
+            return switch (widget.transition) {
+              PagedSegmentTransition.slide => page,
+              PagedSegmentTransition.cube => AnimatedBuilder(
+                animation: _pageController,
+                builder: (context, child) =>
+                    _cubeFace(index: index, child: child!),
+                child: page,
               ),
-            );
+            };
           },
         ),
         if (widget.tapToNavigate)
@@ -362,6 +394,29 @@ class _PagedSegmentProgressIndicatorState
             ),
           ),
       ],
+    );
+  }
+
+  /// [child] as the face of a cube turning with the pages: the leaving page
+  /// hinges on its right edge, the coming one on its left, and both darken
+  /// a little as they turn away.
+  Widget _cubeFace({required int index, required Widget child}) {
+    // `page` is there even while the position is being rebuilt (when its
+    // dimensions are not yet known); the page that opens is a fallback only
+    // before the first layout.
+    final position =
+        (_pageController.hasClients ? _pageController.page : null) ??
+        _currentPageIndex.toDouble();
+    // 0 on screen, -1 gone to the left, 1 still to come on the right.
+    final offset = (index - position).clamp(-1.0, 1.0);
+    if (offset.abs() >= 1) return const SizedBox.shrink();
+
+    return Transform(
+      alignment: offset > 0 ? Alignment.centerLeft : Alignment.centerRight,
+      transform: Matrix4.identity()
+        ..setEntry(3, 2, 0.001)
+        ..rotateY(-offset * math.pi / 2),
+      child: Opacity(opacity: 1 - offset.abs() * 0.4, child: child),
     );
   }
 }

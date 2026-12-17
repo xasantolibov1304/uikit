@@ -1,3 +1,20 @@
+## 2.13.0
+
+### Added
+* `PagedSegmentProgressIndicator(transition: PagedSegmentTransition.cube)` —
+  the pages turn like the faces of a cube, as stories do (the leaving page
+  hinges on its right edge, the coming one on its left, both dimming a little
+  as they turn away). `PagedSegmentTransition.slide` stays the default.
+* `pageDuration` / `pageCurve` — the length and easing of a page change
+  (300 ms, `Curves.easeInOut` as before).
+* `fillDuration` — without `autoplay`, how long the opening page's segment
+  takes to fill.
+
+### Changed
+* Without `autoplay`, the opening page's segment fills over 700 ms with
+  `Curves.easeInOutCubic` (it was a 300 ms linear fill), so the progress is
+  seen to move.
+
 ## 2.12.0
 
 ### Added
