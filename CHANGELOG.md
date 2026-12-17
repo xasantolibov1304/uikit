@@ -1,3 +1,11 @@
+## 2.15.0
+
+### Added
+* `SurfaceColors.canvas` — the page background of screens whose fields and
+  keys stand out as white cards: `Palette.gray[10]` in light mode, the dark
+  page background `Palette.ink[110]` (`#0D1412`) in dark mode.
+  `SurfaceColors(...)` now needs `canvas`; `copyWith` is unchanged for callers.
+
 ## 2.14.0
 
 ### Added
