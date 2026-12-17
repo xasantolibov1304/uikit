@@ -46,4 +46,18 @@ void main() {
     expect(dotColor(tester, 0), PincodeColors.onBrand.dotFilled);
     expect(tester.widget<Text>(find.text('7')).style?.color, PincodeColors.onBrand.keyText);
   });
+
+  testWidgets('Pincode shows the error until the next digit is typed', (tester) async {
+    await tester.pumpWidget(app(const Pincode(errorMessage: 'Wrong PIN')));
+    final context = tester.element(find.byType(Pincode));
+
+    expect(find.text('Wrong PIN'), findsOneWidget);
+    expect(dotColor(tester, 0), context.borderColors.error);
+
+    await tester.tap(find.text('1'));
+    await tester.pump();
+    expect(find.text('Wrong PIN'), findsNothing);
+    expect(dotColor(tester, 0), context.borderColors.accent);
+    expect(dotColor(tester, 1), context.borderColors.primary);
+  });
 }
