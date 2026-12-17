@@ -13,6 +13,7 @@ class BorderColors extends ThemeExtension<BorderColors> {
     required this.success,
     required this.invert,
     required this.black,
+    required this.accent,
   });
 
   final Color primary;
@@ -26,6 +27,9 @@ class BorderColors extends ThemeExtension<BorderColors> {
   final Color invert;
   final Color black;
 
+  /// Accent (pink in 4Prep) — filled step segments and other highlights.
+  final Color accent;
+
   @override
   BorderColors copyWith({
     Color? primary,
@@ -38,6 +42,7 @@ class BorderColors extends ThemeExtension<BorderColors> {
     Color? success,
     Color? invert,
     Color? black,
+    Color? accent,
   }) =>
       BorderColors(
         primary: primary ?? this.primary,
@@ -50,6 +55,7 @@ class BorderColors extends ThemeExtension<BorderColors> {
         success: success ?? this.success,
         invert: invert ?? this.invert,
         black: black ?? this.black,
+        accent: accent ?? this.accent,
       );
 
   @override
@@ -71,6 +77,7 @@ class BorderColors extends ThemeExtension<BorderColors> {
       success: Color.lerp(success, other.success, t)!,
       invert: Color.lerp(invert, other.invert, t)!,
       black: Color.lerp(black, other.black, t)!,
+      accent: Color.lerp(accent, other.accent, t)!,
     );
   }
 }

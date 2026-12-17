@@ -12,6 +12,7 @@ enum SegmentProgressIndicatorType {
   warning,
   error,
   info,
+  accent,
 }
 
 class SegmentProgressIndicator extends StatefulWidget {
@@ -315,6 +316,8 @@ class _SegmentProgressIndicatorState extends State<SegmentProgressIndicator>
         return context.borderColors.error;
       case SegmentProgressIndicatorType.info:
         return context.borderColors.info;
+      case SegmentProgressIndicatorType.accent:
+        return context.borderColors.accent;
     }
   }
 }
