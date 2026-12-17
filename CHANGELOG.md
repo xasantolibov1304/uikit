@@ -1,3 +1,9 @@
+## 2.11.0
+
+### Added
+* `AvatarWidget(shape: AvatarShape.rounded)` — a rounded square (`radii.xl`
+  corners) instead of the default circle; an image is clipped the same way.
+
 ## 2.10.1
 
 ### Fixed
