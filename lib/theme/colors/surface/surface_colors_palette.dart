@@ -25,7 +25,7 @@ SurfaceColors _generatePaletteFromBrightness(Brightness brightness) {
     );
   } else {
     return SurfaceColors(
-      primary: Palette.gray[100]!,
+      primary: Palette.ink[110]!,
       secondary: Palette.gray[90]!,
       elevated: Palette.gray[90]!,
       tertiary: Palette.gray[80]!,

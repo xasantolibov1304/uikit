@@ -1,3 +1,14 @@
+## 2.14.0
+
+### Added
+* `Palette.ink[110]` (`#0D1412`) — the dark mode page background.
+
+### Changed
+* Dark `SurfaceColors.primary` (the scaffold background) is `Palette.ink[110]`
+  (`#0D1412`) instead of `Palette.gray[100]`, as in the 4Prep dark design.
+  Dark `InputColors` already match it (fill Ink 90, border Ink 70).
+* Dark `ChipColors.selectedText` uses `Palette.ink[110]` (same color as before).
+
 ## 2.13.0
 
 ### Added
