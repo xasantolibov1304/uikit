@@ -1,3 +1,11 @@
+## 2.8.0
+
+### Added
+* `TextColors.accent` — the purple accent text of the 4Prep design
+  (`#6B2B80` light, `#E8B4F5` dark), for highlighted labels such as the
+  current step's name: `context.textColors.accent`. Apps that build
+  `TextColors(...)` themselves must pass it; `copyWith` is unaffected.
+
 ## 2.7.3
 
 ### Changed

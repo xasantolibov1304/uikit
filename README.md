@@ -329,7 +329,7 @@ All tokens are available from `BuildContext` (and `ThemeData`):
 
 | Group | Access | Tokens |
 |---|---|---|
-| Text | `context.textColors` | `primary` `secondary` `tertiary` `muted` `info` `error` `warning` `success` `invert` |
+| Text | `context.textColors` | `primary` `secondary` `tertiary` `muted` `info` `error` `warning` `success` `invert` `accent` |
 | Icon | `context.iconColors` | `primary` `secondary` `tertiary` `muted` `info` `error` `warning` `success` `invert` |
 | Surface | `context.surfaceColors` | `primary` `secondary` `elevated` `tertiary` `grey` `muted` `dark` `info` `error` `warning` `success` |
 | Border | `context.borderColors` | `primary` `secondary` `tertiary` `muted` `info` `error` `warning` `success` `invert` `black` |
