@@ -1,3 +1,10 @@
+## 2.9.1
+
+### Fixed
+* `Pincode` shows each digit as it is typed: the dots now fill (and empty on
+  delete or long-press clear) right away — they used to stay blank because
+  the keypad never rebuilt.
+
 ## 2.9.0
 
 ### Added

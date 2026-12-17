@@ -160,8 +160,11 @@ class _PincodeState extends State<Pincode> {
 
   void _onNumberPressed(String number) {
     if (_currentIndex < widget.length) {
-      _pincode[_currentIndex] = number;
-      _currentIndex++;
+      // Redraws the dots as each digit is typed.
+      setState(() {
+        _pincode[_currentIndex] = number;
+        _currentIndex++;
+      });
 
       final pincodeString = _pincode.join('');
       widget.onChanged?.call(pincodeString);
@@ -174,8 +177,10 @@ class _PincodeState extends State<Pincode> {
 
   void _onDeletePressed() {
     if (_currentIndex > 0) {
-      _currentIndex--;
-      _pincode[_currentIndex] = '';
+      setState(() {
+        _currentIndex--;
+        _pincode[_currentIndex] = '';
+      });
 
       final pincodeString = _pincode.join('');
       widget.onChanged?.call(pincodeString);
@@ -183,8 +188,10 @@ class _PincodeState extends State<Pincode> {
   }
 
   void _clearPincode() {
-    _pincode = List.filled(widget.length, '');
-    _currentIndex = 0;
+    setState(() {
+      _pincode = List.filled(widget.length, '');
+      _currentIndex = 0;
+    });
     widget.onChanged?.call('');
   }
 }
