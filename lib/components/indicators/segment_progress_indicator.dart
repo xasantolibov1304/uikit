@@ -143,13 +143,13 @@ class _SegmentProgressIndicatorState extends State<SegmentProgressIndicator>
       vsync: this,
     );
 
-    _autoplayAnimation = Tween<double>(
-      begin: widget.currentStepIndex.toDouble(),
-      end: widget.segments.toDouble(),
-    ).animate(CurvedAnimation(
-      parent: _autoplayController,
-      curve: Curves.linear,
-    ));
+    _autoplayAnimation =
+        Tween<double>(
+          begin: widget.currentStepIndex.toDouble(),
+          end: widget.segments.toDouble(),
+        ).animate(
+          CurvedAnimation(parent: _autoplayController, curve: Curves.linear),
+        );
 
     _autoplayAnimation.addListener(() {
       setState(() {
@@ -251,8 +251,9 @@ class _SegmentProgressIndicatorState extends State<SegmentProgressIndicator>
   }
 
   Widget _buildSegment(int index) {
-    final progress =
-        widget.autoplay ? _currentProgress : widget.currentStepIndex.toDouble();
+    final progress = widget.autoplay
+        ? _currentProgress
+        : widget.currentStepIndex.toDouble();
 
     final segmentStart = index.toDouble();
     final segmentEnd = (index + 1).toDouble();
@@ -304,20 +305,17 @@ class _SegmentProgressIndicatorState extends State<SegmentProgressIndicator>
     );
   }
 
-  Color _progressColor(BuildContext context) {
-    switch (widget.type) {
-      case SegmentProgressIndicatorType.pirmary:
-        return context.borderColors.primary;
-      case SegmentProgressIndicatorType.success:
-        return context.borderColors.success;
-      case SegmentProgressIndicatorType.warning:
-        return context.borderColors.warning;
-      case SegmentProgressIndicatorType.error:
-        return context.borderColors.error;
-      case SegmentProgressIndicatorType.info:
-        return context.borderColors.info;
-      case SegmentProgressIndicatorType.accent:
-        return context.borderColors.accent;
-    }
-  }
+  Color _progressColor(BuildContext context) => widget.type.color(context);
+}
+
+/// The fill color of a [SegmentProgressIndicatorType].
+extension SegmentProgressIndicatorTypeColor on SegmentProgressIndicatorType {
+  Color color(BuildContext context) => switch (this) {
+    SegmentProgressIndicatorType.pirmary => context.borderColors.primary,
+    SegmentProgressIndicatorType.success => context.borderColors.success,
+    SegmentProgressIndicatorType.warning => context.borderColors.warning,
+    SegmentProgressIndicatorType.error => context.borderColors.error,
+    SegmentProgressIndicatorType.info => context.borderColors.info,
+    SegmentProgressIndicatorType.accent => context.borderColors.accent,
+  };
 }
