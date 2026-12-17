@@ -483,7 +483,7 @@ TextInputField(
 | `TitleWidget` | Section title (`TitleWidgetSize`) |
 | `InfoField` | Label + value row |
 | `Accordion` | Expandable section |
-| `AvatarWidget` | Avatar (`AvatarType`) |
+| `AvatarWidget` | Avatar (`AvatarType`, `AvatarShape`, `size`) |
 | `BadgeWidget` | Status badge / tag |
 | `PromoBanner`, `PromoBannerCarousel` | Promo banners |
 | `CardBalanceMain`, `CardBalanceSub` | Balance overview cards |

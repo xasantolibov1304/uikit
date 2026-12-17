@@ -13,6 +13,15 @@ import 'package:uikit/theme/color_theme_data.dart';
 const _defaultSize = 44.0;
 const _statusSize = 14.0;
 
+/// The outline of an [AvatarWidget].
+enum AvatarShape {
+  /// A circle (the default).
+  circle,
+
+  /// A square with `radii.xl` corners.
+  rounded,
+}
+
 enum AvatarType {
   placeholder,
   initials,
@@ -25,6 +34,7 @@ class AvatarWidget extends StatelessWidget {
     this.statusIcon,
     this.isOnline = false,
     this.size = _defaultSize,
+    this.shape = AvatarShape.circle,
     super.key,
   })  : type = AvatarType.placeholder,
         imageUrl = null,
@@ -36,6 +46,7 @@ class AvatarWidget extends StatelessWidget {
     this.statusIcon,
     this.isOnline = false,
     this.size = _defaultSize,
+    this.shape = AvatarShape.circle,
     super.key,
   })  : type = AvatarType.initials,
         imageUrl = null,
@@ -46,6 +57,7 @@ class AvatarWidget extends StatelessWidget {
     this.statusIcon,
     this.isOnline = false,
     this.size = _defaultSize,
+    this.shape = AvatarShape.circle,
     super.key,
   })  : type = AvatarType.image,
         initials = null,
@@ -56,6 +68,7 @@ class AvatarWidget extends StatelessWidget {
     this.statusIcon,
     this.isOnline = false,
     this.size = _defaultSize,
+    this.shape = AvatarShape.circle,
     super.key,
   })  : type = AvatarType.icon,
         imageUrl = null,
@@ -71,7 +84,14 @@ class AvatarWidget extends StatelessWidget {
 
   /// The avatar's diameter.
   final double size;
+
+  /// A circle by default; [AvatarShape.rounded] for a rounded square.
+  final AvatarShape shape;
   final Widget? statusIcon;
+
+  BorderRadius _borderRadius(BuildContext context) => BorderRadius.circular(
+        shape == AvatarShape.circle ? context.radii.full : context.radii.xl,
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -85,7 +105,7 @@ class AvatarWidget extends StatelessWidget {
               width: size,
               height: size,
               decoration: BoxDecoration(
-                shape: BoxShape.circle,
+                borderRadius: _borderRadius(context),
                 color: context.surfaceColors.primary,
               ),
               child: Column(
@@ -131,7 +151,7 @@ class AvatarWidget extends StatelessWidget {
           ),
         ),
       AvatarType.image => ClipRRect(
-          borderRadius: BorderRadius.circular(context.radii.full),
+          borderRadius: _borderRadius(context),
           child: CachedNetworkImage(
             fit: BoxFit.cover,
             imageUrl: imageUrl!,
