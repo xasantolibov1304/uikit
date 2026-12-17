@@ -62,7 +62,7 @@ class PinDisplayItem extends StatelessWidget {
     } else if (pinLength == activeIndex) {
       dotColor = context.borderColors.success;
     } else if (isFilled) {
-      dotColor = context.borderColors.black;
+      dotColor = context.borderColors.accent;
     } else {
       dotColor = context.borderColors.primary;
     }

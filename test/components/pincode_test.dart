@@ -18,7 +18,7 @@ void main() {
     await tester.pumpWidget(app(Pincode(onChanged: changes.add)));
     final context = tester.element(find.byType(Pincode));
     final empty = context.borderColors.primary;
-    final filled = context.borderColors.black;
+    final filled = context.borderColors.accent;
 
     expect(dotColor(tester, 0), empty);
 
