@@ -1,3 +1,11 @@
+## 2.9.0
+
+### Added
+* `BorderColors.accent` — the pink accent of the 4Prep design (`#E3A3F2`
+  light, `#9C5BB0` dark): `context.borderColors.accent`. Apps that build
+  `BorderColors(...)` themselves must pass it; `copyWith` is unaffected.
+* `SegmentProgressIndicatorType.accent` fills the segments with it.
+
 ## 2.8.0
 
 ### Added

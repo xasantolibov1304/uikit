@@ -21,6 +21,8 @@ BorderColors _generatePaletteFromBrightness(Brightness brightness) {
       success: Palette.green[50]!,
       invert: Palette.gray[0]!,
       black: Palette.gray[100]!,
+      // The 4Prep Figma accent (filled step segments).
+      accent: const Color(0xFFE3A3F2),
     );
   } else {
     return BorderColors(
@@ -34,6 +36,7 @@ BorderColors _generatePaletteFromBrightness(Brightness brightness) {
       success: Palette.green[40]!,
       invert: Palette.gray[100]!,
       black: Palette.gray[0]!,
+      accent: const Color(0xFF9C5BB0),
     );
   }
 }
