@@ -177,6 +177,7 @@ class Palette {
       70: Color(0xFF34443F), // Ink 70
       90: Color(0xFF121A18), // Ink 90
       100: Color(0xFF0F1A17), // Ink 100
+      110: Color(0xFF0D1412), // Ink 110 — dark mode page background
     },
   );
 

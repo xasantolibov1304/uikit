@@ -671,5 +671,7 @@ Full list in [CHANGELOG.md](CHANGELOG.md).
 
 - **Dark theme:** the default dark palettes (since 2.3.0) are the gray
   scale turned over, with the lighter step of each accent; they are not
-  from a design yet. Override any group via `UikitTheme.dark(...)`.
+  from a design yet — except the page background (`SurfaceColors.primary`,
+  Ink 110) and the input fields, which follow the 4Prep dark design. Override
+  any group via `UikitTheme.dark(...)`.
 - `CommonShadows` are constants, not theme tokens yet.
