@@ -1,3 +1,20 @@
+## 2.12.0
+
+### Added
+* `PagedSegmentProgressIndicator` works as a step-by-step (story-like) flow of
+  interactive pages:
+  * `tapToNavigate: false` drops the tap-left / tap-right layer, so the pages'
+    own buttons, fields and keypads take the taps;
+  * `swipeable: false` stops swiping, so only `currentPageIndex` moves on;
+  * `type` colors the segments like `SegmentProgressIndicator`
+    (e.g. `SegmentProgressIndicatorType.accent`); `null` keeps the dark look;
+  * `indicatorPadding` sets the space around the segments.
+* `SegmentProgressIndicatorType.color(context)` — a type's fill color.
+
+### Changed
+* Without `autoplay`, the current page's segment now fills as the page opens
+  (it used to stay empty).
+
 ## 2.11.0
 
 ### Added

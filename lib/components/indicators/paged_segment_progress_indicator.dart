@@ -6,14 +6,13 @@ import 'package:flutter/material.dart';
 
 // Project imports:
 import 'package:uikit/theme/radii/uikit_radii.dart';
+import 'package:uikit/components/indicators/segment_progress_indicator.dart';
 import 'package:uikit/theme/color_theme_data.dart';
 
 const _indicatorHeight = 4.0;
+const _pageDuration = Duration(milliseconds: 300);
 
-enum ProgressIndicatorPosition {
-  top,
-  bottom,
-}
+enum ProgressIndicatorPosition { top, bottom }
 
 class PagedSegmentProgressIndicator extends StatefulWidget {
   const PagedSegmentProgressIndicator({
@@ -25,6 +24,10 @@ class PagedSegmentProgressIndicator extends StatefulWidget {
     this.autoplay = true,
     this.autoplayDuration = const Duration(seconds: 3),
     this.onComplete,
+    this.type,
+    this.tapToNavigate = true,
+    this.swipeable = true,
+    this.indicatorPadding = const EdgeInsets.symmetric(vertical: 8),
     super.key,
   });
 
@@ -52,13 +55,30 @@ class PagedSegmentProgressIndicator extends StatefulWidget {
   /// Callback when all pages are completed
   final VoidCallback? onComplete;
 
+  /// The fill color of the segments, as in [SegmentProgressIndicator];
+  /// `null` keeps the dark story look.
+  final SegmentProgressIndicatorType? type;
+
+  /// Tapping the left / right half of a page goes back / forward. Turn it off
+  /// when the pages have their own buttons and fields — a step-by-step flow
+  /// driven by [currentPageIndex].
+  final bool tapToNavigate;
+
+  /// Whether the pages can be swiped. Off, only [currentPageIndex] (or a tap)
+  /// changes the page.
+  final bool swipeable;
+
+  /// The space around the segments.
+  final EdgeInsetsGeometry indicatorPadding;
+
   @override
   State<PagedSegmentProgressIndicator> createState() =>
       _PagedSegmentProgressIndicatorState();
 }
 
 class _PagedSegmentProgressIndicatorState
-    extends State<PagedSegmentProgressIndicator> with TickerProviderStateMixin {
+    extends State<PagedSegmentProgressIndicator>
+    with TickerProviderStateMixin {
   late PageController _pageController;
   late AnimationController _timerController;
   late Animation<double> _timerAnimation;
@@ -87,8 +107,14 @@ class _PagedSegmentProgressIndicatorState
 
     if (widget.autoplay) {
       _startTimer();
+    } else {
+      _fillCurrentSegment();
     }
   }
+
+  /// Without autoplay the current page's segment fills once, as it opens.
+  void _fillCurrentSegment() =>
+      _timerController.animateTo(1, duration: _pageDuration);
 
   @override
   void didUpdateWidget(PagedSegmentProgressIndicator oldWidget) {
@@ -98,7 +124,7 @@ class _PagedSegmentProgressIndicatorState
       _currentPageIndex = widget.currentPageIndex ?? 0;
       _pageController.animateToPage(
         _currentPageIndex,
-        duration: const Duration(milliseconds: 300),
+        duration: _pageDuration,
         curve: Curves.easeInOut,
       );
       _resetTimer();
@@ -131,7 +157,9 @@ class _PagedSegmentProgressIndicatorState
 
   void _resetTimer() {
     _timerController.reset();
-    if (widget.autoplay && !_isTimerPaused) {
+    if (!widget.autoplay) {
+      _fillCurrentSegment();
+    } else if (!_isTimerPaused) {
       _startTimer();
     }
   }
@@ -169,7 +197,7 @@ class _PagedSegmentProgressIndicatorState
       _currentPageIndex = pageIndex;
       _pageController.animateToPage(
         pageIndex,
-        duration: const Duration(milliseconds: 300),
+        duration: _pageDuration,
         curve: Curves.easeInOut,
       );
 
@@ -211,48 +239,47 @@ class _PagedSegmentProgressIndicatorState
   }
 
   Widget _buildProgressIndicator() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8),
-      child: Row(
-        children: List.generate(
-          widget.pages.length,
-          (index) {
-            final isCurrentPage = index == _currentPageIndex;
-            final isCompleted = index < _currentPageIndex;
+    final fill = widget.type?.color(context) ?? context.surfaceColors.dark;
 
-            return Expanded(
-              child: Container(
-                height: _indicatorHeight,
-                margin: EdgeInsets.only(
-                  right: index < widget.pages.length - 1 ? 8 : 0,
-                ),
-                decoration: BoxDecoration(
-                  color: isCompleted
-                      ? context.surfaceColors.dark
-                      : context.borderColors.primary,
-                  borderRadius: BorderRadius.circular(context.radii.xs),
-                ),
-                child: isCurrentPage
-                    ? AnimatedBuilder(
-                        animation: _timerAnimation,
-                        builder: (context, child) {
-                          return FractionallySizedBox(
-                            alignment: Alignment.centerLeft,
-                            widthFactor: _timerAnimation.value,
-                            child: Container(
-                              decoration: BoxDecoration(
-                                color: context.surfaceColors.dark,
-                                borderRadius: BorderRadius.circular(context.radii.xs),
+    return Padding(
+      padding: widget.indicatorPadding,
+      child: Row(
+        children: List.generate(widget.pages.length, (index) {
+          final isCurrentPage = index == _currentPageIndex;
+          final isCompleted = index < _currentPageIndex;
+
+          return Expanded(
+            child: Container(
+              height: _indicatorHeight,
+              margin: EdgeInsets.only(
+                right: index < widget.pages.length - 1 ? 8 : 0,
+              ),
+              decoration: BoxDecoration(
+                color: isCompleted ? fill : context.borderColors.primary,
+                borderRadius: BorderRadius.circular(context.radii.xs),
+              ),
+              child: isCurrentPage
+                  ? AnimatedBuilder(
+                      animation: _timerAnimation,
+                      builder: (context, child) {
+                        return FractionallySizedBox(
+                          alignment: Alignment.centerLeft,
+                          widthFactor: _timerAnimation.value,
+                          child: Container(
+                            decoration: BoxDecoration(
+                              color: fill,
+                              borderRadius: BorderRadius.circular(
+                                context.radii.xs,
                               ),
                             ),
-                          );
-                        },
-                      )
-                    : null,
-              ),
-            );
-          },
-        ),
+                          ),
+                        );
+                      },
+                    )
+                  : null,
+            ),
+          );
+        }),
       ),
     );
   }
@@ -263,6 +290,9 @@ class _PagedSegmentProgressIndicatorState
         PageView.builder(
           controller: _pageController,
           onPageChanged: _handlePageChanged,
+          physics: widget.swipeable
+              ? null
+              : const NeverScrollableScrollPhysics(),
           itemCount: widget.pages.length,
           itemBuilder: (context, index) {
             return AnimatedSwitcher(
@@ -274,62 +304,63 @@ class _PagedSegmentProgressIndicatorState
             );
           },
         ),
-        Positioned.fill(
-          child: Row(
-            children: [
-              Expanded(
-                child: GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTapDown: (_) {
-                    _pauseTimer();
-                    _isHold = false;
-                    _tapTimer?.cancel();
-                    _tapTimer = Timer(const Duration(milliseconds: 200), () {
-                      _isHold = true;
-                    });
-                  },
-                  onTapUp: (_) {
-                    _tapTimer?.cancel();
-                    _resumeTimer();
-                    if (!_isHold) {
-                      _previousPage();
-                    }
-                  },
-                  onTapCancel: () {
-                    _tapTimer?.cancel();
-                    _resumeTimer();
-                  },
-                  child: Container(),
+        if (widget.tapToNavigate)
+          Positioned.fill(
+            child: Row(
+              children: [
+                Expanded(
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTapDown: (_) {
+                      _pauseTimer();
+                      _isHold = false;
+                      _tapTimer?.cancel();
+                      _tapTimer = Timer(const Duration(milliseconds: 200), () {
+                        _isHold = true;
+                      });
+                    },
+                    onTapUp: (_) {
+                      _tapTimer?.cancel();
+                      _resumeTimer();
+                      if (!_isHold) {
+                        _previousPage();
+                      }
+                    },
+                    onTapCancel: () {
+                      _tapTimer?.cancel();
+                      _resumeTimer();
+                    },
+                    child: Container(),
+                  ),
                 ),
-              ),
-              Expanded(
-                child: GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTapDown: (_) {
-                    _pauseTimer();
-                    _isHold = false;
-                    _tapTimer?.cancel();
-                    _tapTimer = Timer(const Duration(milliseconds: 200), () {
-                      _isHold = true;
-                    });
-                  },
-                  onTapUp: (_) {
-                    _tapTimer?.cancel();
-                    _resumeTimer();
-                    if (!_isHold) {
-                      _nextPage();
-                    }
-                  },
-                  onTapCancel: () {
-                    _tapTimer?.cancel();
-                    _resumeTimer();
-                  },
-                  child: Container(),
+                Expanded(
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTapDown: (_) {
+                      _pauseTimer();
+                      _isHold = false;
+                      _tapTimer?.cancel();
+                      _tapTimer = Timer(const Duration(milliseconds: 200), () {
+                        _isHold = true;
+                      });
+                    },
+                    onTapUp: (_) {
+                      _tapTimer?.cancel();
+                      _resumeTimer();
+                      if (!_isHold) {
+                        _nextPage();
+                      }
+                    },
+                    onTapCancel: () {
+                      _tapTimer?.cancel();
+                      _resumeTimer();
+                    },
+                    child: Container(),
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
-        ),
       ],
     );
   }
