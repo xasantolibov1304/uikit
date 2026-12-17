@@ -2,14 +2,17 @@
 import 'package:flutter/material.dart';
 
 // Project imports:
+import 'package:uikit/components/pincode/pincode_colors.dart';
+
+// Project imports:
 import 'package:uikit/theme/app_typography_theme_data.dart';
-import 'package:uikit/theme/color_theme_data.dart';
 
 class PinDisplayItem extends StatelessWidget {
   const PinDisplayItem({
     required this.pinLength,
     required this.activeIndex,
     this.errorMessage,
+    this.colors,
     this.dotSize = 12.0,
     this.spacing = 20.0,
     super.key,
@@ -19,6 +22,9 @@ class PinDisplayItem extends StatelessWidget {
   final int activeIndex;
 
   final String? errorMessage;
+
+  /// Defaults to [PincodeColors.of] the theme.
+  final PincodeColors? colors;
 
   final double dotSize;
   final double spacing;
@@ -45,7 +51,7 @@ class PinDisplayItem extends StatelessWidget {
           Text(
             errorMessage!,
             style: context.baseTextStyle.base3.copyWith(
-              color: context.textColors.error,
+              color: (colors ?? PincodeColors.of(context)).errorText,
             ),
           ),
         ],
@@ -54,17 +60,18 @@ class PinDisplayItem extends StatelessWidget {
   }
 
   Widget _buildDot(BuildContext context, int index) {
+    final colors = this.colors ?? PincodeColors.of(context);
     final isFilled = index < activeIndex;
-    Color dotColor = context.borderColors.primary;
+    final Color dotColor;
 
     if (errorMessage != null) {
-      dotColor = context.borderColors.error;
+      dotColor = colors.dotError;
     } else if (pinLength == activeIndex) {
-      dotColor = context.borderColors.success;
+      dotColor = colors.dotComplete;
     } else if (isFilled) {
-      dotColor = context.borderColors.accent;
+      dotColor = colors.dotFilled;
     } else {
-      dotColor = context.borderColors.primary;
+      dotColor = colors.dotEmpty;
     }
 
     return Container(

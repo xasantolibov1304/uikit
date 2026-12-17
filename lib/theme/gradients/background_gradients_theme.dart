@@ -40,6 +40,16 @@ BackgroundGradients _generateGradientFromBrightness(Brightness brightness) {
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
       ),
+      brand: LinearGradient(
+        colors: [
+          lightBackgroundGradientColors.brandStart,
+          lightBackgroundGradientColors.brandStart,
+          lightBackgroundGradientColors.brandEnd,
+        ],
+        stops: const [0.0, 0.45, 1.0],
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+      ),
     );
   } else {
     return BackgroundGradients(
@@ -69,6 +79,16 @@ BackgroundGradients _generateGradientFromBrightness(Brightness brightness) {
         stops: const [0.0, 1.0],
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
+      ),
+      brand: LinearGradient(
+        colors: [
+          darkBackgroundGradientColors.brandStart,
+          darkBackgroundGradientColors.brandStart,
+          darkBackgroundGradientColors.brandEnd,
+        ],
+        stops: const [0.0, 0.45, 1.0],
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
       ),
     );
   }

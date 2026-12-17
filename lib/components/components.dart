@@ -37,6 +37,7 @@ export 'buttons/button_cell.dart';
 
 // Pincode
 export 'pincode/pincode.dart';
+export 'pincode/pincode_colors.dart';
 
 // Chip
 export 'chip/chip.dart';

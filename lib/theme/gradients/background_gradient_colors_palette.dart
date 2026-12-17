@@ -19,6 +19,9 @@ BackgroundGradientColors _generatePaletteFromBrightness(Brightness brightness) {
       secondaryEnd: Palette.gray[10]!,
       accentStart: Palette.purple[40]!,
       accentEnd: Palette.blue[50]!,
+      // The 4Prep lock screen: deep brand at the top, teal at the bottom.
+      brandStart: Palette.brand[90]!,
+      brandEnd: const Color(0xFF2BA68E),
     );
   } else {
     return BackgroundGradientColors(
@@ -28,6 +31,9 @@ BackgroundGradientColors _generatePaletteFromBrightness(Brightness brightness) {
       secondaryEnd: Palette.gray[80]!,
       accentStart: Palette.purple[70]!,
       accentEnd: Palette.blue[70]!,
+      // The 4Prep lock screen: deep brand at the top, teal at the bottom.
+      brandStart: Palette.brand[90]!,
+      brandEnd: const Color(0xFF2BA68E),
     );
   }
 }

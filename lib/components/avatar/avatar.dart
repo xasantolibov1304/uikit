@@ -24,6 +24,7 @@ class AvatarWidget extends StatelessWidget {
   const AvatarWidget.placeholder({
     this.statusIcon,
     this.isOnline = false,
+    this.size = _defaultSize,
     super.key,
   })  : type = AvatarType.placeholder,
         imageUrl = null,
@@ -34,6 +35,7 @@ class AvatarWidget extends StatelessWidget {
     required this.initials,
     this.statusIcon,
     this.isOnline = false,
+    this.size = _defaultSize,
     super.key,
   })  : type = AvatarType.initials,
         imageUrl = null,
@@ -43,6 +45,7 @@ class AvatarWidget extends StatelessWidget {
     required this.imageUrl,
     this.statusIcon,
     this.isOnline = false,
+    this.size = _defaultSize,
     super.key,
   })  : type = AvatarType.image,
         initials = null,
@@ -52,6 +55,7 @@ class AvatarWidget extends StatelessWidget {
     required this.icon,
     this.statusIcon,
     this.isOnline = false,
+    this.size = _defaultSize,
     super.key,
   })  : type = AvatarType.icon,
         imageUrl = null,
@@ -64,17 +68,22 @@ class AvatarWidget extends StatelessWidget {
   final AvatarType type;
 
   final bool isOnline;
+
+  /// The avatar's diameter.
+  final double size;
   final Widget? statusIcon;
 
   @override
   Widget build(BuildContext context) {
+    // Only as wide as the avatar, so a parent can center it.
     return Row(
+      mainAxisSize: MainAxisSize.min,
       children: [
         Stack(
           children: [
             Container(
-              width: _defaultSize,
-              height: _defaultSize,
+              width: size,
+              height: size,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: context.surfaceColors.primary,
@@ -126,8 +135,8 @@ class AvatarWidget extends StatelessWidget {
           child: CachedNetworkImage(
             fit: BoxFit.cover,
             imageUrl: imageUrl!,
-            width: _defaultSize,
-            height: _defaultSize,
+            width: size,
+            height: size,
             errorWidget: (context, url, error) =>
                 UikitAssets.icons24.user.svg(),
           ),
