@@ -5,6 +5,7 @@ class SurfaceColors extends ThemeExtension<SurfaceColors> {
   const SurfaceColors({
     required this.primary,
     required this.secondary,
+    required this.canvas,
     required this.elevated,
     required this.tertiary,
     required this.grey,
@@ -18,6 +19,11 @@ class SurfaceColors extends ThemeExtension<SurfaceColors> {
 
   final Color primary;
   final Color secondary;
+
+  /// The page background of screens whose fields and keys are white cards
+  /// (a gray canvas in light mode, the dark page background in dark mode).
+  final Color canvas;
+
   final Color elevated;
   final Color tertiary;
   final Color grey;
@@ -32,6 +38,7 @@ class SurfaceColors extends ThemeExtension<SurfaceColors> {
   SurfaceColors copyWith({
     Color? primary,
     Color? secondary,
+    Color? canvas,
     Color? elevated,
     Color? tertiary,
     Color? grey,
@@ -41,32 +48,30 @@ class SurfaceColors extends ThemeExtension<SurfaceColors> {
     Color? error,
     Color? warning,
     Color? success,
-  }) =>
-      SurfaceColors(
-        primary: primary ?? this.primary,
-        secondary: secondary ?? this.secondary,
-        elevated: elevated ?? this.elevated,
-        tertiary: tertiary ?? this.tertiary,
-        grey: grey ?? this.grey,
-        muted: muted ?? this.muted,
-        dark: dark ?? this.dark,
-        info: info ?? this.info,
-        error: error ?? this.error,
-        warning: warning ?? this.warning,
-        success: success ?? this.success,
-      );
+  }) => SurfaceColors(
+    primary: primary ?? this.primary,
+    secondary: secondary ?? this.secondary,
+    canvas: canvas ?? this.canvas,
+    elevated: elevated ?? this.elevated,
+    tertiary: tertiary ?? this.tertiary,
+    grey: grey ?? this.grey,
+    muted: muted ?? this.muted,
+    dark: dark ?? this.dark,
+    info: info ?? this.info,
+    error: error ?? this.error,
+    warning: warning ?? this.warning,
+    success: success ?? this.success,
+  );
 
   @override
-  SurfaceColors lerp(
-    covariant ThemeExtension<SurfaceColors>? other,
-    double t,
-  ) {
+  SurfaceColors lerp(covariant ThemeExtension<SurfaceColors>? other, double t) {
     if (other == null || other is! SurfaceColors) {
       return this;
     }
     return SurfaceColors(
       primary: Color.lerp(primary, other.primary, t)!,
       secondary: Color.lerp(secondary, other.secondary, t)!,
+      canvas: Color.lerp(canvas, other.canvas, t)!,
       elevated: Color.lerp(elevated, other.elevated, t)!,
       tertiary: Color.lerp(tertiary, other.tertiary, t)!,
       grey: Color.lerp(grey, other.grey, t)!,

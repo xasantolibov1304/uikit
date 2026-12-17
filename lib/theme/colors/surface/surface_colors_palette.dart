@@ -13,6 +13,7 @@ SurfaceColors _generatePaletteFromBrightness(Brightness brightness) {
     return SurfaceColors(
       primary: Palette.gray[0]!,
       secondary: Palette.gray[10]!,
+      canvas: Palette.gray[10]!,
       elevated: Palette.gray[0]!,
       tertiary: Palette.gray[0]!,
       grey: Palette.gray[20]!,
@@ -27,6 +28,7 @@ SurfaceColors _generatePaletteFromBrightness(Brightness brightness) {
     return SurfaceColors(
       primary: Palette.ink[110]!,
       secondary: Palette.gray[90]!,
+      canvas: Palette.ink[110]!,
       elevated: Palette.gray[90]!,
       tertiary: Palette.gray[80]!,
       grey: Palette.gray[80]!,
