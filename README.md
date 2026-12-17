@@ -423,7 +423,7 @@ Button(
 | `SelectInputField` | Field that opens a picker |
 | `SliderInputField` | Field with slider |
 | `DoubleParameterInputField` | Two values in one field |
-| `Pincode` | PIN / OTP input |
+| `Pincode` + `PincodeColors` | PIN / OTP input; `colors: PincodeColors.onBrand` on the brand backdrop |
 
 ```dart
 TextInputField(

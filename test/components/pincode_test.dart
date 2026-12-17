@@ -36,4 +36,14 @@ void main() {
     expect(dotColor(tester, 1), empty);
     expect(changes, ['1', '12', '1']);
   });
+
+  testWidgets('Pincode takes its colors from PincodeColors when given', (tester) async {
+    await tester.pumpWidget(app(Pincode(colors: PincodeColors.onBrand)));
+
+    expect(dotColor(tester, 0), PincodeColors.onBrand.dotEmpty);
+    await tester.tap(find.text('7'));
+    await tester.pump();
+    expect(dotColor(tester, 0), PincodeColors.onBrand.dotFilled);
+    expect(tester.widget<Text>(find.text('7')).style?.color, PincodeColors.onBrand.keyText);
+  });
 }

@@ -1,3 +1,24 @@
+## 2.10.0
+
+### Added
+* `PincodeColors` — the colors of a `Pincode` (keys, digits, icons, dots,
+  error line). `Pincode(colors: ...)` takes them; by default they follow the
+  theme (`PincodeColors.of(context)`), and `PincodeColors.onBrand` gives
+  translucent keys and light digits for the brand backdrop.
+* `Pincode(biometricIcon: ...)` — an SVG for the biometric key (e.g.
+  `UikitAssets.icons.scanFace` for Face ID), tinted like the other icons.
+* `appGradients.background.brand` (`BackgroundGradientColors.brandStart` /
+  `brandEnd`) — the deep brand backdrop of the 4Prep lock screen, top to
+  bottom. Apps that build `BackgroundGradients(...)` or
+  `BackgroundGradientColors(...)` themselves must pass it.
+* `AvatarWidget(size: ...)` — the diameter (44 by default).
+
+### Fixed
+* The `Pincode` delete icon follows the theme instead of staying black, so it
+  shows on a dark background.
+* `AvatarWidget` is only as wide as the avatar, so a parent can center it (it
+  used to stretch a `Row` across the whole width and sit on the left).
+
 ## 2.9.2
 
 ### Changed
