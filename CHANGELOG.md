@@ -1,3 +1,10 @@
+## 2.9.2
+
+### Changed
+* `Pincode` fills a typed digit's dot with `borderColors.accent` (the 4Prep
+  pink) instead of `borderColors.black`. The error and complete colors are
+  unchanged.
+
 ## 2.9.1
 
 ### Fixed
