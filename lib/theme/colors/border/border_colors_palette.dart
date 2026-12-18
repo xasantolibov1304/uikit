@@ -22,7 +22,7 @@ BorderColors _generatePaletteFromBrightness(Brightness brightness) {
       invert: Palette.gray[0]!,
       black: Palette.gray[100]!,
       // The 4Prep Figma accent (filled step segments).
-      accent: const Color(0xFFE3A3F2),
+      accent: Palette.lilac[40]!,
     );
   } else {
     return BorderColors(

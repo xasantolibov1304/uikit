@@ -6,6 +6,10 @@ class SurfaceColors extends ThemeExtension<SurfaceColors> {
     required this.primary,
     required this.secondary,
     required this.canvas,
+    required this.card,
+    required this.accent,
+    required this.accentCalm,
+    required this.marker,
     required this.elevated,
     required this.tertiary,
     required this.grey,
@@ -24,6 +28,22 @@ class SurfaceColors extends ThemeExtension<SurfaceColors> {
   /// (a gray canvas in light mode, the dark page background in dark mode).
   final Color canvas;
 
+  /// A card on [canvas] (white in light mode, Ink 90 in dark mode).
+  final Color card;
+
+  /// The 4Prep accent fill (lilac) for a featured card — the same in both
+  /// modes; text on it is [TextColors.onAccent].
+  final Color accent;
+
+  /// The calm counterpart of [accent] (sky blue), e.g. a featured card with
+  /// nothing urgent on it — the same in both modes; text on it is
+  /// [TextColors.onAccent].
+  final Color accentCalm;
+
+  /// A highlighter yellow for a marker such as "now" on a timeline — the
+  /// same in both modes; text on it is [TextColors.onAccent].
+  final Color marker;
+
   final Color elevated;
   final Color tertiary;
   final Color grey;
@@ -39,6 +59,10 @@ class SurfaceColors extends ThemeExtension<SurfaceColors> {
     Color? primary,
     Color? secondary,
     Color? canvas,
+    Color? card,
+    Color? accent,
+    Color? accentCalm,
+    Color? marker,
     Color? elevated,
     Color? tertiary,
     Color? grey,
@@ -52,6 +76,10 @@ class SurfaceColors extends ThemeExtension<SurfaceColors> {
     primary: primary ?? this.primary,
     secondary: secondary ?? this.secondary,
     canvas: canvas ?? this.canvas,
+    card: card ?? this.card,
+    accent: accent ?? this.accent,
+    accentCalm: accentCalm ?? this.accentCalm,
+    marker: marker ?? this.marker,
     elevated: elevated ?? this.elevated,
     tertiary: tertiary ?? this.tertiary,
     grey: grey ?? this.grey,
@@ -72,6 +100,10 @@ class SurfaceColors extends ThemeExtension<SurfaceColors> {
       primary: Color.lerp(primary, other.primary, t)!,
       secondary: Color.lerp(secondary, other.secondary, t)!,
       canvas: Color.lerp(canvas, other.canvas, t)!,
+      card: Color.lerp(card, other.card, t)!,
+      accent: Color.lerp(accent, other.accent, t)!,
+      accentCalm: Color.lerp(accentCalm, other.accentCalm, t)!,
+      marker: Color.lerp(marker, other.marker, t)!,
       elevated: Color.lerp(elevated, other.elevated, t)!,
       tertiary: Color.lerp(tertiary, other.tertiary, t)!,
       grey: Color.lerp(grey, other.grey, t)!,

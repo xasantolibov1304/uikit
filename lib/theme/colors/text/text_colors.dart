@@ -13,6 +13,7 @@ class TextColors extends ThemeExtension<TextColors> {
     required this.success,
     required this.invert,
     required this.accent,
+    required this.onAccent,
   });
 
   final Color primary;
@@ -29,6 +30,10 @@ class TextColors extends ThemeExtension<TextColors> {
   /// current step's name.
   final Color accent;
 
+  /// Text and icons on [SurfaceColors.accent], [SurfaceColors.accentCalm]
+  /// and [SurfaceColors.marker] — dark in both modes.
+  final Color onAccent;
+
   @override
   TextColors copyWith({
     Color? primary,
@@ -41,6 +46,7 @@ class TextColors extends ThemeExtension<TextColors> {
     Color? success,
     Color? invert,
     Color? accent,
+    Color? onAccent,
   }) =>
       TextColors(
         primary: primary ?? this.primary,
@@ -53,6 +59,7 @@ class TextColors extends ThemeExtension<TextColors> {
         success: success ?? this.success,
         invert: invert ?? this.invert,
         accent: accent ?? this.accent,
+        onAccent: onAccent ?? this.onAccent,
       );
 
   @override
@@ -74,6 +81,7 @@ class TextColors extends ThemeExtension<TextColors> {
       success: Color.lerp(success, other.success, t)!,
       invert: Color.lerp(invert, other.invert, t)!,
       accent: Color.lerp(accent, other.accent, t)!,
+      onAccent: Color.lerp(onAccent, other.onAccent, t)!,
     );
   }
 }
