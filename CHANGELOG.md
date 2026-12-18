@@ -1,3 +1,9 @@
+## 2.17.0
+
+### Added
+* `CommonBottomNavigationBar(activeLabelColor:, inactiveLabelColor:)` — the
+  labels' colors for the open tab and the others; the defaults are unchanged.
+
 ## 2.16.0
 
 ### Added
