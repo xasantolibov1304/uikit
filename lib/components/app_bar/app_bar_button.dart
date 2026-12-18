@@ -18,25 +18,29 @@ const _iconSize = 20.0;
 /// A round icon button for an app bar — the look of [AppBarInternal]'s back
 /// button, for its `leading` and `actions`.
 ///
-/// Native Liquid Glass with the SF Symbol [systemImage] on iOS 26+, colored by
-/// the system; a flat circle in the theme's [AppBarColors] with [icon]
-/// elsewhere. While [isLoading] it is the flat circle with a loader on every
-/// platform, and does not react to taps.
+/// Native Liquid Glass on iOS 26+, a flat circle in the theme's
+/// [AppBarColors] elsewhere. On the glass it shows the SF Symbol
+/// [systemImage], colored by the system, or — when there is none — [icon]
+/// itself in [AppBarColors.buttonIcon], so an icon with no SF Symbol (e.g.
+/// `checkCheck`) looks the same everywhere. While [isLoading] it is the flat
+/// circle with a loader on every platform, and does not react to taps.
 class AppBarButton extends StatelessWidget {
   const AppBarButton({
     required this.icon,
-    required this.systemImage,
     required this.onTap,
     required this.semanticLabel,
+    this.systemImage,
     this.isLoading = false,
     super.key,
   });
 
-  /// Shown where Liquid Glass is not available.
+  /// Shown on the flat circle, and on Liquid Glass when [systemImage] is
+  /// `null`.
   final SvgGenImage icon;
 
-  /// The SF Symbol shown on Liquid Glass, e.g. `chevron.backward`.
-  final String systemImage;
+  /// The SF Symbol shown on Liquid Glass instead of [icon], e.g.
+  /// `chevron.backward`.
+  final String? systemImage;
 
   final VoidCallback? onTap;
 
@@ -63,13 +67,7 @@ class AppBarButton extends StatelessWidget {
                 child: const LoadingIndicator(size: _iconSize),
               )
             : LiquidGlassAdaptive(
-                // No colors here: the system turns the glass and the icon
-                // light or dark together, to suit whatever is behind them.
-                glass: LiquidGlassButton.icon(
-                  systemImage: systemImage,
-                  dimension: kAppBarButtonSize,
-                  onPressed: onTap,
-                ),
+                glass: _glass(context, onTap),
                 fallback: _Fallback(
                   onTap: onTap,
                   child: AppIcon(
@@ -79,6 +77,35 @@ class AppBarButton extends StatelessWidget {
                   ),
                 ),
               ),
+      ),
+    );
+  }
+
+  Widget _glass(BuildContext context, VoidCallback? onTap) {
+    final systemImage = this.systemImage;
+    if (systemImage != null) {
+      // No colors here: the system turns the glass and the icon light or dark
+      // together, to suit whatever is behind them.
+      return LiquidGlassButton.icon(
+        systemImage: systemImage,
+        dimension: kAppBarButtonSize,
+        onPressed: onTap,
+      );
+    }
+    return LiquidGlassContainer(
+      shape: const LiquidGlassShape.circle(),
+      width: kAppBarButtonSize,
+      height: kAppBarButtonSize,
+      onTap: onTap,
+      // The glass takes the taps, with its native press effect.
+      child: IgnorePointer(
+        child: Center(
+          child: AppIcon(
+            icon,
+            size: _iconSize,
+            color: context.appBarColors.buttonIcon,
+          ),
+        ),
       ),
     );
   }
