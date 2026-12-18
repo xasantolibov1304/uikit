@@ -1,3 +1,13 @@
+## 2.18.0
+
+### Added
+* 24 icons from the 4Prep Figma icon set, so `UikitAssets.icons` now covers
+  every icon there: `arrowLeft`, `bookOpen`, `calculator`, `calendarX`,
+  `checkCheck`, `circleDashed`, `fileAudio`, `fileImage`, `flag`, `link2Off`,
+  `lockKeyhole`, `messageCircle`, `messageSquarePlus`, `micOff`,
+  `notebookPen`, `pencilLine`, `presentation`, `squarePen`, `timer`,
+  `timerReset`, `triangleAlert`, `undo2`, `usersRound`, `wifiLow`.
+
 ## 2.17.0
 
 ### Added
