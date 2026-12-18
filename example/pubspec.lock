@@ -761,10 +761,10 @@ packages:
     dependency: transitive
     description:
       name: liquid_glass_ios_widgets
-      sha256: "2a527a90714980f80ed16866fb51c8e9963d7422169befe76069be1c63374238"
+      sha256: e050c7f95b7e04239dc794d5b28c020eb9de57beeebe17397c81b6ce728ec34a
       url: "https://pub.dev"
     source: hosted
-    version: "0.6.1"
+    version: "0.7.0"
   local_auth:
     dependency: transitive
     description:
@@ -1360,7 +1360,7 @@ packages:
       path: ".."
       relative: true
     source: path
-    version: "2.7.3"
+    version: "2.23.0"
   url_launcher:
     dependency: transitive
     description:

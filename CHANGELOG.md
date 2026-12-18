@@ -1,3 +1,10 @@
+## 2.23.0
+
+### Changed
+* `liquid_glass_ios_widgets` ^0.7.0 (was ^0.6.1): SVG and other Flutter
+  assets as glass button and tab bar icons, `LiquidGlassButton.icon` without
+  a `systemImage`. Brings in `flutter_svg`, which uikit already uses.
+
 ## 2.22.0
 
 ### Added
