@@ -1,3 +1,8 @@
+## 2.19.0
+
+### Added
+* `UikitRadii.xxl` (24) — featured cards and large hero surfaces.
+
 ## 2.18.0
 
 ### Added

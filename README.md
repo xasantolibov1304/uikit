@@ -366,6 +366,7 @@ Text('Hello', style: context.baseTextStyle.base2.medium);
 | `md` | 8 | tabs, small controls, uploads |
 | `lg` | 12 | small buttons, badges, dropdowns, snackbars, tooltips |
 | `xl` | 16 | cards, inputs, large buttons, sheets, dialogs, alerts |
+| `xxl` | 24 | featured cards, large hero surfaces |
 | `full` | 100 | pills, avatars, fully rounded shapes |
 
 ### Gradients — `context.appGradients`

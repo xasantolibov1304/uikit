@@ -17,6 +17,7 @@ class UikitRadii extends ThemeExtension<UikitRadii> {
     this.md = 8,
     this.lg = 12,
     this.xl = 16,
+    this.xxl = 24,
     this.full = 100,
   });
 
@@ -35,6 +36,9 @@ class UikitRadii extends ThemeExtension<UikitRadii> {
   /// Cards, inputs, large buttons, sheets, dialogs, alerts.
   final double xl;
 
+  /// Featured cards and large hero surfaces.
+  final double xxl;
+
   /// Pill / fully rounded shapes.
   final double full;
 
@@ -45,6 +49,7 @@ class UikitRadii extends ThemeExtension<UikitRadii> {
     double? md,
     double? lg,
     double? xl,
+    double? xxl,
     double? full,
   }) {
     return UikitRadii(
@@ -53,6 +58,7 @@ class UikitRadii extends ThemeExtension<UikitRadii> {
       md: md ?? this.md,
       lg: lg ?? this.lg,
       xl: xl ?? this.xl,
+      xxl: xxl ?? this.xxl,
       full: full ?? this.full,
     );
   }
@@ -68,6 +74,7 @@ class UikitRadii extends ThemeExtension<UikitRadii> {
       md: lerpDouble(md, other.md, t)!,
       lg: lerpDouble(lg, other.lg, t)!,
       xl: lerpDouble(xl, other.xl, t)!,
+      xxl: lerpDouble(xxl, other.xxl, t)!,
       full: lerpDouble(full, other.full, t)!,
     );
   }
