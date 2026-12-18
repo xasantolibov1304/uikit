@@ -22,6 +22,7 @@ TextColors _generatePaletteFromBrightness(Brightness brightness) {
       invert: Palette.gray[0]!,
       // The 4Prep Figma accent text (same as the Reach badge's text).
       accent: const Color(0xFF6B2B80),
+      onAccent: Palette.gray[100]!,
     );
   } else {
     return TextColors(
@@ -35,6 +36,7 @@ TextColors _generatePaletteFromBrightness(Brightness brightness) {
       success: Palette.green[40]!,
       invert: Palette.gray[100]!,
       accent: const Color(0xFFE8B4F5),
+      onAccent: Palette.gray[100]!,
     );
   }
 }

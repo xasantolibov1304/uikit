@@ -214,4 +214,20 @@ class Palette {
       100: Color(0xFF2A0A18), // Magenta 100
     },
   );
+
+  /// Lilac — the 4Prep accent (featured cards, filled step segments).
+  static const MaterialColor lilac = MaterialColor(
+    0xFFE3A3F2,
+    <int, Color>{
+      40: Color(0xFFE3A3F2), // Lilac 40
+    },
+  );
+
+  /// Sky — the calm counterpart of [lilac].
+  static const MaterialColor sky = MaterialColor(
+    0xFF55D3F7,
+    <int, Color>{
+      40: Color(0xFF55D3F7), // Sky 40
+    },
+  );
 }

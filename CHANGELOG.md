@@ -1,3 +1,21 @@
+## 2.16.0
+
+### Added
+* `SurfaceColors.card` — a card on `canvas`: `Palette.gray[0]` in light mode,
+  `Palette.ink[90]` (`#121A18`) in dark mode.
+* `SurfaceColors.accent` (`Palette.lilac[40]`, `#E3A3F2`) and
+  `SurfaceColors.accentCalm` (`Palette.sky[40]`, `#55D3F7`) — fills of a
+  featured card, the same in both modes.
+* `SurfaceColors.marker` (`Palette.yellow[20]`) — a "now" marker on a timeline.
+* `TextColors.onAccent` (`Palette.gray[100]` in both modes) — text and icons on
+  `accent`, `accentCalm` and `marker`.
+* `Palette.lilac` and `Palette.sky`.
+  `SurfaceColors(...)` now needs `card`, `accent`, `accentCalm` and `marker`;
+  `TextColors(...)` needs `onAccent`. `copyWith` is unchanged for callers.
+
+### Changed
+* Light `BorderColors.accent` reads `Palette.lilac[40]` (same color as before).
+
 ## 2.15.0
 
 ### Added
