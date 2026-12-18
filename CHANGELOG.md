@@ -1,3 +1,10 @@
+## 2.22.0
+
+### Added
+* `EmptyStateModel.icon` — an icon in a brand-tinted circle (`BadgeColors.goal`
+  / `goalText`) above the title, a lighter alternative to `imagePath`
+  (which wins when both are given).
+
 ## 2.21.0
 
 ### Changed
