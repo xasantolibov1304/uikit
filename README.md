@@ -366,6 +366,7 @@ Text('Hello', style: context.baseTextStyle.base2.medium);
 | `md` | 8 | tabs, small controls, uploads |
 | `lg` | 12 | small buttons, badges, dropdowns, snackbars, tooltips |
 | `xl` | 16 | cards, inputs, large buttons, sheets, dialogs, alerts |
+| `xxl` | 24 | featured cards, large hero surfaces |
 | `full` | 100 | pills, avatars, fully rounded shapes |
 
 ### Gradients — `context.appGradients`
@@ -494,6 +495,7 @@ TextInputField(
 | Widget | Description |
 |---|---|
 | `AppBarInternal`, `NoAppBar` | App bars |
+| `AppBarButton` | Round app bar button (Liquid Glass on iOS 26+), as the back button — for `actions` |
 | `CommonBottomNavigationBar`, `BottomNavBarItem` | Bottom navigation |
 
 ---
@@ -583,7 +585,7 @@ uikit depends on a few plugins that need configuration **in the app**:
 | Camera / gallery | `image_picker` | iOS `Info.plist`: `NSCameraUsageDescription`, `NSPhotoLibraryUsageDescription` |
 | Biometrics | `local_auth` | iOS `NSFaceIDUsageDescription`; Android: `MainActivity` extends `FlutterFragmentActivity`, `USE_BIOMETRIC` permission |
 | Permissions | `permission_handler` | iOS `Podfile` `GCC_PREPROCESSOR_DEFINITIONS` for used permissions; Android manifest permissions |
-| Liquid Glass (`AppBarInternal` back button) | `liquid_glass_ios_widgets` | iOS deployment target 15.0+ (Runner target, and `platform :ios, '15.0'` if there is a `Podfile`); Xcode 26+ |
+| Liquid Glass (`AppBarInternal` back button, `AppBarButton`) | `liquid_glass_ios_widgets` | iOS deployment target 15.0+ (Runner target, and `platform :ios, '15.0'` if there is a `Podfile`); Xcode 26+ |
 | Links | `url_launcher` | Android `<queries>` / iOS `LSApplicationQueriesSchemes` for custom schemes |
 
 ---

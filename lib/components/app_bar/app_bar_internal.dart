@@ -1,11 +1,8 @@
 // Flutter imports:
 import 'package:flutter/material.dart';
 
-// Package imports:
-import 'package:liquid_glass_ios_widgets/liquid_glass_ios_widgets.dart';
-
 // Project imports:
-import 'package:uikit/components/icon/app_icon.dart';
+import 'package:uikit/components/app_bar/app_bar_button.dart';
 import 'package:uikit/gen/assets.gen.dart';
 import 'package:uikit/theme/app_typography_theme_data.dart';
 import 'package:uikit/theme/color_theme_data.dart';
@@ -15,13 +12,12 @@ import 'package:uikit/theme/colors/colors.dart';
 const _height = 64.0;
 const _horizontalPadding = 20.0;
 const _titleGap = 12.0;
-const _buttonSize = 44.0;
-const _buttonIconSize = 20.0;
 
 /// App bar from the 4Prep design system, with a round back button.
 ///
-/// The button is native Liquid Glass with an SF Symbol on iOS 26+, colored by
-/// the system, and a flat circle in the theme's [AppBarColors] elsewhere.
+/// The button is an [AppBarButton]: native Liquid Glass on iOS 26+, a flat
+/// circle in the theme's [AppBarColors] elsewhere. Use [AppBarButton] for
+/// round buttons in [actions] too.
 class AppBarInternal extends StatelessWidget implements PreferredSizeWidget {
   const AppBarInternal({
     this.title,
@@ -65,7 +61,7 @@ class AppBarInternal extends StatelessWidget implements PreferredSizeWidget {
       elevation: 0,
       actions: actions,
       toolbarHeight: _height,
-      leadingWidth: _horizontalPadding + _buttonSize,
+      leadingWidth: _horizontalPadding + kAppBarButtonSize,
       titleSpacing: leading != null ? _titleGap : _horizontalPadding,
       centerTitle: centerTitle,
       surfaceTintColor: Colors.transparent,
@@ -91,7 +87,8 @@ class AppBarInternal extends StatelessWidget implements PreferredSizeWidget {
                     subtitle!,
                     maxLines: 1,
                     style:
-                        subtitleTextStyle ?? context.baseTextStyle.base3.copyWith(
+                        subtitleTextStyle ??
+                        context.baseTextStyle.base3.copyWith(
                           color: context.textColors.tertiary,
                         ),
                   ),
@@ -118,43 +115,11 @@ class AppBarInternal extends StatelessWidget implements PreferredSizeWidget {
   }
 
   Widget _backButton(BuildContext context) {
-    final colors = context.appBarColors;
-    final onTap = onPop ?? () => Navigator.of(context).pop();
-
-    return Semantics(
-      button: true,
-      label: MaterialLocalizations.of(context).backButtonTooltip,
-      onTap: onTap,
-      excludeSemantics: true,
-      child: SizedBox.square(
-        dimension: _buttonSize,
-        child: LiquidGlassAdaptive(
-          // No colors here: the system turns the glass and the icon light or
-          // dark together, to suit whatever is behind them.
-          glass: LiquidGlassButton.icon(
-            systemImage: 'chevron.backward',
-            dimension: _buttonSize,
-            onPressed: onTap,
-          ),
-          fallback: GestureDetector(
-            onTap: onTap,
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: colors.button,
-                border: Border.all(color: colors.buttonBorder),
-                shape: BoxShape.circle,
-              ),
-              child: Center(
-                child: AppIcon(
-                  UikitAssets.icons.chevronLeft,
-                  size: _buttonIconSize,
-                  color: colors.buttonIcon,
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
+    return AppBarButton(
+      icon: UikitAssets.icons.chevronLeft,
+      systemImage: 'chevron.backward',
+      semanticLabel: MaterialLocalizations.of(context).backButtonTooltip,
+      onTap: onPop ?? () => Navigator.of(context).pop(),
     );
   }
 
