@@ -1,3 +1,11 @@
+## 2.21.0
+
+### Changed
+* `AppBarButton.systemImage` is optional. Without it the Liquid Glass button
+  shows `icon` itself (in `AppBarColors.buttonIcon`) on a glass circle, so an
+  icon with no SF Symbol, such as `checkCheck`, looks the same on every
+  platform.
+
 ## 2.20.0
 
 ### Added
