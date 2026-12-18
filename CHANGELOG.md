@@ -1,3 +1,15 @@
+## 2.20.0
+
+### Added
+* `AppBarButton` — the round app bar button on its own, for `actions` (and
+  `leading`): native Liquid Glass with an SF Symbol (`systemImage`) on iOS 26+,
+  a flat circle in `AppBarColors` with an `icon` elsewhere; `isLoading` shows a
+  loader. `kAppBarButtonSize` (44) is its size.
+
+### Changed
+* `AppBarInternal`'s back button is now an `AppBarButton`; it looks and
+  behaves the same.
+
 ## 2.19.0
 
 ### Added

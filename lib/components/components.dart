@@ -7,6 +7,7 @@ export 'alerts/info_alert.dart';
 export 'alerts/notice.dart';
 
 // App Bar
+export 'app_bar/app_bar_button.dart';
 export 'app_bar/app_bar_internal.dart';
 export 'app_bar/no_app_bar.dart';
 
