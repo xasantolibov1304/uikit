@@ -1,12 +1,16 @@
 // Flutter imports:
 import 'package:flutter/material.dart';
 
+// Project imports:
+import 'package:uikit/gen/assets.gen.dart';
+
 typedef EmptyStateModelBuilder = EmptyStateModel Function(BuildContext context);
 
 class EmptyStateModel {
   const EmptyStateModel({
     required this.title,
     this.imagePath,
+    this.icon,
     this.description,
     this.extraContent,
     this.buttonText,
@@ -14,6 +18,11 @@ class EmptyStateModel {
   });
 
   final String? imagePath;
+
+  /// An icon in a tinted circle above [title] — a lighter alternative to
+  /// [imagePath], e.g. `UikitAssets.icons.bell`. Ignored when [imagePath] is
+  /// given.
+  final SvgGenImage? icon;
 
   final String title;
 

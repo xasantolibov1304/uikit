@@ -461,7 +461,7 @@ TextInputField(
 | `LoadingIndicator` / `OverlayLoader` | Spinner, full-screen loader overlay |
 | `LogoLoader` | Animated app logo loader (determinate `progress` or looping) |
 | `LottieLoader` | Lottie animation as a loader (scrubbed by `progress` or looping) |
-| `EmptyState` + `EmptyStateModel` | Empty list / no data screen |
+| `EmptyState` + `EmptyStateModel` | Empty list / no data screen; an `imagePath` picture or an `icon` in a tinted circle above the title |
 | `StatusScreen` + `StatusActionButton` | Success / error result screens (`StatusScreenType`) |
 
 ### Progress & indicators
