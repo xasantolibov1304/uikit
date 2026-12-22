@@ -276,7 +276,8 @@ timeline played by a full pull, e.g. `0.5`).
 
 On an iPhone with a Dynamic Island, `CommonRefresher` needs nothing more: the
 indicator above is drawn inside a black drop pulled out of the island, which
-hangs below it while refreshing and is sucked back in when `onRefresh`
+hangs below it while refreshing (in light mode it turns white once free of the
+island, and black again on its way back) and is sucked back in when `onRefresh`
 completes (with haptics). Android, notched iPhones, iPads, landscape and
 "reduce motion" keep the regular indicator. To keep the regular one
 everywhere:

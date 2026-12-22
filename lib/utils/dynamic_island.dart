@@ -15,7 +15,7 @@ abstract final class DynamicIsland {
   static const double height = 37.33;
 
   /// The island is a hardware cut-out: pitch black in light and dark mode,
-  /// so whatever grows out of it must be this black to look like part of it.
+  /// so whatever is attached to it must be this black to look like part of it.
   static const Color color = Color(0xFF000000);
 
   static const double _minStatusBar = 54;
