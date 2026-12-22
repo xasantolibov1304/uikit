@@ -22,12 +22,14 @@ typedef IslandIndicatorBuilder = Widget Function(BuildContext context, double? p
 /// 1. **Pull** — a drop of the island's black swells out of it on a gooey
 ///    neck and slides down with the finger, the indicator growing inside.
 /// 2. **Armed** — the neck snaps with a haptic tick, the drop wobbles free
-///    and the neck's stub springs back into the island.
+///    and the neck's stub springs back into the island. In light mode the free
+///    drop turns from the island's black to white, with a soft shadow.
 /// 3. **Refresh** — on release the drop stays hanging below the island and
 ///    the indicator inside it loops until the [Future] from [onRefresh]
 ///    completes.
 /// 4. **Done** — the drop dips, then is sucked back up into the island,
-///    re-growing its neck on the way, and merges with a soft tap.
+///    turning black and re-growing its neck on the way, and merges with a
+///    soft tap.
 ///
 /// The child is passed on as is: make it always scrollable for a short list
 /// to be pullable ([CommonRefresher] does).
@@ -80,6 +82,10 @@ class _IslandRefresherState extends State<IslandRefresher> with TickerProviderSt
   // Created in initState, not lazily: a lazy one first touched in dispose()
   // would look up TickerMode on a deactivated element.
   late final AnimationController _snap;
+
+  /// The free drop taking its own color. Unlike [_snap] it does not restart
+  /// when the same pull arms twice, so the color never flashes back to black.
+  late final AnimationController _tint;
   late final AnimationController _absorb;
 
   /// Dips a little first, then shoots up into the island.
@@ -89,6 +95,7 @@ class _IslandRefresherState extends State<IslandRefresher> with TickerProviderSt
   void initState() {
     super.initState();
     _snap = AnimationController(vsync: this, duration: const Duration(milliseconds: 520));
+    _tint = AnimationController(vsync: this, duration: const Duration(milliseconds: 260));
     _absorb = AnimationController(vsync: this, duration: _absorbDuration);
     _absorbCurve = CurvedAnimation(parent: _absorb, curve: Curves.easeInBack);
   }
@@ -107,6 +114,7 @@ class _IslandRefresherState extends State<IslandRefresher> with TickerProviderSt
     _removeEntry();
     _absorbCurve.dispose();
     _snap.dispose();
+    _tint.dispose();
     _absorb.dispose();
     _indicator.dispose();
     super.dispose();
@@ -123,12 +131,14 @@ class _IslandRefresherState extends State<IslandRefresher> with TickerProviderSt
       case IndicatorState.armed:
         HapticFeedback.mediumImpact();
         _snap.forward(from: 0);
+        _tint.forward();
       case IndicatorState.complete:
         _absorb.forward(from: 0).then((_) {
           if (mounted) HapticFeedback.lightImpact();
         });
       case IndicatorState.idle:
         _snap.value = 0;
+        _tint.value = 0;
         _absorb.value = 0;
         _setPortal(false);
       case IndicatorState.loading || IndicatorState.settling || IndicatorState.canceling || IndicatorState.finalizing:
@@ -165,6 +175,7 @@ class _IslandRefresherState extends State<IslandRefresher> with TickerProviderSt
         context,
         IslandRefreshOverlay(
           snap: _snap,
+          tint: _tint,
           absorb: _absorbCurve,
           island: widget.island,
           indicator: _indicator,

@@ -1,3 +1,11 @@
+## 2.24.0
+
+### Changed
+* The Dynamic Island refresher's drop (`CommonRefresher`) is white in light
+  mode: it leaves the island black, turns white (`SurfaceColors.elevated`)
+  with a soft shadow once its neck snaps, and turns black again on its way
+  back. Dark mode keeps the black drop.
+
 ## 2.23.0
 
 ### Changed
