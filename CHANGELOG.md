@@ -1,3 +1,8 @@
+## 2.25.0
+
+### Changed
+* The `EmptyStateModel.icon` icon is 34 px (was 24); its circle stays 56 px.
+
 ## 2.24.1
 
 ### Changed
