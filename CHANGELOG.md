@@ -1,3 +1,14 @@
+## 2.24.1
+
+### Changed
+* `liquid_glass_ios_widgets` is upgraded to `^0.7.1` (was `^0.7.0`).
+
+### Fixed
+* Liquid Glass app bar buttons (`AppBarButton` and the back button of
+  `AppBarInternal`, iOS 26+) no longer stay enlarged while a route they opened
+  is showing, and no longer get a dark patch around them under a bottom sheet
+  or dialog.
+
 ## 2.24.0
 
 ### Changed

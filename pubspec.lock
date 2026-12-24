@@ -665,10 +665,10 @@ packages:
     dependency: "direct main"
     description:
       name: liquid_glass_ios_widgets
-      sha256: e050c7f95b7e04239dc794d5b28c020eb9de57beeebe17397c81b6ce728ec34a
+      sha256: "64b09eec65ad96cdd8aa7be006c174f6fccff6ef298fac9afa5c2d785c4e36b9"
       url: "https://pub.dev"
     source: hosted
-    version: "0.7.0"
+    version: "0.7.1"
   local_auth:
     dependency: "direct main"
     description:
