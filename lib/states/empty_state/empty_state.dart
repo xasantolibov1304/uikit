@@ -9,8 +9,9 @@ import 'package:uikit/theme/app_typography_theme_data.dart';
 import 'package:uikit/theme/color_theme_data.dart';
 
 const _imageSize = 192.0;
-const _iconCircleSize = 56.0;
 const _iconSize = 34.0;
+const _iconPadding = 34.0;
+const _iconCircleSize = _iconSize + _iconPadding * 2;
 
 class EmptyState extends StatelessWidget {
   const EmptyState({required this.viewModelBuilder, super.key});

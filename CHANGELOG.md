@@ -1,3 +1,9 @@
+## 2.26.0
+
+### Changed
+* The `EmptyStateModel.icon` icon has 34 px of padding inside its circle, which
+  grows from 56 to 102 px.
+
 ## 2.25.0
 
 ### Changed
