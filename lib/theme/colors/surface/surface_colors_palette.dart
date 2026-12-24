@@ -13,6 +13,11 @@ SurfaceColors _generatePaletteFromBrightness(Brightness brightness) {
     return SurfaceColors(
       primary: Palette.gray[0]!,
       secondary: Palette.gray[10]!,
+      canvas: Palette.gray[10]!,
+      card: Palette.gray[0]!,
+      accent: Palette.lilac[40]!,
+      accentCalm: Palette.sky[40]!,
+      marker: Palette.yellow[20]!,
       elevated: Palette.gray[0]!,
       tertiary: Palette.gray[0]!,
       grey: Palette.gray[20]!,
@@ -25,8 +30,13 @@ SurfaceColors _generatePaletteFromBrightness(Brightness brightness) {
     );
   } else {
     return SurfaceColors(
-      primary: Palette.gray[100]!,
+      primary: Palette.ink[110]!,
       secondary: Palette.gray[90]!,
+      canvas: Palette.ink[110]!,
+      card: Palette.ink[90]!,
+      accent: Palette.lilac[40]!,
+      accentCalm: Palette.sky[40]!,
+      marker: Palette.yellow[20]!,
       elevated: Palette.gray[90]!,
       tertiary: Palette.gray[80]!,
       grey: Palette.gray[80]!,

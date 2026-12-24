@@ -3,17 +3,17 @@ import 'package:flutter/material.dart';
 
 // Project imports:
 import 'package:uikit/components/buttons/button.dart';
+import 'package:uikit/components/icon/app_icon.dart';
 import 'package:uikit/states/empty_state/models/empty_state_model.dart';
 import 'package:uikit/theme/app_typography_theme_data.dart';
 import 'package:uikit/theme/color_theme_data.dart';
 
 const _imageSize = 192.0;
+const _iconCircleSize = 56.0;
+const _iconSize = 24.0;
 
 class EmptyState extends StatelessWidget {
-  const EmptyState({
-    required this.viewModelBuilder,
-    super.key,
-  });
+  const EmptyState({required this.viewModelBuilder, super.key});
 
   final EmptyStateModelBuilder viewModelBuilder;
 
@@ -39,6 +39,22 @@ class EmptyState extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 24),
+            ] else if (viewModel.icon != null) ...[
+              Container(
+                width: _iconCircleSize,
+                height: _iconCircleSize,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: context.badgeColors.goal,
+                  shape: BoxShape.circle,
+                ),
+                child: AppIcon(
+                  viewModel.icon!,
+                  size: _iconSize,
+                  color: context.badgeColors.goalText,
+                ),
+              ),
+              const SizedBox(height: 16),
             ],
             Text(
               viewModel.title,
@@ -55,9 +71,7 @@ class EmptyState extends StatelessWidget {
                 ),
               ),
             ],
-            if (viewModel.extraContent != null) ...[
-              viewModel.extraContent!,
-            ],
+            if (viewModel.extraContent != null) ...[viewModel.extraContent!],
             if (isButtonVisible) ...[
               const SizedBox(height: 24),
               Button(

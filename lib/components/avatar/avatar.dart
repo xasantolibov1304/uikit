@@ -13,6 +13,15 @@ import 'package:uikit/theme/color_theme_data.dart';
 const _defaultSize = 44.0;
 const _statusSize = 14.0;
 
+/// The outline of an [AvatarWidget].
+enum AvatarShape {
+  /// A circle (the default).
+  circle,
+
+  /// A square with `radii.xl` corners.
+  rounded,
+}
+
 enum AvatarType {
   placeholder,
   initials,
@@ -24,6 +33,8 @@ class AvatarWidget extends StatelessWidget {
   const AvatarWidget.placeholder({
     this.statusIcon,
     this.isOnline = false,
+    this.size = _defaultSize,
+    this.shape = AvatarShape.circle,
     super.key,
   })  : type = AvatarType.placeholder,
         imageUrl = null,
@@ -34,6 +45,8 @@ class AvatarWidget extends StatelessWidget {
     required this.initials,
     this.statusIcon,
     this.isOnline = false,
+    this.size = _defaultSize,
+    this.shape = AvatarShape.circle,
     super.key,
   })  : type = AvatarType.initials,
         imageUrl = null,
@@ -43,6 +56,8 @@ class AvatarWidget extends StatelessWidget {
     required this.imageUrl,
     this.statusIcon,
     this.isOnline = false,
+    this.size = _defaultSize,
+    this.shape = AvatarShape.circle,
     super.key,
   })  : type = AvatarType.image,
         initials = null,
@@ -52,6 +67,8 @@ class AvatarWidget extends StatelessWidget {
     required this.icon,
     this.statusIcon,
     this.isOnline = false,
+    this.size = _defaultSize,
+    this.shape = AvatarShape.circle,
     super.key,
   })  : type = AvatarType.icon,
         imageUrl = null,
@@ -64,19 +81,31 @@ class AvatarWidget extends StatelessWidget {
   final AvatarType type;
 
   final bool isOnline;
+
+  /// The avatar's diameter.
+  final double size;
+
+  /// A circle by default; [AvatarShape.rounded] for a rounded square.
+  final AvatarShape shape;
   final Widget? statusIcon;
+
+  BorderRadius _borderRadius(BuildContext context) => BorderRadius.circular(
+        shape == AvatarShape.circle ? context.radii.full : context.radii.xl,
+      );
 
   @override
   Widget build(BuildContext context) {
+    // Only as wide as the avatar, so a parent can center it.
     return Row(
+      mainAxisSize: MainAxisSize.min,
       children: [
         Stack(
           children: [
             Container(
-              width: _defaultSize,
-              height: _defaultSize,
+              width: size,
+              height: size,
               decoration: BoxDecoration(
-                shape: BoxShape.circle,
+                borderRadius: _borderRadius(context),
                 color: context.surfaceColors.primary,
               ),
               child: Column(
@@ -122,12 +151,12 @@ class AvatarWidget extends StatelessWidget {
           ),
         ),
       AvatarType.image => ClipRRect(
-          borderRadius: BorderRadius.circular(context.radii.full),
+          borderRadius: _borderRadius(context),
           child: CachedNetworkImage(
             fit: BoxFit.cover,
             imageUrl: imageUrl!,
-            width: _defaultSize,
-            height: _defaultSize,
+            width: size,
+            height: size,
             errorWidget: (context, url, error) =>
                 UikitAssets.icons24.user.svg(),
           ),

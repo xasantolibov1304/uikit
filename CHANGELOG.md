@@ -1,12 +1,212 @@
-## 2.7.4
+## 2.24.1
 
 ### Changed
-* `liquid_glass_ios_widgets` is upgraded to `^0.7.1`.
+* `liquid_glass_ios_widgets` is upgraded to `^0.7.1` (was `^0.7.0`).
 
 ### Fixed
-* The Liquid Glass back button of `AppBarInternal` (iOS 26+) no longer stays
-  enlarged while a route it opened is showing, and no longer gets a dark patch
-  around it under a bottom sheet or dialog.
+* Liquid Glass app bar buttons (`AppBarButton` and the back button of
+  `AppBarInternal`, iOS 26+) no longer stay enlarged while a route they opened
+  is showing, and no longer get a dark patch around them under a bottom sheet
+  or dialog.
+
+## 2.24.0
+
+### Changed
+* The Dynamic Island refresher's drop (`CommonRefresher`) is white in light
+  mode: it leaves the island black, turns white (`SurfaceColors.elevated`)
+  with a soft shadow once its neck snaps, and turns black again on its way
+  back. Dark mode keeps the black drop.
+
+## 2.23.0
+
+### Changed
+* `liquid_glass_ios_widgets` ^0.7.0 (was ^0.6.1): SVG and other Flutter
+  assets as glass button and tab bar icons, `LiquidGlassButton.icon` without
+  a `systemImage`. Brings in `flutter_svg`, which uikit already uses.
+
+## 2.22.0
+
+### Added
+* `EmptyStateModel.icon` — an icon in a brand-tinted circle (`BadgeColors.goal`
+  / `goalText`) above the title, a lighter alternative to `imagePath`
+  (which wins when both are given).
+
+## 2.21.0
+
+### Changed
+* `AppBarButton.systemImage` is optional. Without it the Liquid Glass button
+  shows `icon` itself (in `AppBarColors.buttonIcon`) on a glass circle, so an
+  icon with no SF Symbol, such as `checkCheck`, looks the same on every
+  platform.
+
+## 2.20.0
+
+### Added
+* `AppBarButton` — the round app bar button on its own, for `actions` (and
+  `leading`): native Liquid Glass with an SF Symbol (`systemImage`) on iOS 26+,
+  a flat circle in `AppBarColors` with an `icon` elsewhere; `isLoading` shows a
+  loader. `kAppBarButtonSize` (44) is its size.
+
+### Changed
+* `AppBarInternal`'s back button is now an `AppBarButton`; it looks and
+  behaves the same.
+
+## 2.19.0
+
+### Added
+* `UikitRadii.xxl` (24) — featured cards and large hero surfaces.
+
+## 2.18.0
+
+### Added
+* 24 icons from the 4Prep Figma icon set, so `UikitAssets.icons` now covers
+  every icon there: `arrowLeft`, `bookOpen`, `calculator`, `calendarX`,
+  `checkCheck`, `circleDashed`, `fileAudio`, `fileImage`, `flag`, `link2Off`,
+  `lockKeyhole`, `messageCircle`, `messageSquarePlus`, `micOff`,
+  `notebookPen`, `pencilLine`, `presentation`, `squarePen`, `timer`,
+  `timerReset`, `triangleAlert`, `undo2`, `usersRound`, `wifiLow`.
+
+## 2.17.0
+
+### Added
+* `CommonBottomNavigationBar(activeLabelColor:, inactiveLabelColor:)` — the
+  labels' colors for the open tab and the others; the defaults are unchanged.
+
+## 2.16.0
+
+### Added
+* `SurfaceColors.card` — a card on `canvas`: `Palette.gray[0]` in light mode,
+  `Palette.ink[90]` (`#121A18`) in dark mode.
+* `SurfaceColors.accent` (`Palette.lilac[40]`, `#E3A3F2`) and
+  `SurfaceColors.accentCalm` (`Palette.sky[40]`, `#55D3F7`) — fills of a
+  featured card, the same in both modes.
+* `SurfaceColors.marker` (`Palette.yellow[20]`) — a "now" marker on a timeline.
+* `TextColors.onAccent` (`Palette.gray[100]` in both modes) — text and icons on
+  `accent`, `accentCalm` and `marker`.
+* `Palette.lilac` and `Palette.sky`.
+  `SurfaceColors(...)` now needs `card`, `accent`, `accentCalm` and `marker`;
+  `TextColors(...)` needs `onAccent`. `copyWith` is unchanged for callers.
+
+### Changed
+* Light `BorderColors.accent` reads `Palette.lilac[40]` (same color as before).
+
+## 2.15.0
+
+### Added
+* `SurfaceColors.canvas` — the page background of screens whose fields and
+  keys stand out as white cards: `Palette.gray[10]` in light mode, the dark
+  page background `Palette.ink[110]` (`#0D1412`) in dark mode.
+  `SurfaceColors(...)` now needs `canvas`; `copyWith` is unchanged for callers.
+
+## 2.14.0
+
+### Added
+* `Palette.ink[110]` (`#0D1412`) — the dark mode page background.
+
+### Changed
+* Dark `SurfaceColors.primary` (the scaffold background) is `Palette.ink[110]`
+  (`#0D1412`) instead of `Palette.gray[100]`, as in the 4Prep dark design.
+  Dark `InputColors` already match it (fill Ink 90, border Ink 70).
+* Dark `ChipColors.selectedText` uses `Palette.ink[110]` (same color as before).
+
+## 2.13.0
+
+### Added
+* `PagedSegmentProgressIndicator(transition: PagedSegmentTransition.cube)` —
+  the pages turn like the faces of a cube, as stories do (the leaving page
+  hinges on its right edge, the coming one on its left, both dimming a little
+  as they turn away). `PagedSegmentTransition.slide` stays the default.
+* `pageDuration` / `pageCurve` — the length and easing of a page change
+  (300 ms, `Curves.easeInOut` as before).
+* `fillDuration` — without `autoplay`, how long the opening page's segment
+  takes to fill.
+
+### Changed
+* Without `autoplay`, the opening page's segment fills over 700 ms with
+  `Curves.easeInOutCubic` (it was a 300 ms linear fill), so the progress is
+  seen to move.
+
+## 2.12.0
+
+### Added
+* `PagedSegmentProgressIndicator` works as a step-by-step (story-like) flow of
+  interactive pages:
+  * `tapToNavigate: false` drops the tap-left / tap-right layer, so the pages'
+    own buttons, fields and keypads take the taps;
+  * `swipeable: false` stops swiping, so only `currentPageIndex` moves on;
+  * `type` colors the segments like `SegmentProgressIndicator`
+    (e.g. `SegmentProgressIndicatorType.accent`); `null` keeps the dark look;
+  * `indicatorPadding` sets the space around the segments.
+* `SegmentProgressIndicatorType.color(context)` — a type's fill color.
+
+### Changed
+* Without `autoplay`, the current page's segment now fills as the page opens
+  (it used to stay empty).
+
+## 2.11.0
+
+### Added
+* `AvatarWidget(shape: AvatarShape.rounded)` — a rounded square (`radii.xl`
+  corners) instead of the default circle; an image is clipped the same way.
+
+## 2.10.1
+
+### Fixed
+* `Pincode` lets go of `errorMessage` once the next digit is typed: the error
+  line hides and the dots show the new attempt again (every dot used to stay
+  in the error color, so typing looked frozen). A new `errorMessage` shows
+  again.
+
+## 2.10.0
+
+### Added
+* `PincodeColors` — the colors of a `Pincode` (keys, digits, icons, dots,
+  error line). `Pincode(colors: ...)` takes them; by default they follow the
+  theme (`PincodeColors.of(context)`), and `PincodeColors.onBrand` gives
+  translucent keys and light digits for the brand backdrop.
+* `Pincode(biometricIcon: ...)` — an SVG for the biometric key (e.g.
+  `UikitAssets.icons.scanFace` for Face ID), tinted like the other icons.
+* `appGradients.background.brand` (`BackgroundGradientColors.brandStart` /
+  `brandEnd`) — the deep brand backdrop of the 4Prep lock screen, top to
+  bottom. Apps that build `BackgroundGradients(...)` or
+  `BackgroundGradientColors(...)` themselves must pass it.
+* `AvatarWidget(size: ...)` — the diameter (44 by default).
+
+### Fixed
+* The `Pincode` delete icon follows the theme instead of staying black, so it
+  shows on a dark background.
+* `AvatarWidget` is only as wide as the avatar, so a parent can center it (it
+  used to stretch a `Row` across the whole width and sit on the left).
+
+## 2.9.2
+
+### Changed
+* `Pincode` fills a typed digit's dot with `borderColors.accent` (the 4Prep
+  pink) instead of `borderColors.black`. The error and complete colors are
+  unchanged.
+
+## 2.9.1
+
+### Fixed
+* `Pincode` shows each digit as it is typed: the dots now fill (and empty on
+  delete or long-press clear) right away — they used to stay blank because
+  the keypad never rebuilt.
+
+## 2.9.0
+
+### Added
+* `BorderColors.accent` — the pink accent of the 4Prep design (`#E3A3F2`
+  light, `#9C5BB0` dark): `context.borderColors.accent`. Apps that build
+  `BorderColors(...)` themselves must pass it; `copyWith` is unaffected.
+* `SegmentProgressIndicatorType.accent` fills the segments with it.
+
+## 2.8.0
+
+### Added
+* `TextColors.accent` — the purple accent text of the 4Prep design
+  (`#6B2B80` light, `#E8B4F5` dark), for highlighted labels such as the
+  current step's name: `context.textColors.accent`. Apps that build
+  `TextColors(...)` themselves must pass it; `copyWith` is unaffected.
 
 ## 2.7.3
 

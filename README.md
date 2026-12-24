@@ -276,7 +276,8 @@ timeline played by a full pull, e.g. `0.5`).
 
 On an iPhone with a Dynamic Island, `CommonRefresher` needs nothing more: the
 indicator above is drawn inside a black drop pulled out of the island, which
-hangs below it while refreshing and is sucked back in when `onRefresh`
+hangs below it while refreshing (in light mode it turns white once free of the
+island, and black again on its way back) and is sucked back in when `onRefresh`
 completes (with haptics). Android, notched iPhones, iPads, landscape and
 "reduce motion" keep the regular indicator. To keep the regular one
 everywhere:
@@ -329,10 +330,10 @@ All tokens are available from `BuildContext` (and `ThemeData`):
 
 | Group | Access | Tokens |
 |---|---|---|
-| Text | `context.textColors` | `primary` `secondary` `tertiary` `muted` `info` `error` `warning` `success` `invert` |
+| Text | `context.textColors` | `primary` `secondary` `tertiary` `muted` `info` `error` `warning` `success` `invert` `accent` `onAccent` |
 | Icon | `context.iconColors` | `primary` `secondary` `tertiary` `muted` `info` `error` `warning` `success` `invert` |
-| Surface | `context.surfaceColors` | `primary` `secondary` `elevated` `tertiary` `grey` `muted` `dark` `info` `error` `warning` `success` |
-| Border | `context.borderColors` | `primary` `secondary` `tertiary` `muted` `info` `error` `warning` `success` `invert` `black` |
+| Surface | `context.surfaceColors` | `primary` `secondary` `canvas` `card` `accent` `accentCalm` `marker` `elevated` `tertiary` `grey` `muted` `dark` `info` `error` `warning` `success` |
+| Border | `context.borderColors` | `primary` `secondary` `tertiary` `muted` `info` `error` `warning` `success` `invert` `black` `accent` |
 | Button | `context.buttonColors` | `primary` `secondary` `tertiary` `inverted` `ghost` `positive` `negative` `disabled` |
 | System | `context.systemColors` | `white` `black` `transparent` `red` |
 | Additional | `context.additionalColors` | `additional1` … `additional4` |
@@ -366,6 +367,7 @@ Text('Hello', style: context.baseTextStyle.base2.medium);
 | `md` | 8 | tabs, small controls, uploads |
 | `lg` | 12 | small buttons, badges, dropdowns, snackbars, tooltips |
 | `xl` | 16 | cards, inputs, large buttons, sheets, dialogs, alerts |
+| `xxl` | 24 | featured cards, large hero surfaces |
 | `full` | 100 | pills, avatars, fully rounded shapes |
 
 ### Gradients — `context.appGradients`
@@ -423,7 +425,7 @@ Button(
 | `SelectInputField` | Field that opens a picker |
 | `SliderInputField` | Field with slider |
 | `DoubleParameterInputField` | Two values in one field |
-| `Pincode` | PIN / OTP input |
+| `Pincode` + `PincodeColors` | PIN / OTP input; `colors: PincodeColors.onBrand` on the brand backdrop |
 
 ```dart
 TextInputField(
@@ -460,7 +462,7 @@ TextInputField(
 | `LoadingIndicator` / `OverlayLoader` | Spinner, full-screen loader overlay |
 | `LogoLoader` | Animated app logo loader (determinate `progress` or looping) |
 | `LottieLoader` | Lottie animation as a loader (scrubbed by `progress` or looping) |
-| `EmptyState` + `EmptyStateModel` | Empty list / no data screen |
+| `EmptyState` + `EmptyStateModel` | Empty list / no data screen; an `imagePath` picture or an `icon` in a tinted circle above the title |
 | `StatusScreen` + `StatusActionButton` | Success / error result screens (`StatusScreenType`) |
 
 ### Progress & indicators
@@ -483,7 +485,7 @@ TextInputField(
 | `TitleWidget` | Section title (`TitleWidgetSize`) |
 | `InfoField` | Label + value row |
 | `Accordion` | Expandable section |
-| `AvatarWidget` | Avatar (`AvatarType`) |
+| `AvatarWidget` | Avatar (`AvatarType`, `AvatarShape`, `size`) |
 | `BadgeWidget` | Status badge / tag |
 | `PromoBanner`, `PromoBannerCarousel` | Promo banners |
 | `CardBalanceMain`, `CardBalanceSub` | Balance overview cards |
@@ -494,6 +496,7 @@ TextInputField(
 | Widget | Description |
 |---|---|
 | `AppBarInternal`, `NoAppBar` | App bars |
+| `AppBarButton` | Round app bar button (Liquid Glass on iOS 26+), as the back button — for `actions` |
 | `CommonBottomNavigationBar`, `BottomNavBarItem` | Bottom navigation |
 
 ---
@@ -583,7 +586,7 @@ uikit depends on a few plugins that need configuration **in the app**:
 | Camera / gallery | `image_picker` | iOS `Info.plist`: `NSCameraUsageDescription`, `NSPhotoLibraryUsageDescription` |
 | Biometrics | `local_auth` | iOS `NSFaceIDUsageDescription`; Android: `MainActivity` extends `FlutterFragmentActivity`, `USE_BIOMETRIC` permission |
 | Permissions | `permission_handler` | iOS `Podfile` `GCC_PREPROCESSOR_DEFINITIONS` for used permissions; Android manifest permissions |
-| Liquid Glass (`AppBarInternal` back button) | `liquid_glass_ios_widgets` | iOS deployment target 15.0+ (Runner target, and `platform :ios, '15.0'` if there is a `Podfile`); Xcode 26+ |
+| Liquid Glass (`AppBarInternal` back button, `AppBarButton`) | `liquid_glass_ios_widgets` | iOS deployment target 15.0+ (Runner target, and `platform :ios, '15.0'` if there is a `Podfile`); Xcode 26+ |
 | Links | `url_launcher` | Android `<queries>` / iOS `LSApplicationQueriesSchemes` for custom schemes |
 
 ---
@@ -671,5 +674,7 @@ Full list in [CHANGELOG.md](CHANGELOG.md).
 
 - **Dark theme:** the default dark palettes (since 2.3.0) are the gray
   scale turned over, with the lighter step of each accent; they are not
-  from a design yet. Override any group via `UikitTheme.dark(...)`.
+  from a design yet — except the page background (`SurfaceColors.primary`,
+  Ink 110) and the input fields, which follow the 4Prep dark design. Override
+  any group via `UikitTheme.dark(...)`.
 - `CommonShadows` are constants, not theme tokens yet.

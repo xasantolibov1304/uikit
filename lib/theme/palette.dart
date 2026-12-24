@@ -177,6 +177,7 @@ class Palette {
       70: Color(0xFF34443F), // Ink 70
       90: Color(0xFF121A18), // Ink 90
       100: Color(0xFF0F1A17), // Ink 100
+      110: Color(0xFF0D1412), // Ink 110 — dark mode page background
     },
   );
 
@@ -211,6 +212,22 @@ class Palette {
       80: Color(0xFF740937), // Magenta 80
       90: Color(0xFF510224), // Magenta 90
       100: Color(0xFF2A0A18), // Magenta 100
+    },
+  );
+
+  /// Lilac — the 4Prep accent (featured cards, filled step segments).
+  static const MaterialColor lilac = MaterialColor(
+    0xFFE3A3F2,
+    <int, Color>{
+      40: Color(0xFFE3A3F2), // Lilac 40
+    },
+  );
+
+  /// Sky — the calm counterpart of [lilac].
+  static const MaterialColor sky = MaterialColor(
+    0xFF55D3F7,
+    <int, Color>{
+      40: Color(0xFF55D3F7), // Sky 40
     },
   );
 }

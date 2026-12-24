@@ -16,6 +16,8 @@ class CommonBottomNavigationBar extends StatefulWidget {
     required this.currentIndex,
     required this.onTap,
     this.onLongPress,
+    this.activeLabelColor,
+    this.inactiveLabelColor,
     super.key,
   });
 
@@ -24,6 +26,12 @@ class CommonBottomNavigationBar extends StatefulWidget {
 
   final void Function(int) onTap;
   final void Function(int)? onLongPress;
+
+  /// The open tab's label color; `context.textColors.primary` by default.
+  final Color? activeLabelColor;
+
+  /// The other tabs' label color; `context.textColors.tertiary` by default.
+  final Color? inactiveLabelColor;
 
   @override
   State<CommonBottomNavigationBar> createState() =>
@@ -96,14 +104,15 @@ class _CommonBottomNavigationBarState extends State<CommonBottomNavigationBar>
           indicatorColor: Colors.transparent,
           splashFactory: NoSplash.splashFactory,
           indicatorSize: TabBarIndicatorSize.tab,
-          labelColor: context.textColors.primary,
-          unselectedLabelColor: context.textColors.secondary,
+          labelColor: widget.activeLabelColor ?? context.textColors.primary,
+          unselectedLabelColor:
+              widget.inactiveLabelColor ?? context.textColors.secondary,
           overlayColor: WidgetStateProperty.all(
             context.surfaceColors.secondary.withValues(alpha: 0.1),
           ),
           labelStyle: context.baseTextStyle.base5,
           unselectedLabelStyle: context.baseTextStyle.base5.copyWith(
-            color: context.textColors.tertiary,
+            color: widget.inactiveLabelColor ?? context.textColors.tertiary,
           ),
         ),
       ),

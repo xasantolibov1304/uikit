@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:uikit/theme/radii/uikit_radii.dart';
 import 'package:uikit/common/common.dart';
 import 'package:uikit/components/pincode/items/pin_display_item.dart';
+import 'package:uikit/components/pincode/pincode_colors.dart';
 import 'package:uikit/gen/assets.gen.dart';
 import 'package:uikit/theme/app_typography_theme_data.dart';
 import 'package:uikit/theme/color_theme_data.dart';
@@ -19,6 +20,8 @@ class Pincode extends StatefulWidget {
     this.showBiometric = false,
     this.onBiometricTap,
     this.errorMessage,
+    this.colors,
+    this.biometricIcon,
     super.key,
   });
 
@@ -34,6 +37,14 @@ class Pincode extends StatefulWidget {
 
   final String? errorMessage;
 
+  /// Defaults to [PincodeColors.of] the theme; [PincodeColors.onBrand] for
+  /// the brand backdrop.
+  final PincodeColors? colors;
+
+  /// The biometric key's icon, tinted with [PincodeColors.icon] — e.g. Face
+  /// ID's `UikitAssets.icons.scanFace`. A fingerprint when not given.
+  final SvgGenImage? biometricIcon;
+
   @override
   State<Pincode> createState() => _PincodeState();
 }
@@ -42,6 +53,10 @@ class _PincodeState extends State<Pincode> {
   late List<String> _pincode;
   int _currentIndex = 0;
 
+  /// Set once a digit is typed after [Pincode.errorMessage] appeared: the
+  /// error steps aside so the dots show the new attempt.
+  bool _typedSinceError = false;
+
   @override
   void initState() {
     super.initState();
@@ -49,7 +64,15 @@ class _PincodeState extends State<Pincode> {
   }
 
   @override
+  void didUpdateWidget(covariant Pincode oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.errorMessage != oldWidget.errorMessage) _typedSinceError = false;
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final colors = _colors;
+
     return Column(
       spacing: 12,
       children: [
@@ -57,7 +80,8 @@ class _PincodeState extends State<Pincode> {
         PinDisplayItem(
           pinLength: widget.length,
           activeIndex: _currentIndex,
-          errorMessage: widget.errorMessage,
+          errorMessage: _typedSinceError ? null : widget.errorMessage,
+          colors: colors,
         ),
         Spacer(),
         Row(
@@ -105,7 +129,7 @@ class _PincodeState extends State<Pincode> {
       onTap: () => _onNumberPressed(number),
       child: Text(
         number,
-        style: context.displayTextStyle.compact,
+        style: context.displayTextStyle.compact.copyWith(color: _colors.keyText),
       ),
     );
   }
@@ -121,11 +145,16 @@ class _PincodeState extends State<Pincode> {
     return _pinButton(
       color: Colors.transparent,
       onTap: () => widget.onBiometricTap?.call(),
-      child: Icon(
-        size: 32,
-        Icons.fingerprint_outlined,
-        color: context.iconColors.primary,
-      ),
+      child: widget.biometricIcon?.svg(
+            width: 32,
+            height: 32,
+            colorFilter: ColorFilter.mode(_colors.icon, BlendMode.srcIn),
+          ) ??
+          Icon(
+            size: 32,
+            Icons.fingerprint_outlined,
+            color: _colors.icon,
+          ),
     );
   }
 
@@ -134,7 +163,9 @@ class _PincodeState extends State<Pincode> {
       onTap: _onDeletePressed,
       onLongPress: _clearPincode,
       color: Colors.transparent,
-      child: UikitAssets.icons32.backspace.svg(),
+      child: UikitAssets.icons32.backspace.svg(
+        colorFilter: ColorFilter.mode(_colors.icon, BlendMode.srcIn),
+      ),
     );
   }
 
@@ -151,17 +182,23 @@ class _PincodeState extends State<Pincode> {
       onLongPress: onLongPress,
       splashColor: context.surfaceColors.grey,
       borderRadius: BorderRadius.circular(context.radii.full),
-      color: color ?? context.surfaceColors.primary,
+      color: color ?? _colors.key,
       child: Center(child: child),
     );
   }
+
+  PincodeColors get _colors => widget.colors ?? PincodeColors.of(context);
 
   /// Methods
 
   void _onNumberPressed(String number) {
     if (_currentIndex < widget.length) {
-      _pincode[_currentIndex] = number;
-      _currentIndex++;
+      // Redraws the dots as each digit is typed.
+      setState(() {
+        _pincode[_currentIndex] = number;
+        _currentIndex++;
+        if (widget.errorMessage != null) _typedSinceError = true;
+      });
 
       final pincodeString = _pincode.join('');
       widget.onChanged?.call(pincodeString);
@@ -174,8 +211,10 @@ class _PincodeState extends State<Pincode> {
 
   void _onDeletePressed() {
     if (_currentIndex > 0) {
-      _currentIndex--;
-      _pincode[_currentIndex] = '';
+      setState(() {
+        _currentIndex--;
+        _pincode[_currentIndex] = '';
+      });
 
       final pincodeString = _pincode.join('');
       widget.onChanged?.call(pincodeString);
@@ -183,8 +222,10 @@ class _PincodeState extends State<Pincode> {
   }
 
   void _clearPincode() {
-    _pincode = List.filled(widget.length, '');
-    _currentIndex = 0;
+    setState(() {
+      _pincode = List.filled(widget.length, '');
+      _currentIndex = 0;
+    });
     widget.onChanged?.call('');
   }
 }

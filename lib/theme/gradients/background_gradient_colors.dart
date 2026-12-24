@@ -10,6 +10,8 @@ class BackgroundGradientColors
     required this.secondaryEnd,
     required this.accentStart,
     required this.accentEnd,
+    required this.brandStart,
+    required this.brandEnd,
   });
 
   final Color primaryStart;
@@ -19,6 +21,10 @@ class BackgroundGradientColors
   final Color accentStart;
   final Color accentEnd;
 
+  /// The deep brand backdrop (the 4Prep lock screen), top to bottom.
+  final Color brandStart;
+  final Color brandEnd;
+
   @override
   BackgroundGradientColors copyWith({
     Color? primaryStart,
@@ -27,6 +33,8 @@ class BackgroundGradientColors
     Color? secondaryEnd,
     Color? accentStart,
     Color? accentEnd,
+    Color? brandStart,
+    Color? brandEnd,
   }) =>
       BackgroundGradientColors(
         primaryStart: primaryStart ?? this.primaryStart,
@@ -35,6 +43,8 @@ class BackgroundGradientColors
         secondaryEnd: secondaryEnd ?? this.secondaryEnd,
         accentStart: accentStart ?? this.accentStart,
         accentEnd: accentEnd ?? this.accentEnd,
+        brandStart: brandStart ?? this.brandStart,
+        brandEnd: brandEnd ?? this.brandEnd,
       );
 
   @override
@@ -52,6 +62,8 @@ class BackgroundGradientColors
       secondaryEnd: Color.lerp(secondaryEnd, other.secondaryEnd, t)!,
       accentStart: Color.lerp(accentStart, other.accentStart, t)!,
       accentEnd: Color.lerp(accentEnd, other.accentEnd, t)!,
+      brandStart: Color.lerp(brandStart, other.brandStart, t)!,
+      brandEnd: Color.lerp(brandEnd, other.brandEnd, t)!,
     );
   }
 }

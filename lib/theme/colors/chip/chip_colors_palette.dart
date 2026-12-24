@@ -28,7 +28,7 @@ ChipColors _generatePaletteFromBrightness(Brightness brightness) {
       text: Palette.ink[10]!,
       selectedFill: Palette.ink[10]!,
       selectedBorder: Palette.ink[10]!,
-      selectedText: const Color(0xFF0D1412),
+      selectedText: Palette.ink[110]!,
     );
   }
 }

@@ -66,6 +66,9 @@ class $AssetsFontsGen {
 class $AssetsIconsGen {
   const $AssetsIconsGen();
 
+  /// File path: assets/icons/arrow_left.svg
+  SvgGenImage get arrowLeft => const SvgGenImage('assets/icons/arrow_left.svg');
+
   /// File path: assets/icons/arrow_right.svg
   SvgGenImage get arrowRight =>
       const SvgGenImage('assets/icons/arrow_right.svg');
@@ -95,6 +98,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/bell_off.svg
   SvgGenImage get bellOff => const SvgGenImage('assets/icons/bell_off.svg');
 
+  /// File path: assets/icons/book_open.svg
+  SvgGenImage get bookOpen => const SvgGenImage('assets/icons/book_open.svg');
+
   /// File path: assets/icons/bookmark.svg
   SvgGenImage get bookmark => const SvgGenImage('assets/icons/bookmark.svg');
 
@@ -104,6 +110,10 @@ class $AssetsIconsGen {
 
   /// File path: assets/icons/building_2.svg
   SvgGenImage get building2 => const SvgGenImage('assets/icons/building_2.svg');
+
+  /// File path: assets/icons/calculator.svg
+  SvgGenImage get calculator =>
+      const SvgGenImage('assets/icons/calculator.svg');
 
   /// File path: assets/icons/calendar.svg
   SvgGenImage get calendar => const SvgGenImage('assets/icons/calendar.svg');
@@ -124,6 +134,9 @@ class $AssetsIconsGen {
   SvgGenImage get calendarPlus =>
       const SvgGenImage('assets/icons/calendar_plus.svg');
 
+  /// File path: assets/icons/calendar_x.svg
+  SvgGenImage get calendarX => const SvgGenImage('assets/icons/calendar_x.svg');
+
   /// File path: assets/icons/camera.svg
   SvgGenImage get camera => const SvgGenImage('assets/icons/camera.svg');
 
@@ -132,6 +145,10 @@ class $AssetsIconsGen {
 
   /// File path: assets/icons/check.svg
   SvgGenImage get check => const SvgGenImage('assets/icons/check.svg');
+
+  /// File path: assets/icons/check_check.svg
+  SvgGenImage get checkCheck =>
+      const SvgGenImage('assets/icons/check_check.svg');
 
   /// File path: assets/icons/chevron_left.svg
   SvgGenImage get chevronLeft =>
@@ -151,6 +168,10 @@ class $AssetsIconsGen {
   /// File path: assets/icons/circle_check.svg
   SvgGenImage get circleCheck =>
       const SvgGenImage('assets/icons/circle_check.svg');
+
+  /// File path: assets/icons/circle_dashed.svg
+  SvgGenImage get circleDashed =>
+      const SvgGenImage('assets/icons/circle_dashed.svg');
 
   /// File path: assets/icons/circle_dot.svg
   SvgGenImage get circleDot => const SvgGenImage('assets/icons/circle_dot.svg');
@@ -190,11 +211,17 @@ class $AssetsIconsGen {
   /// File path: assets/icons/eye_off.svg
   SvgGenImage get eyeOff => const SvgGenImage('assets/icons/eye_off.svg');
 
+  /// File path: assets/icons/file_audio.svg
+  SvgGenImage get fileAudio => const SvgGenImage('assets/icons/file_audio.svg');
+
   /// File path: assets/icons/file_check.svg
   SvgGenImage get fileCheck => const SvgGenImage('assets/icons/file_check.svg');
 
   /// File path: assets/icons/file_clock.svg
   SvgGenImage get fileClock => const SvgGenImage('assets/icons/file_clock.svg');
+
+  /// File path: assets/icons/file_image.svg
+  SvgGenImage get fileImage => const SvgGenImage('assets/icons/file_image.svg');
 
   /// File path: assets/icons/file_pen.svg
   SvgGenImage get filePen => const SvgGenImage('assets/icons/file_pen.svg');
@@ -211,6 +238,9 @@ class $AssetsIconsGen {
 
   /// File path: assets/icons/file_x.svg
   SvgGenImage get fileX => const SvgGenImage('assets/icons/file_x.svg');
+
+  /// File path: assets/icons/flag.svg
+  SvgGenImage get flag => const SvgGenImage('assets/icons/flag.svg');
 
   /// File path: assets/icons/folder.svg
   SvgGenImage get folder => const SvgGenImage('assets/icons/folder.svg');
@@ -266,6 +296,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/link.svg
   SvgGenImage get link => const SvgGenImage('assets/icons/link.svg');
 
+  /// File path: assets/icons/link_2_off.svg
+  SvgGenImage get link2Off => const SvgGenImage('assets/icons/link_2_off.svg');
+
   /// File path: assets/icons/list_checks.svg
   SvgGenImage get listChecks =>
       const SvgGenImage('assets/icons/list_checks.svg');
@@ -280,6 +313,10 @@ class $AssetsIconsGen {
   /// File path: assets/icons/lock.svg
   SvgGenImage get lock => const SvgGenImage('assets/icons/lock.svg');
 
+  /// File path: assets/icons/lock_keyhole.svg
+  SvgGenImage get lockKeyhole =>
+      const SvgGenImage('assets/icons/lock_keyhole.svg');
+
   /// File path: assets/icons/log_in.svg
   SvgGenImage get logIn => const SvgGenImage('assets/icons/log_in.svg');
 
@@ -292,9 +329,17 @@ class $AssetsIconsGen {
   /// File path: assets/icons/map_pin.svg
   SvgGenImage get mapPin => const SvgGenImage('assets/icons/map_pin.svg');
 
+  /// File path: assets/icons/message_circle.svg
+  SvgGenImage get messageCircle =>
+      const SvgGenImage('assets/icons/message_circle.svg');
+
   /// File path: assets/icons/message_square.svg
   SvgGenImage get messageSquare =>
       const SvgGenImage('assets/icons/message_square.svg');
+
+  /// File path: assets/icons/message_square_plus.svg
+  SvgGenImage get messageSquarePlus =>
+      const SvgGenImage('assets/icons/message_square_plus.svg');
 
   /// File path: assets/icons/message_square_text.svg
   SvgGenImage get messageSquareText =>
@@ -302,6 +347,9 @@ class $AssetsIconsGen {
 
   /// File path: assets/icons/mic.svg
   SvgGenImage get mic => const SvgGenImage('assets/icons/mic.svg');
+
+  /// File path: assets/icons/mic_off.svg
+  SvgGenImage get micOff => const SvgGenImage('assets/icons/mic_off.svg');
 
   /// File path: assets/icons/minimize_2.svg
   SvgGenImage get minimize2 => const SvgGenImage('assets/icons/minimize_2.svg');
@@ -319,6 +367,10 @@ class $AssetsIconsGen {
   /// File path: assets/icons/newspaper.svg
   SvgGenImage get newspaper => const SvgGenImage('assets/icons/newspaper.svg');
 
+  /// File path: assets/icons/notebook_pen.svg
+  SvgGenImage get notebookPen =>
+      const SvgGenImage('assets/icons/notebook_pen.svg');
+
   /// File path: assets/icons/paperclip.svg
   SvgGenImage get paperclip => const SvgGenImage('assets/icons/paperclip.svg');
 
@@ -328,6 +380,10 @@ class $AssetsIconsGen {
   /// File path: assets/icons/pencil.svg
   SvgGenImage get pencil => const SvgGenImage('assets/icons/pencil.svg');
 
+  /// File path: assets/icons/pencil_line.svg
+  SvgGenImage get pencilLine =>
+      const SvgGenImage('assets/icons/pencil_line.svg');
+
   /// File path: assets/icons/phone.svg
   SvgGenImage get phone => const SvgGenImage('assets/icons/phone.svg');
 
@@ -336,6 +392,10 @@ class $AssetsIconsGen {
 
   /// File path: assets/icons/plus.svg
   SvgGenImage get plus => const SvgGenImage('assets/icons/plus.svg');
+
+  /// File path: assets/icons/presentation.svg
+  SvgGenImage get presentation =>
+      const SvgGenImage('assets/icons/presentation.svg');
 
   /// File path: assets/icons/refresh_cw.svg
   SvgGenImage get refreshCw => const SvgGenImage('assets/icons/refresh_cw.svg');
@@ -396,6 +456,9 @@ class $AssetsIconsGen {
   SvgGenImage get squareCheck =>
       const SvgGenImage('assets/icons/square_check.svg');
 
+  /// File path: assets/icons/square_pen.svg
+  SvgGenImage get squarePen => const SvgGenImage('assets/icons/square_pen.svg');
+
   /// File path: assets/icons/sun.svg
   SvgGenImage get sun => const SvgGenImage('assets/icons/sun.svg');
 
@@ -411,6 +474,20 @@ class $AssetsIconsGen {
 
   /// File path: assets/icons/thumbs_up.svg
   SvgGenImage get thumbsUp => const SvgGenImage('assets/icons/thumbs_up.svg');
+
+  /// File path: assets/icons/timer.svg
+  SvgGenImage get timer => const SvgGenImage('assets/icons/timer.svg');
+
+  /// File path: assets/icons/timer_reset.svg
+  SvgGenImage get timerReset =>
+      const SvgGenImage('assets/icons/timer_reset.svg');
+
+  /// File path: assets/icons/triangle_alert.svg
+  SvgGenImage get triangleAlert =>
+      const SvgGenImage('assets/icons/triangle_alert.svg');
+
+  /// File path: assets/icons/undo_2.svg
+  SvgGenImage get undo2 => const SvgGenImage('assets/icons/undo_2.svg');
 
   /// File path: assets/icons/unlink.svg
   SvgGenImage get unlink => const SvgGenImage('assets/icons/unlink.svg');
@@ -434,6 +511,10 @@ class $AssetsIconsGen {
   /// File path: assets/icons/users.svg
   SvgGenImage get users => const SvgGenImage('assets/icons/users.svg');
 
+  /// File path: assets/icons/users_round.svg
+  SvgGenImage get usersRound =>
+      const SvgGenImage('assets/icons/users_round.svg');
+
   /// File path: assets/icons/video.svg
   SvgGenImage get video => const SvgGenImage('assets/icons/video.svg');
 
@@ -445,6 +526,9 @@ class $AssetsIconsGen {
 
   /// File path: assets/icons/wifi.svg
   SvgGenImage get wifi => const SvgGenImage('assets/icons/wifi.svg');
+
+  /// File path: assets/icons/wifi_low.svg
+  SvgGenImage get wifiLow => const SvgGenImage('assets/icons/wifi_low.svg');
 
   /// File path: assets/icons/wifi_off.svg
   SvgGenImage get wifiOff => const SvgGenImage('assets/icons/wifi_off.svg');
@@ -460,6 +544,7 @@ class $AssetsIconsGen {
 
   /// List of all assets
   List<SvgGenImage> get values => [
+    arrowLeft,
     arrowRight,
     arrowRightCircle,
     arrowUp,
@@ -468,22 +553,27 @@ class $AssetsIconsGen {
     batteryFull,
     bell,
     bellOff,
+    bookOpen,
     bookmark,
     bookmarkCheck,
     building2,
+    calculator,
     calendar,
     calendarCheck,
     calendarClock,
     calendarDays,
     calendarPlus,
+    calendarX,
     camera,
     cameraOff,
     check,
+    checkCheck,
     chevronLeft,
     chevronRight,
     circle,
     circleAlert,
     circleCheck,
+    circleDashed,
     circleDot,
     circleHelp,
     circleX,
@@ -496,13 +586,16 @@ class $AssetsIconsGen {
     ellipsis,
     eye,
     eyeOff,
+    fileAudio,
     fileCheck,
     fileClock,
+    fileImage,
     filePen,
     fileSignature,
     fileText,
     fileUp,
     fileX,
+    flag,
     folder,
     folderOpen,
     gitCompare,
@@ -520,28 +613,36 @@ class $AssetsIconsGen {
     library,
     lifeBuoy,
     link,
+    link2Off,
     listChecks,
     loader,
     loaderCircle,
     lock,
+    lockKeyhole,
     logIn,
     logOut,
     mail,
     mapPin,
+    messageCircle,
     messageSquare,
+    messageSquarePlus,
     messageSquareText,
     mic,
+    micOff,
     minimize2,
     monitorUp,
     moon,
     navigation,
     newspaper,
+    notebookPen,
     paperclip,
     penLine,
     pencil,
+    pencilLine,
     phone,
     phoneOff,
     plus,
+    presentation,
     refreshCw,
     rotateCcw,
     rotateCw,
@@ -560,11 +661,16 @@ class $AssetsIconsGen {
     smartphone,
     square,
     squareCheck,
+    squarePen,
     sun,
     sunMoon,
     target,
     thumbsDown,
     thumbsUp,
+    timer,
+    timerReset,
+    triangleAlert,
+    undo2,
     unlink,
     upload,
     user,
@@ -572,10 +678,12 @@ class $AssetsIconsGen {
     userRound,
     userRoundPen,
     users,
+    usersRound,
     video,
     videoOff,
     wallet,
     wifi,
+    wifiLow,
     wifiOff,
     x,
     zap,
