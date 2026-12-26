@@ -14,14 +14,15 @@ class EmptyStateModel {
     this.description,
     this.extraContent,
     this.buttonText,
+    this.buttonIcon,
     this.onButtonPressed,
   });
 
   final String? imagePath;
 
   /// An icon in a tinted circle above [title] — a lighter alternative to
-  /// [imagePath], e.g. `UikitAssets.icons.bell`. Ignored when [imagePath] is
-  /// given.
+  /// [imagePath], with smaller texts, e.g. `UikitAssets.icons.bell`. Ignored
+  /// when [imagePath] is given.
   final SvgGenImage? icon;
 
   final String title;
@@ -31,6 +32,9 @@ class EmptyStateModel {
   final Widget? extraContent;
 
   final String? buttonText;
+
+  /// Shown before [buttonText]; an `AppIcon` gets the button's color and size.
+  final Widget? buttonIcon;
 
   final VoidCallback? onButtonPressed;
 }

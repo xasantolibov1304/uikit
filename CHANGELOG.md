@@ -1,3 +1,13 @@
+## 2.29.0
+
+### Added
+* `EmptyStateModel.buttonIcon` — an icon before the button's text.
+
+### Changed
+* `EmptyState` with an `icon` has the design's smaller texts: a `title2` title
+  (was `display4`) and a `base2` description (was `base1`), closer together.
+  The `imagePath` and text-only variants are unchanged.
+
 ## 2.28.0
 
 ### Added
