@@ -21,6 +21,9 @@ class EmptyState extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final viewModel = viewModelBuilder.call(context);
+    // The icon variant has smaller texts than the picture one.
+    final isIconVariant =
+        viewModel.imagePath == null && viewModel.icon != null;
     final isButtonVisible =
         viewModel.buttonText != null && viewModel.onButtonPressed != null;
 
@@ -60,23 +63,27 @@ class EmptyState extends StatelessWidget {
             Text(
               viewModel.title,
               textAlign: TextAlign.center,
-              style: context.displayTextStyle.display4,
+              style: isIconVariant
+                  ? context.titleTextStyle.title2
+                  : context.displayTextStyle.display4,
             ),
             if (viewModel.description != null) ...[
-              const SizedBox(height: 12),
+              SizedBox(height: isIconVariant ? 8 : 12),
               Text(
                 viewModel.description!,
                 textAlign: TextAlign.center,
-                style: context.baseTextStyle.base1.copyWith(
-                  color: context.textColors.secondary,
-                ),
+                style: (isIconVariant
+                        ? context.baseTextStyle.base2
+                        : context.baseTextStyle.base1)
+                    .copyWith(color: context.textColors.secondary),
               ),
             ],
             if (viewModel.extraContent != null) ...[viewModel.extraContent!],
             if (isButtonVisible) ...[
-              const SizedBox(height: 24),
+              SizedBox(height: isIconVariant ? 16 : 24),
               Button(
                 text: viewModel.buttonText!,
+                iconStart: viewModel.buttonIcon,
                 onTap: viewModel.onButtonPressed!,
               ),
             ],
