@@ -194,6 +194,14 @@ class _ButtonsScreenState extends State<ButtonsScreen> {
                     ),
                   ),
                   _buildExampleButton(
+                    'Cards Example',
+                    () => Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (context) => const CardsExamplePage(),
+                      ),
+                    ),
+                  ),
+                  _buildExampleButton(
                     'Checkbox Example',
                     () => Navigator.of(context).push(
                       MaterialPageRoute(

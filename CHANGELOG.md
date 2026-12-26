@@ -1,3 +1,13 @@
+## 2.28.0
+
+### Added
+* `MenuCard` + `MenuTile` — settings / profile menu rows on a card: icon
+  (`MenuTileIconStyle`), title, subtitle, value, trailing widget or chevron.
+* `SectionCard` — a screen section as a card: title, optional count badge and
+  subtitle, content.
+* `SkeletonBar` — gray placeholder bar while content loads.
+* `DashedLine` — horizontal or vertical dashed line.
+
 ## 2.27.0
 
 ### Changed

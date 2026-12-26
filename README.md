@@ -460,6 +460,7 @@ TextInputField(
 | `Notice` | Notice block (`NoticeType`); `icon` replaces the type icon |
 | `CommonTooltip` | Tooltip |
 | `LoadingIndicator` / `OverlayLoader` | Spinner, full-screen loader overlay |
+| `SkeletonBar` | Gray placeholder bar while content loads |
 | `LogoLoader` | Animated app logo loader (determinate `progress` or looping) |
 | `LottieLoader` | Lottie animation as a loader (scrubbed by `progress` or looping) |
 | `EmptyState` + `EmptyStateModel` | Empty list / no data screen; an `imagePath` picture or an `icon` in a tinted circle above the title |
@@ -485,6 +486,9 @@ TextInputField(
 | `TitleWidget` | Section title (`TitleWidgetSize`) |
 | `InfoField` | Label + value row |
 | `Accordion` | Expandable section |
+| `SectionCard` | Screen section as a card: title, optional count badge and subtitle, content |
+| `MenuCard` + `MenuTile` | Settings / profile menu rows on a card (`MenuTileIconStyle`) |
+| `DashedLine` | Horizontal or vertical dashed line |
 | `AvatarWidget` | Avatar (`AvatarType`, `AvatarShape`, `size`) |
 | `BadgeWidget` | Status badge / tag |
 | `PromoBanner`, `PromoBannerCarousel` | Promo banners |
