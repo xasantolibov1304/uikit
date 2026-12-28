@@ -40,6 +40,30 @@ void main() {
     expect((menu.foregroundDecoration! as BoxDecoration).border, isNotNull);
   });
 
+  testWidgets('CardShell keeps its look and size with an onTap', (tester) async {
+    await tester.pumpWidget(app(const CardShell(child: Text('x')), cards: looks));
+    final plain = surfaceOf(tester, CardShell).decoration;
+    final size = tester.getSize(find.byType(CardShell));
+
+    var taps = 0;
+    await tester.pumpWidget(app(CardShell(onTap: () => taps++, child: const Text('x')), cards: looks));
+    expect(surfaceOf(tester, CardShell).decoration, plain);
+    expect(tester.getSize(find.byType(CardShell)), size);
+
+    // The padding is a part of the card too.
+    await tester.tapAt(tester.getTopLeft(find.byType(CardShell)) + Offset(size.width / 2, 6));
+    expect(taps, 1);
+  });
+
+  testWidgets('CardShell keeps its child while it cannot be tapped', (tester) async {
+    Widget card(VoidCallback? onTap) => app(CardShell(onTap: onTap, child: const TextField()));
+
+    await tester.pumpWidget(card(() {}));
+    final state = tester.state(find.byType(TextField));
+    await tester.pumpWidget(card(null));
+    expect(tester.state(find.byType(TextField)), same(state));
+  });
+
   testWidgets('LabeledValue shows the placeholder for a missing value', (tester) async {
     for (final value in [null, '']) {
       await tester.pumpWidget(app(LabeledValue(label: 'Phone', value: value, placeholder: 'Not specified')));
