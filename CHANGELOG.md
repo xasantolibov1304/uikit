@@ -1,3 +1,8 @@
+## 2.31.0
+
+### Added
+* `CardShell.onTap` — makes the whole card tappable, with ink over it.
+
 ## 2.30.0
 
 ### Added

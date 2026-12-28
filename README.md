@@ -499,7 +499,7 @@ TextInputField(
 | `TitleWidget` | Section title (`TitleWidgetSize`) |
 | `InfoField` | Label + value row |
 | `Accordion` | Expandable section |
-| `CardShell` | Card surface for a section; corners and shadow from `UikitCardTheme` |
+| `CardShell` | Card surface for a section, tappable with `onTap`; corners and shadow from `UikitCardTheme` |
 | `LabeledValue` | Small label over its value, with a placeholder |
 | `IconTile` | Icon on a small rounded square |
 | `SectionCard` | Screen section as a card: title, optional count badge and subtitle, content |
