@@ -25,6 +25,9 @@ export 'balance_overview/card_balance_sub.dart';
 export 'banners/promo_banner.dart';
 export 'banners/promo_banner_carousel.dart';
 
+// Bottom Action Bar
+export 'bottom_action_bar/bottom_action_bar.dart';
+
 // Bottom Nav Bar
 export 'bottom_nav_bar/bottom_nav_bar_item.dart';
 export 'bottom_nav_bar/bottom_navigation_bar.dart';
@@ -42,6 +45,9 @@ export 'pincode/pincode_colors.dart';
 
 // Chip
 export 'chip/chip.dart';
+
+// Card Shell
+export 'card_shell/card_shell.dart';
 
 // Checkbox
 export 'checkbox/checkbox.dart';
@@ -69,6 +75,7 @@ export 'filters/filter.dart';
 
 // Icon
 export 'icon/app_icon.dart';
+export 'icon/icon_tile.dart';
 
 // Indicators
 export 'indicators/badge_indicator.dart';
@@ -84,6 +91,9 @@ export 'indicators/horizontal_step_indicator.dart';
 
 // Inputs
 export 'inputs/inputs.dart';
+
+// Labeled Value
+export 'labeled_value/labeled_value.dart';
 
 // Loaders
 export 'loaders/loading_indicator.dart';

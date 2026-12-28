@@ -1,3 +1,24 @@
+## 2.30.0
+
+### Added
+* `CardShell` — the card surface sections of a screen are drawn on.
+* `UikitCardTheme` — an app's own corners and shadow for `CardShell`,
+  `SectionCard` and `MenuCard`, passed via `extensions:`.
+* `LabeledValue` — a small label over its value, with a placeholder.
+* `IconTile` — an icon on a small rounded square.
+* `BottomActionBar` — the bar for a screen's buttons at its bottom.
+* `SkeletonBar.radius`, `FocusRemover.onUnfocus`.
+
+### Changed
+* `SkeletonBar` has a light running over it, unless the system asks for less
+  motion; its colors are `appGradients.shimmer.primary`. A widget test that
+  shows one can no longer `pumpAndSettle`.
+* `appGradients.shimmer.primary` / `base` have the design's skeleton colors
+  (all three light ones used to be the same gray).
+
+### Fixed
+* `FocusRemover` also reacts to a tap on its empty space.
+
 ## 2.29.0
 
 ### Added

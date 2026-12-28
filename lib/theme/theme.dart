@@ -6,6 +6,7 @@ export 'theme_helper.dart';
 export 'uikit_theme.dart';
 
 // Design tokens (needed by apps that build their own theme)
+export 'card/uikit_card_theme.dart';
 export 'colors/colors.dart';
 export 'gradients/gradients.dart';
 export 'palette.dart';

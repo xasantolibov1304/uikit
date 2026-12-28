@@ -11,6 +11,7 @@ class CardsExamplePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Cards Example')),
+      bottomNavigationBar: BottomActionBar(children: [Button(text: 'Save', onTap: () {})]),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -40,6 +41,21 @@ class CardsExamplePage extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           SectionCard(title: 'Dashed line', child: DashedLine(color: context.borderColors.accent)),
+          const SizedBox(height: 16),
+          CardShell(
+            child: Row(
+              spacing: 12,
+              children: [
+                IconTile(
+                  icon: UikitAssets.icons.phone,
+                  color: context.badgeColors.goalText,
+                  background: context.badgeColors.goal,
+                ),
+                const LabeledValue(label: 'Phone', value: '+998 90 123 45 67'),
+                const LabeledValue(label: 'Email', value: null),
+              ],
+            ),
+          ),
         ],
       ),
     );

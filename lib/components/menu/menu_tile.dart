@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 // Project imports:
 import 'package:uikit/common/ink_well.dart';
 import 'package:uikit/components/icon/app_icon.dart';
+import 'package:uikit/components/icon/icon_tile.dart';
 import 'package:uikit/gen/assets.gen.dart';
 import 'package:uikit/theme/app_typography_theme_data.dart';
 import 'package:uikit/theme/color_theme_data.dart';
@@ -75,11 +76,7 @@ class MenuTile extends StatelessWidget {
       MenuTileIconStyle.tile => context.baseTextStyle.base2.semibold,
       MenuTileIconStyle.plain => context.baseTextStyle.base2.medium,
     };
-    final glyph = AppIcon(
-      icon,
-      size: _iconSize,
-      color: isDestructive ? context.iconColors.error : context.iconColors.primary,
-    );
+    final iconColor = isDestructive ? context.iconColors.error : context.iconColors.primary;
 
     return CommonInkWell(
       onTap: onTap,
@@ -89,16 +86,13 @@ class MenuTile extends StatelessWidget {
         child: Row(
           children: [
             switch (iconStyle) {
-              MenuTileIconStyle.plain => glyph,
-              MenuTileIconStyle.tile => Container(
-                width: _iconTileSize,
-                height: _iconTileSize,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: context.surfaceColors.secondary,
-                  borderRadius: BorderRadius.circular(context.radii.lg),
-                ),
-                child: glyph,
+              MenuTileIconStyle.plain => AppIcon(icon, size: _iconSize, color: iconColor),
+              MenuTileIconStyle.tile => IconTile(
+                icon: icon,
+                color: iconColor,
+                background: context.surfaceColors.secondary,
+                size: _iconTileSize,
+                radius: context.radii.lg,
               ),
             },
             const SizedBox(width: 12),
