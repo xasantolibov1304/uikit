@@ -2,10 +2,12 @@
 import 'package:flutter/material.dart';
 
 // Project imports:
+import 'package:uikit/theme/card/uikit_card_theme.dart';
 import 'package:uikit/theme/color_theme_data.dart';
 import 'package:uikit/theme/radii/uikit_radii.dart';
 
-/// Rows on one card — usually [MenuTile]s — with a line between them.
+/// Rows on one card — usually [MenuTile]s — with a line between them. Its
+/// corners and border come from the app's [UikitCardTheme].
 class MenuCard extends StatelessWidget {
   const MenuCard({required this.children, super.key});
 
@@ -13,10 +15,15 @@ class MenuCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final radius = BorderRadius.circular(context.radii.xxl);
+    final cardTheme = context.uikitCardTheme;
+    final radius = BorderRadius.circular(cardTheme.menuRadius ?? context.radii.xxl);
 
-    return DecoratedBox(
+    return Container(
       decoration: BoxDecoration(color: context.surfaceColors.card, borderRadius: radius),
+      // Over the rows, so their ink does not cover it.
+      foregroundDecoration: cardTheme.menuHasBorder
+          ? BoxDecoration(border: Border.all(color: context.borderColors.primary), borderRadius: radius)
+          : null,
       child: ClipRRect(
         borderRadius: radius,
         child: Column(

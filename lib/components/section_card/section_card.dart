@@ -3,12 +3,12 @@ import 'package:flutter/material.dart';
 
 // Project imports:
 import 'package:uikit/components/badge/badge.dart';
+import 'package:uikit/components/card_shell/card_shell.dart';
 import 'package:uikit/theme/app_typography_theme_data.dart';
 import 'package:uikit/theme/color_theme_data.dart';
-import 'package:uikit/theme/radii/uikit_radii.dart';
 
-/// A section of a screen as a card: a heading — with [count] beside it when
-/// given — an optional line on what it is for, and its content.
+/// A section of a screen as a card ([CardShell]): a heading — with [count]
+/// beside it when given — an optional line on what it is for, and its content.
 class SectionCard extends StatelessWidget {
   const SectionCard({required this.title, required this.child, this.subtitle, this.count, super.key});
 
@@ -26,13 +26,7 @@ class SectionCard extends StatelessWidget {
     final subtitle = this.subtitle;
     final count = this.count;
 
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: context.surfaceColors.card,
-        border: Border.all(color: context.borderColors.primary),
-        borderRadius: BorderRadius.circular(context.radii.lg),
-      ),
+    return CardShell(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

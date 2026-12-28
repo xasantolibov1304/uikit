@@ -198,6 +198,19 @@ UikitTheme.light(
 )
 ```
 
+### Cards
+
+`CardShell`, `SectionCard` and `MenuCard` take their shape from
+`UikitCardTheme`; pass only what differs:
+
+```dart
+UikitTheme.light(
+  extensions: const [
+    UikitCardTheme(radius: 16, shadow: CommonShadows.smallShadow, menuRadius: 16, menuHasBorder: true),
+  ],
+);
+```
+
 ### Typography (advanced)
 
 For full control build a text style group yourself:
@@ -460,7 +473,7 @@ TextInputField(
 | `Notice` | Notice block (`NoticeType`); `icon` replaces the type icon |
 | `CommonTooltip` | Tooltip |
 | `LoadingIndicator` / `OverlayLoader` | Spinner, full-screen loader overlay |
-| `SkeletonBar` | Gray placeholder bar while content loads |
+| `SkeletonBar` | Placeholder bar with a running light while content loads |
 | `LogoLoader` | Animated app logo loader (determinate `progress` or looping) |
 | `LottieLoader` | Lottie animation as a loader (scrubbed by `progress` or looping) |
 | `EmptyState` + `EmptyStateModel` | Empty list / no data screen; an `imagePath` picture or an `icon` in a tinted circle above the title |
@@ -486,6 +499,9 @@ TextInputField(
 | `TitleWidget` | Section title (`TitleWidgetSize`) |
 | `InfoField` | Label + value row |
 | `Accordion` | Expandable section |
+| `CardShell` | Card surface for a section; corners and shadow from `UikitCardTheme` |
+| `LabeledValue` | Small label over its value, with a placeholder |
+| `IconTile` | Icon on a small rounded square |
 | `SectionCard` | Screen section as a card: title, optional count badge and subtitle, content |
 | `MenuCard` + `MenuTile` | Settings / profile menu rows on a card (`MenuTileIconStyle`) |
 | `DashedLine` | Horizontal or vertical dashed line |
@@ -502,6 +518,7 @@ TextInputField(
 | `AppBarInternal`, `NoAppBar` | App bars |
 | `AppBarButton` | Round app bar button (Liquid Glass on iOS 26+), as the back button — for `actions` |
 | `CommonBottomNavigationBar`, `BottomNavBarItem` | Bottom navigation |
+| `BottomActionBar` | Bar for a screen's buttons at its bottom |
 
 ---
 
@@ -531,7 +548,7 @@ CustomDialog.showAlertDialog(
 | `CommonInkWell`, `CommonGestureDetector` | Tap handling with consistent feedback |
 | `CommonRefresher` | Pull-to-refresh; `onRefresh` may return a `Future` — the indicator stays until it completes. Shows a Lottie or the app logo when `UikitRefresherTheme` is set; drips out of the Dynamic Island on iPhones that have one |
 | `LazyLoadScrollView` | Infinite scroll / pagination |
-| `FocusRemover` | Hides keyboard on outside tap |
+| `FocusRemover` | Hides keyboard on outside tap (`onUnfocus`) |
 
 ---
 
