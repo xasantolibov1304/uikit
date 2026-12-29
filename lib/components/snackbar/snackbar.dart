@@ -3,12 +3,16 @@ import 'package:flutter/material.dart';
 
 // Project imports:
 import 'package:uikit/theme/radii/uikit_radii.dart';
-import 'package:uikit/common/gesture_detector.dart';
 import 'package:uikit/gen/assets.gen.dart';
 import 'package:uikit/theme/app_typography_theme_data.dart';
 import 'package:uikit/theme/color_theme_data.dart';
 
 const _snackDuration = Duration(seconds: 4);
+
+const _snackAnimationStyle = AnimationStyle(
+  duration: Duration(milliseconds: 350),
+  reverseDuration: Duration(milliseconds: 250),
+);
 
 enum _SnackType {
   neutral,
@@ -101,11 +105,20 @@ class Snack {
   }
 }
 
+/// Shows [snack] at once: the one on the screen and any waiting in the queue
+/// are removed, so quick repeated calls only leave the last one.
 void showTopSnack(
   BuildContext context,
   Snack snack,
 ) {
-  ScaffoldMessenger.of(context).showSnackBar(
+  final messenger = ScaffoldMessenger.of(context)
+    // Empties the queue, but lets the current one play its exit animation...
+    ..clearSnackBars()
+    // ...which the new one must not wait for.
+    ..removeCurrentSnackBar();
+
+  messenger.showSnackBar(
+    snackBarAnimationStyle: _snackAnimationStyle,
     SnackBar(
       elevation: 0,
       duration: _snackDuration,
@@ -114,46 +127,72 @@ void showTopSnack(
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(context.radii.lg),
       ),
-      content: Container(
-        padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
-        decoration: BoxDecoration(
-          color: context.borderColors.black,
-          borderRadius: BorderRadius.circular(context.radii.lg),
-        ),
-        child: Row(
-          children: [
-            snack._icon(context),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    snack.title,
-                    style: context.baseTextStyle.base1.copyWith(
-                      color: context.textColors.invert,
-                    ),
-                  ),
-                  if (snack.message != null) ...[
-                    const SizedBox(height: 4),
+      content: _SnackTransition(
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+          decoration: BoxDecoration(
+            color: context.borderColors.black,
+            borderRadius: BorderRadius.circular(context.radii.lg),
+          ),
+          child: Row(
+            children: [
+              snack._icon(context),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
                     Text(
-                      snack.message ?? '',
-                      style: context.baseTextStyle.base4.copyWith(
-                        color: context.textColors.tertiary,
+                      snack.title,
+                      style: context.baseTextStyle.base1.copyWith(
+                        color: context.textColors.invert,
                       ),
                     ),
+                    if (snack.message != null) ...[
+                      const SizedBox(height: 4),
+                      Text(
+                        snack.message ?? '',
+                        style: context.baseTextStyle.base4.copyWith(
+                          color: context.textColors.tertiary,
+                        ),
+                      ),
+                    ],
                   ],
-                ],
+                ),
               ),
-            ),
-            const SizedBox(width: 12),
-            CommonGestureDetector(
-              onTap: ScaffoldMessenger.of(context).removeCurrentSnackBar,
-              child: UikitAssets.icons24.closeCircle.svg(),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     ),
   );
+}
+
+/// Fades and scales the snack along with the slide [SnackBar] itself has.
+class _SnackTransition extends StatelessWidget {
+  const _SnackTransition({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final animation =
+        context.findAncestorWidgetOfExactType<SnackBar>()?.animation;
+    // SnackBar doesn't animate either with accessible navigation.
+    if (animation == null || MediaQuery.accessibleNavigationOf(context)) {
+      return child;
+    }
+
+    return FadeTransition(
+      opacity: animation.drive(CurveTween(curve: Curves.easeOut)),
+      child: ScaleTransition(
+        alignment: Alignment.bottomCenter,
+        scale: animation.drive(
+          Tween<double>(begin: 0.9, end: 1)
+              .chain(CurveTween(curve: Curves.easeOutCubic)),
+        ),
+        child: child,
+      ),
+    );
+  }
 }
