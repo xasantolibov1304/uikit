@@ -1,3 +1,16 @@
+## 2.32.0
+
+### Added
+* `showTopSnack` fades and scales the snackbar as it slides in and out.
+
+### Changed
+* `showTopSnack` replaces the snackbar on the screen at once instead of waiting
+  for it to close. The queue is emptied too, including snackbars an app showed
+  through `ScaffoldMessenger` itself.
+
+### Removed
+* The close button of the snackbar. It closes by itself or with a swipe down.
+
 ## 2.31.0
 
 ### Added
