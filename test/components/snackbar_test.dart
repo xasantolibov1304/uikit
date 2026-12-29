@@ -29,9 +29,33 @@ void main() {
     expect(find.descendant(of: find.byType(SnackBar), matching: find.byType(SvgPicture)), findsOneWidget);
   });
 
+  testWidgets('is one line high without a message', (tester) async {
+    await tester.pumpWidget(app());
+    double height() => tester.getSize(find.byType(SnackBar)).height;
+
+    showTopSnack(context, Snack.success('Saved'));
+    await tester.pumpAndSettle();
+    final line = tester.getSize(find.text('Saved')).height;
+    expect(height(), (line > 24 ? line : 24) + 24);
+    final thin = height();
+
+    showTopSnack(context, Snack.success('Saved', 'Message'));
+    await tester.pumpAndSettle();
+    expect(height(), greaterThan(thin));
+  });
+
+  testWidgets('the success icon is white', (tester) async {
+    await tester.pumpWidget(app());
+    showTopSnack(context, Snack.success('Saved'));
+    await tester.pumpAndSettle();
+
+    final icon = tester.widget<SvgPicture>(find.descendant(of: find.byType(SnackBar), matching: find.byType(SvgPicture)));
+    expect(icon.colorFilter, const ColorFilter.mode(Color(0xFFFFFFFF), BlendMode.srcIn));
+  });
+
   testWidgets('fades in and out', (tester) async {
     await tester.pumpWidget(app());
-    showTopSnack(context, Snack.info('Hello', null));
+    showTopSnack(context, Snack.info('Hello'));
     await tester.pump();
     expect(opacity(tester, 'Hello'), 0);
     await tester.pump(const Duration(milliseconds: 100));
@@ -58,7 +82,7 @@ void main() {
     // In one frame, mid-animation and when fully shown.
     for (final pause in [0, 100, 1000]) {
       for (var i = 0; i < 10; i++) {
-        showTopSnack(context, Snack.error('$pause-$i', null));
+        showTopSnack(context, Snack.error('$pause-$i'));
         if (pause > 0) {
           await tester.pump();
           await tester.pump(Duration(milliseconds: pause));

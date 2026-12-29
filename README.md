@@ -141,7 +141,7 @@ class HomePage extends StatelessWidget {
             const SizedBox(height: 16),
             Button(
               text: 'Continue',
-              onTap: () => showTopSnack(context, Snack.success('Saved', null)),
+              onTap: () => showTopSnack(context, Snack.success('Saved')),
             ),
           ],
         ),
