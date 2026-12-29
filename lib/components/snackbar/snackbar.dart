@@ -29,31 +29,31 @@ class Snack {
     this._type,
   );
 
-  factory Snack.neutral(String title, String? message) => Snack._(
+  factory Snack.neutral(String title, [String? message]) => Snack._(
         title,
         message,
         _SnackType.neutral,
       );
 
-  factory Snack.success(String title, String? message) => Snack._(
+  factory Snack.success(String title, [String? message]) => Snack._(
         title,
         message,
         _SnackType.success,
       );
 
-  factory Snack.warning(String title, String? message) => Snack._(
+  factory Snack.warning(String title, [String? message]) => Snack._(
         title,
         message,
         _SnackType.warning,
       );
 
-  factory Snack.error(String title, String? message) => Snack._(
+  factory Snack.error(String title, [String? message]) => Snack._(
         title,
         message,
         _SnackType.error,
       );
 
-  factory Snack.info(String title, String? message) => Snack._(
+  factory Snack.info(String title, [String? message]) => Snack._(
         title,
         message,
         _SnackType.info,
@@ -97,7 +97,8 @@ class Snack {
       case _SnackType.success:
         return UikitAssets.icons24.checkCircle.svg(
           colorFilter: ColorFilter.mode(
-            context.iconColors.success,
+            // White on the snack's black, and the other way round in dark mode.
+            context.iconColors.invert,
             BlendMode.srcIn,
           ),
         );

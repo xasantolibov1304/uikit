@@ -1,3 +1,10 @@
+## 2.33.0
+
+### Changed
+* The message of a `Snack` is optional: `Snack.success('Saved')`.
+* The icon of `Snack.success` is white (dark in dark mode, where the snackbar
+  itself is white).
+
 ## 2.32.0
 
 ### Added
